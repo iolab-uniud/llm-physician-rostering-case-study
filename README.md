@@ -1,5 +1,7 @@
 # Case Study: LLM, ASP, and RRL for physician rostering.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25149713.svg)](https://doi.org/10.5281/zenodo.25149713)
+
 Companion material for the paper *LLM-Assisted Physician Rostering with a Declarative Rule Language and Answer Set Programming* (submitted to CPAIOR 2027).
 
 The repository documents two planning sessions in EunomIA, the system described in the paper, on two consecutive months of a real oncology department. In the first session a planner enters October 2026 from an empty unit, data and rules, in conversation with the LLM. In the second the planner prepares November 2026 starting from what October left, adds new requests, handles a conflict and compares two rosters.
