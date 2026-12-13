@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite them as below."
+type: dataset
+title: "EunomIA: Case Study Materials for LLM-Assisted Physician Rostering (CPAIOR 2027)"
+authors:
+  - family-names: Di Gaspero
+    given-names: Luca
+    orcid: "https://orcid.org/0000-0003-0299-6086"
+    affiliation: "University of Udine"
+  - family-names: Da Ros
+    given-names: Francesca
+    orcid: "https://orcid.org/0000-0001-7026-4165"
+    affiliation: "University of Udine"
+  - family-names: Mazza
+    given-names: Maria Rita
+  - family-names: Bolzonello
+    given-names: Silvia
+    orcid: "https://orcid.org/0000-0001-8527-6185"
+  - family-names: Puglisi
+    given-names: Fabio
+    orcid: "https://orcid.org/0000-0003-0573-4938"
+doi: 10.5281/zenodo.25149506
+repository-code: "https://github.com/iolab-uniud/llm-physician-rostering-case-study"
+license: MIT
+version: cpaior27-submission
+date-released: 2026-12-13
+keywords:
+  - physician rostering
+  - answer set programming
+  - large language models
+  - infeasibility diagnosis
