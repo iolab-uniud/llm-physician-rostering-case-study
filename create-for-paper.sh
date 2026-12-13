@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Generate the LaTeX files for the paper from the workspace data.
+# Usage: ./create-for-paper.sh
+set -euo pipefail
+
+cd "$(dirname "$0")"          # run from the repository root, wherever it is called from
+OUT="generated-latex"
+mkdir -p "$OUT"
+
+generate() {                  # generate <script> <option> <file>: write to a temporary file, then replace
+    local tmp
+    tmp="$(mktemp)"
+    uv run "scripts/$1" "$2" > "$tmp"
+    chmod 644 "$tmp"          # mktemp creates it readable by the owner only
+    mv "$tmp" "$OUT/$3"
+    echo "written $OUT/$3"
+}
+
+generate counts.py --latex   tab-context.tex
+generate counts.py --macros  macro-context.tex
+generate counts.py --batches tab-batches.tex
+generate usage.py  --macros  macro-usage.tex
+generate tools.py  --macros  macro-tools.tex
+generate rules.py  --macros  macro-rules.tex
+generate quotes.py --macros  macro-quotes.tex
+generate asp.py    --macros  macro-asp.tex
+generate asp.py    --latex   tab-asp.tex
+generate asp.py    --programs tab-programs.tex
+generate differential.py --macros macro-differential.tex

@@ -1,0 +1,122 @@
+period: 2026-10
+non_working_days:
+- 3
+- 4
+- 10
+- 11
+- 17
+- 18
+- 24
+- 25
+- 31
+dimensions:
+  contract:
+  - staff
+  - fixed_term
+  - resident
+  center:
+  - delphi
+  - thebes
+  - ithaca
+  area:
+  - ward
+  - clinic
+  - follow_up
+  - reassessment
+  - satellite
+  - on_call
+  - night_duty
+  - day_duty
+  - meeting
+  - oral_therapy
+  - pre_therapy_2
+  - pre_therapy_1
+  pathology:
+  - alpha
+  - beta
+  - gamma
+  - delta
+  - epsilon
+  - zeta
+  - eta
+  - theta
+  - iota
+  - kappa
+  - omega
+  resource:
+  - delphi_rooms
+  - thebes_rooms
+compatible:
+  area:
+  - - ward
+    - meeting
+  - - ward
+    - day_duty
+  - - clinic
+    - meeting
+  - - clinic
+    - day_duty
+  - - pre_therapy_1
+    - meeting
+  - - pre_therapy_1
+    - day_duty
+  - - pre_therapy_2
+    - meeting
+  - - pre_therapy_2
+    - day_duty
+  - - oral_therapy
+    - meeting
+  - - oral_therapy
+    - day_duty
+  - - follow_up
+    - meeting
+  - - follow_up
+    - day_duty
+  - - reassessment
+    - meeting
+  - - reassessment
+    - day_duty
+doctors: doctors.csv
+activities: activities.csv
+activity_attributes:
+  min: Int
+  max: Int
+  desired: Int
+tables:
+  unavailability:
+    file: unavailability.csv
+    key:
+    - doctor
+    - from
+    - reason
+    columns:
+      doctor: Doctor
+      from: Instant
+      to: Instant
+      reason:
+      - AG
+      - CO
+      - CP
+      - CS
+      - F
+      - FT
+      - POST
+      - PRE
+      - UNI
+  fixed:
+    file: fixed.csv
+    key:
+    - doctor
+    - activity
+    columns:
+      doctor: Doctor
+      activity: Activity
+  capacity:
+    file: capacity.csv
+    key:
+    - resource
+    - day
+    columns:
+      resource: resource
+      day: Day
+      capacity: Int

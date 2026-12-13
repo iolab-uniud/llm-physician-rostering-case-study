@@ -1,0 +1,272 @@
+{
+  "month": "2026-10",
+  "created": "2026-12-10T16:48:38+00:00",
+  "status": {
+    "month.pre.theseus_day_duty_11": "active",
+    "month.pre.atalanta_day_duty_18": "active",
+    "month.pre.perseus_day_duty_24": "active",
+    "month.pre.orestes_day_duty_25": "active",
+    "month.pre.antigone_night_duty_4": "active",
+    "month.pre.diomedes_night_duty_11": "active",
+    "month.pre.hippolyta_night_duty_18": "active",
+    "month.pre.medea_night_duty_24": "active",
+    "month.req.achilles_gamma_followup": "active",
+    "month.req.nestor_delta_delphi_wed": "active",
+    "month.req.nestor_satellite": "active",
+    "month.req.cassandra_satellite": "active",
+    "month.ban.antigone_alpha_meeting": "active",
+    "month.req.odysseus_gamma_meeting": "active",
+    "month.ban.hector_beta_clinic_thebes": "active",
+    "month.ban.patroclus_beta_clinic_thebes": "active",
+    "month.ban.electra_beta_clinic_thebes": "active",
+    "month.ban.bellerophon_beta_clinic_thebes": "active",
+    "month.ban.jason_omega_clinic": "active",
+    "month.ban.andromache_omega_clinic": "active",
+    "month.ban.antigone_omega_clinic": "active",
+    "month.ban.meleager_omega_clinic": "active",
+    "month.ban.castor_omega_clinic": "active",
+    "month.ban.theseus_omega_clinic": "active",
+    "month.ban.medea_omega_clinic": "active",
+    "month.ban.orestes_omega_clinic": "active",
+    "month.ban.diomedes_omega_clinic": "active",
+    "month.min.odysseus_gamma_clinic_delphi": "active",
+    "month.min.jason_alpha_clinic_delphi": "active",
+    "month.min.castor_alpha_clinic_delphi": "active",
+    "month.min.medea_alpha_clinic_delphi": "active",
+    "month.pref.gamma_followup_only_achilles": "active",
+    "month.pref.theta_clinic_only_diomedes": "active",
+    "month.pref.antigone_no_pt1_oral": "active",
+    "month.pref.antigone_no_alpha_clinic": "active",
+    "month.pref.andromache_only_ward": "active",
+    "month.pref.achilles_only_followup": "active",
+    "month.pref.penelope_no_thebes": "active",
+    "month.pref.patroclus_no_alpha_clinic_delphi": "active",
+    "month.pref.bellerophon_no_alpha_clinic_delphi": "active",
+    "month.pref.hector_no_alpha_clinic_delphi": "active",
+    "month.pref.penelope_no_pt1_oral": "active",
+    "month.pref.odysseus_no_alpha_clinic": "active",
+    "month.pref.ajax_no_thebes_weekdays": "active",
+    "month.pref.cassandra_no_pt2": "active",
+    "month.pref.cassandra_no_alpha_clinic": "active",
+    "month.pref.diomedes_no_delphi_wed_fri": "active",
+    "month.pref.diomedes_no_thebes_mon_tue": "active",
+    "month.pref.alpha_followup_only_daphne": "active",
+    "month.pref.beta_followup_only_icarus": "active",
+    "month.req.ward_doctors_on_ward_ex15": "active"
+  },
+  "approvals": [
+    {
+      "time": "2026-12-10T17:33:05+00:00",
+      "rules": [
+        "month.pre.theseus_day_duty_11",
+        "month.pre.atalanta_day_duty_18",
+        "month.pre.perseus_day_duty_24",
+        "month.pre.orestes_day_duty_25",
+        "month.pre.antigone_night_duty_4",
+        "month.pre.diomedes_night_duty_11",
+        "month.pre.hippolyta_night_duty_18",
+        "month.pre.medea_night_duty_24"
+      ],
+      "planner": "Yes, approve it. These 8 rules hold for this month only."
+    },
+    {
+      "time": "2026-12-10T17:50:33+00:00",
+      "rules": [
+        "unit.coverage.bounds",
+        "unit.coverage.desired"
+      ],
+      "planner": "Yes, I approve them."
+    },
+    {
+      "time": "2026-12-10T17:56:54+00:00",
+      "rules": [
+        "unit.pre.fixed_done",
+        "unit.night.no_other_activity",
+        "unit.absence.personal_parental",
+        "unit.absence.other"
+      ],
+      "planner": "yes approve the rules"
+    },
+    {
+      "time": "2026-12-12T09:20:54+00:00",
+      "rules": [
+        "unit.blocks.max_12h",
+        "unit.blocks.compatible_same_site",
+        "unit.dayduty.not_alone",
+        "unit.dayduty.with_0800",
+        "unit.meeting.not_alone"
+      ],
+      "planner": "Yes, I approve"
+    },
+    {
+      "time": "2026-12-12T09:27:24+00:00",
+      "rules": [
+        "unit.contract.fixed_term_not_before_0830",
+        "unit.contract.resident_areas",
+        "unit.contract.resident_not_before_0830"
+      ],
+      "planner": "Yes, I approve them"
+    },
+    {
+      "time": "2026-12-12T09:41:44+00:00",
+      "rules": [
+        "unit.supervision.delphi_pt",
+        "unit.supervision.ithaca",
+        "unit.supervision.ithaca_without_nestor_cassandra",
+        "unit.supervision.delphi_clinic_fu",
+        "unit.supervision.thebes"
+      ],
+      "planner": "Yes, approve them"
+    },
+    {
+      "time": "2026-12-12T09:53:09+00:00",
+      "rules": [
+        "unit.fair.pt_0800_staff",
+        "unit.fair.clinic_fixed_term",
+        "unit.fair.pt_fixed_term",
+        "unit.fair.oral_fixed_term",
+        "unit.fair.followup_fixed_term",
+        "unit.fair.clinic_epsilon",
+        "unit.fair.clinic_zeta",
+        "unit.fair.clinic_eta",
+        "unit.fair.clinic_gamma",
+        "unit.fair.clinic_alpha",
+        "unit.fair.reassessment_alpha",
+        "unit.fair.clinic_beta",
+        "unit.fair.clinic_delta"
+      ],
+      "planner": "Yes, approve them as they are. Absences are not taken into account, as in the unit's rules."
+    },
+    {
+      "time": "2026-12-12T09:59:20+00:00",
+      "rules": [
+        "unit.meeting.weekly_cap",
+        "unit.meeting.ward_doctors_avoid"
+      ],
+      "planner": "yes"
+    },
+    {
+      "time": "2026-12-12T10:11:52+00:00",
+      "rules": [
+        "unit.pref.resident_few_activities",
+        "unit.pref.fixed_term_no_first_visits_delphi",
+        "unit.pref.fixed_term_clinic_week_peak",
+        "unit.pref.fixed_term_pt_week_peak",
+        "unit.pref.fixed_term_oral_week_peak",
+        "unit.pref.pt_month_peak",
+        "unit.pref.oral_month_peak",
+        "unit.pref.free_days_even",
+        "unit.pref.free_days_weekly_cap",
+        "unit.pref.free_day_not_adjacent",
+        "unit.pref.ithaca_days_even",
+        "unit.pref.ithaca_weekly_cap",
+        "unit.pref.ithaca_fair_share",
+        "unit.pref.thebes_days_even",
+        "unit.pref.thebes_weekly_cap",
+        "unit.pref.no_consecutive_openings",
+        "unit.pref.no_same_activity_consecutive"
+      ],
+      "planner": "Yes, approve them, with two changes. Rule 8: leave out the doctors who have no working day without absences in the month, like Helen and Penelope this October. Rule 17: Cassandra is excepted too, besides the ward doctors and Nestor, since she must do the Satellite every weekday. Your two readings are right."
+    },
+    {
+      "time": "2026-12-12T10:17:45+00:00",
+      "rules": [
+        "month.req.achilles_gamma_followup",
+        "month.req.nestor_delta_delphi_wed",
+        "month.req.nestor_satellite",
+        "month.req.cassandra_satellite",
+        "month.ban.antigone_alpha_meeting",
+        "month.req.odysseus_gamma_meeting",
+        "month.ban.hector_beta_clinic_thebes",
+        "month.ban.patroclus_beta_clinic_thebes",
+        "month.ban.electra_beta_clinic_thebes",
+        "month.ban.bellerophon_beta_clinic_thebes",
+        "month.ban.jason_omega_clinic",
+        "month.ban.andromache_omega_clinic",
+        "month.ban.antigone_omega_clinic",
+        "month.ban.meleager_omega_clinic",
+        "month.ban.castor_omega_clinic",
+        "month.ban.theseus_omega_clinic",
+        "month.ban.medea_omega_clinic",
+        "month.ban.orestes_omega_clinic",
+        "month.ban.diomedes_omega_clinic"
+      ],
+      "planner": "Yes, approve them"
+    },
+    {
+      "time": "2026-12-12T10:19:56+00:00",
+      "rules": [
+        "month.min.odysseus_gamma_clinic_delphi",
+        "month.min.jason_alpha_clinic_delphi",
+        "month.min.castor_alpha_clinic_delphi",
+        "month.min.medea_alpha_clinic_delphi"
+      ],
+      "planner": "Yes, approve them"
+    },
+    {
+      "time": "2026-12-12T10:23:49+00:00",
+      "rules": [
+        "month.pref.andromache_only_ward",
+        "month.pref.gamma_followup_only_achilles",
+        "month.pref.theta_clinic_only_diomedes",
+        "month.pref.antigone_no_pt1_oral",
+        "month.pref.antigone_no_alpha_clinic"
+      ],
+      "planner": "Leave the day and night duties out of rule 1: Andromache's night on the 9th is not against her wish. With that change, approve the five preferences."
+    },
+    {
+      "time": "2026-12-12T10:37:21+00:00",
+      "rules": [
+        "month.pref.achilles_only_followup",
+        "month.pref.penelope_no_thebes",
+        "month.pref.patroclus_no_alpha_clinic_delphi",
+        "month.pref.bellerophon_no_alpha_clinic_delphi",
+        "month.pref.hector_no_alpha_clinic_delphi",
+        "month.pref.penelope_no_pt1_oral",
+        "month.pref.odysseus_no_alpha_clinic",
+        "month.pref.ajax_no_thebes_weekdays",
+        "month.pref.cassandra_no_pt2",
+        "month.pref.cassandra_no_alpha_clinic"
+      ],
+      "planner": "Yes, approve them"
+    },
+    {
+      "time": "2026-12-12T10:39:17+00:00",
+      "rules": [
+        "month.pref.diomedes_no_delphi_wed_fri",
+        "month.pref.diomedes_no_thebes_mon_tue",
+        "month.pref.alpha_followup_only_daphne",
+        "month.pref.beta_followup_only_icarus"
+      ],
+      "planner": "Yes approve them"
+    },
+    {
+      "time": "2026-12-12T12:07:49+00:00",
+      "rules": [
+        "month.req.ward_doctors_on_ward_ex15"
+      ],
+      "planner": "1. Except Andromache on the 15th"
+    },
+    {
+      "time": "2026-12-12T12:22:01+00:00",
+      "rules": [
+        "unit.stability.kept",
+        "unit.stability.new"
+      ],
+      "planner": ""
+    }
+  ],
+  "from": "an empty unit",
+  "previous": null,
+  "tables_from": "unit",
+  "origin": {
+    "empty": true
+  },
+  "approved_roster": {
+    "id": "20261212-131728",
+    "time": "2026-12-12T12:22:00+00:00",
+    "planner": "[web interface: approve_roster confirmed by Asclepius]"
+  },
+  "stable": true,
+  "reference": "20261212-131728"
+}

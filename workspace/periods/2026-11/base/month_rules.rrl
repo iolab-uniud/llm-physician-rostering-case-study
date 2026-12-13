@@ -1,0 +1,218 @@
+// Scritto dall'assistente nel workspace. Lo stato delle regole è in state.json.
+
+macro can_do(d: Doctor, a: Activity) :=
+  (a.area = none or d.area in a.area) and (a.center = none or d.center in a.center) and (a.pathology = none or d.pathology in a.pathology)
+
+rules @status(active) {
+  @name("Theseus does the day duty on Sunday 11 October")
+  @rationale("Preassignment from preassignments.csv; weekend duty added by the exceptions.")
+  hard month.pre.theseus_day_duty_11 :
+    forall a: Activity | a.area in day_duty and a.day.number = 11 : assigned(theseus, a)
+
+  @name("Atalanta does the day duty on Sunday 18 October")
+  @rationale("Preassignment from preassignments.csv; weekend duty added by the exceptions.")
+  hard month.pre.atalanta_day_duty_18 :
+    forall a: Activity | a.area in day_duty and a.day.number = 18 : assigned(atalanta, a)
+
+  @name("Perseus does the day duty on Saturday 24 October")
+  @rationale("Preassignment from preassignments.csv; weekend duty added by the exceptions.")
+  hard month.pre.perseus_day_duty_24 :
+    forall a: Activity | a.area in day_duty and a.day.number = 24 : assigned(perseus, a)
+
+  @name("Orestes does the day duty on Sunday 25 October")
+  @rationale("Preassignment from preassignments.csv; weekend duty added by the exceptions.")
+  hard month.pre.orestes_day_duty_25 :
+    forall a: Activity | a.area in day_duty and a.day.number = 25 : assigned(orestes, a)
+
+  @name("Antigone does the night duty of Sunday 4 October")
+  @rationale("Preassignment from preassignments.csv; weekend duty added by the exceptions.")
+  hard month.pre.antigone_night_duty_4 :
+    forall a: Activity | a.area in night_duty and a.day.number = 4 : assigned(antigone, a)
+
+  @name("Diomedes does the night duty of Sunday 11 October")
+  @rationale("Preassignment from preassignments.csv; weekend duty added by the exceptions.")
+  hard month.pre.diomedes_night_duty_11 :
+    forall a: Activity | a.area in night_duty and a.day.number = 11 : assigned(diomedes, a)
+
+  @name("Hippolyta does the night duty of Sunday 18 October")
+  @rationale("Preassignment from preassignments.csv; weekend duty added by the exceptions.")
+  hard month.pre.hippolyta_night_duty_18 :
+    forall a: Activity | a.area in night_duty and a.day.number = 18 : assigned(hippolyta, a)
+
+  @name("Medea does the night duty of Saturday 24 October")
+  @rationale("Preassignment from preassignments.csv; weekend duty added by the exceptions.")
+  hard month.pre.medea_night_duty_24 :
+    forall a: Activity | a.area in night_duty and a.day.number = 24 : assigned(medea, a)
+
+  @name("Achilles must do every gamma follow-up activity, whenever eligible")
+  hard month.req.achilles_gamma_followup :
+    require(achilles, { a: Activity | a.area in follow_up and a.pathology in gamma and can_do(achilles, a) })
+
+  @name("Nestor must do every delta activity at Delphi on Wednesdays, whenever eligible")
+  hard month.req.nestor_delta_delphi_wed :
+    require(nestor, { a: Activity | a.pathology in delta and a.center in delphi and a.weekday = Wed and can_do(nestor, a) })
+
+  @name("Nestor must do every Satellite activity at Ithaca on Mondays, Tuesdays, Thursdays and Fridays, whenever eligible")
+  hard month.req.nestor_satellite :
+    require(nestor, { a: Activity | a.area in satellite and a.center in ithaca and a.weekday in { Mon, Tue, Thu, Fri } and can_do(nestor, a) })
+
+  @name("Cassandra must do every Satellite activity at Ithaca from Monday to Friday, whenever eligible")
+  hard month.req.cassandra_satellite :
+    require(cassandra, { a: Activity | a.area in satellite and a.center in ithaca and a.weekday in { Mon, Tue, Wed, Thu, Fri } and can_do(cassandra, a) })
+
+  @name("Antigone never does alpha meeting activities")
+  hard month.ban.antigone_alpha_meeting :
+    forbid(antigone, { a: Activity | a.area in meeting and a.pathology in alpha })
+
+  @name("Odysseus must do every gamma meeting activity, whenever eligible")
+  hard month.req.odysseus_gamma_meeting :
+    require(odysseus, { a: Activity | a.area in meeting and a.pathology in gamma and can_do(odysseus, a) })
+
+  @name("Hector never does beta clinic activities at Thebes")
+  hard month.ban.hector_beta_clinic_thebes :
+    forbid(hector, { a: Activity | a.area in clinic and a.pathology in beta and a.center in thebes })
+
+  @name("Patroclus never does beta clinic activities at Thebes")
+  hard month.ban.patroclus_beta_clinic_thebes :
+    forbid(patroclus, { a: Activity | a.area in clinic and a.pathology in beta and a.center in thebes })
+
+  @name("Electra never does beta clinic activities at Thebes")
+  hard month.ban.electra_beta_clinic_thebes :
+    forbid(electra, { a: Activity | a.area in clinic and a.pathology in beta and a.center in thebes })
+
+  @name("Bellerophon never does beta clinic activities at Thebes")
+  hard month.ban.bellerophon_beta_clinic_thebes :
+    forbid(bellerophon, { a: Activity | a.area in clinic and a.pathology in beta and a.center in thebes })
+
+  @name("Jason never does omega clinic activities")
+  hard month.ban.jason_omega_clinic :
+    forbid(jason, { a: Activity | a.area in clinic and a.pathology in omega })
+
+  @name("Andromache never does omega clinic activities")
+  hard month.ban.andromache_omega_clinic :
+    forbid(andromache, { a: Activity | a.area in clinic and a.pathology in omega })
+
+  @name("Antigone never does omega clinic activities")
+  hard month.ban.antigone_omega_clinic :
+    forbid(antigone, { a: Activity | a.area in clinic and a.pathology in omega })
+
+  @name("Meleager never does omega clinic activities")
+  hard month.ban.meleager_omega_clinic :
+    forbid(meleager, { a: Activity | a.area in clinic and a.pathology in omega })
+
+  @name("Castor never does omega clinic activities")
+  hard month.ban.castor_omega_clinic :
+    forbid(castor, { a: Activity | a.area in clinic and a.pathology in omega })
+
+  @name("Theseus never does omega clinic activities")
+  hard month.ban.theseus_omega_clinic :
+    forbid(theseus, { a: Activity | a.area in clinic and a.pathology in omega })
+
+  @name("Medea never does omega clinic activities")
+  hard month.ban.medea_omega_clinic :
+    forbid(medea, { a: Activity | a.area in clinic and a.pathology in omega })
+
+  @name("Orestes never does omega clinic activities")
+  hard month.ban.orestes_omega_clinic :
+    forbid(orestes, { a: Activity | a.area in clinic and a.pathology in omega })
+
+  @name("Diomedes never does omega clinic activities")
+  hard month.ban.diomedes_omega_clinic :
+    forbid(diomedes, { a: Activity | a.area in clinic and a.pathology in omega })
+
+  @name("Odysseus does at least 2 gamma clinic activities at Delphi")
+  hard month.min.odysseus_gamma_clinic_delphi :
+    count{ a: Activity | a.area in clinic and a.pathology in gamma and a.center in delphi and assigned(odysseus, a) } >= 2
+
+  @name("Jason does at least 2 alpha clinic activities at Delphi")
+  hard month.min.jason_alpha_clinic_delphi :
+    count{ a: Activity | a.area in clinic and a.pathology in alpha and a.center in delphi and assigned(jason, a) } >= 2
+
+  @name("Castor does at least 2 alpha clinic activities at Delphi")
+  hard month.min.castor_alpha_clinic_delphi :
+    count{ a: Activity | a.area in clinic and a.pathology in alpha and a.center in delphi and assigned(castor, a) } >= 2
+
+  @name("Medea does at least 2 alpha clinic activities at Delphi")
+  hard month.min.medea_alpha_clinic_delphi :
+    count{ a: Activity | a.area in clinic and a.pathology in alpha and a.center in delphi and assigned(medea, a) } >= 2
+
+  @name("If possible, Andromache only does ward activities (day and night duties are not against her wish)")
+  soft month.pref.andromache_only_ward :
+    prefer(andromache, { a: Activity | a.area in { ward, day_duty, night_duty } })
+
+  @name("If possible, gamma follow-up activities are done only by Achilles")
+  soft month.pref.gamma_followup_only_achilles :
+    reserve(achilles, { a: Activity | a.area in follow_up and a.pathology in gamma })
+
+  @name("If possible, theta clinic activities are done only by Diomedes")
+  soft month.pref.theta_clinic_only_diomedes :
+    reserve(diomedes, { a: Activity | a.area in clinic and a.pathology in theta })
+
+  @name("If possible, Antigone does not do PT1 or oral-therapy activities")
+  soft month.pref.antigone_no_pt1_oral :
+    avoid(antigone, { a: Activity | a.area in { pre_therapy_1, oral_therapy } })
+
+  @name("If possible, Antigone does not do alpha clinic activities")
+  soft month.pref.antigone_no_alpha_clinic :
+    avoid(antigone, { a: Activity | a.area in clinic and a.pathology in alpha })
+
+  @name("If possible, Achilles only does follow-up activities")
+  soft month.pref.achilles_only_followup :
+    prefer(achilles, { a: Activity | a.area in follow_up })
+
+  @name("If possible, Penelope does not do activities at Thebes")
+  soft month.pref.penelope_no_thebes :
+    avoid(penelope, { a: Activity | a.center in thebes })
+
+  @name("If possible, Patroclus does not do alpha clinic activities at Delphi")
+  soft month.pref.patroclus_no_alpha_clinic_delphi :
+    avoid(patroclus, { a: Activity | a.area in clinic and a.pathology in alpha and a.center in delphi })
+
+  @name("If possible, Bellerophon does not do alpha clinic activities at Delphi")
+  soft month.pref.bellerophon_no_alpha_clinic_delphi :
+    avoid(bellerophon, { a: Activity | a.area in clinic and a.pathology in alpha and a.center in delphi })
+
+  @name("If possible, Hector does not do alpha clinic activities at Delphi")
+  soft month.pref.hector_no_alpha_clinic_delphi :
+    avoid(hector, { a: Activity | a.area in clinic and a.pathology in alpha and a.center in delphi })
+
+  @name("If possible, Penelope does not do PT1 or oral-therapy activities")
+  soft month.pref.penelope_no_pt1_oral :
+    avoid(penelope, { a: Activity | a.area in { pre_therapy_1, oral_therapy } })
+
+  @name("If possible, Odysseus does not do alpha clinic activities")
+  soft month.pref.odysseus_no_alpha_clinic :
+    avoid(odysseus, { a: Activity | a.area in clinic and a.pathology in alpha })
+
+  @name("If possible, Ajax does not do activities at Thebes from Monday to Friday")
+  soft month.pref.ajax_no_thebes_weekdays :
+    avoid(ajax, { a: Activity | a.center in thebes and a.weekday in { Mon, Tue, Wed, Thu, Fri } })
+
+  @name("If possible, Cassandra does not do PT2 pre-therapy activities")
+  soft month.pref.cassandra_no_pt2 :
+    avoid(cassandra, { a: Activity | a.area in pre_therapy_2 })
+
+  @name("If possible, Cassandra does not do alpha clinic activities")
+  soft month.pref.cassandra_no_alpha_clinic :
+    avoid(cassandra, { a: Activity | a.area in clinic and a.pathology in alpha })
+
+  @name("If possible, Diomedes does not do activities at Delphi on Wednesdays, Thursdays and Fridays")
+  soft month.pref.diomedes_no_delphi_wed_fri :
+    avoid(diomedes, { a: Activity | a.center in delphi and a.weekday in { Wed, Thu, Fri } })
+
+  @name("If possible, Diomedes does not do activities at Thebes on Mondays and Tuesdays")
+  soft month.pref.diomedes_no_thebes_mon_tue :
+    avoid(diomedes, { a: Activity | a.center in thebes and a.weekday in { Mon, Tue } })
+
+  @name("If possible, alpha follow-up activities are done only by Daphne")
+  soft month.pref.alpha_followup_only_daphne :
+    reserve(daphne, { a: Activity | a.area in follow_up and a.pathology in alpha })
+
+  @name("If possible, beta follow-up activities are done only by Icarus")
+  soft month.pref.beta_followup_only_icarus :
+    reserve(icarus, { a: Activity | a.area in follow_up and a.pathology in beta })
+
+  @name("Perseus and Andromache do the ward on every weekday they can (not absent, no duty that stops them), except Andromache on Thursday 15")
+  hard month.req.ward_doctors_on_ward_ex15 :
+    forall d in ward_doctors, a: Activity | a.area in ward and not absent(d, a) and not (d = andromache and a.day.number = 15) : assigned(d, a) or exists n: Activity | n.area in night_duty and (n.day = a.day or next_day(n.day, a.day)) : assigned(d, n)
+}

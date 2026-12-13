@@ -1,0 +1,31 @@
+id,name,contract,center,area,pathology
+achilles,Achilles,staff,delphi,follow_up clinic,gamma omega
+ajax,Ajax,staff,delphi thebes ithaca,night_duty day_duty meeting clinic follow_up pre_therapy_2 satellite,delta
+andromache,Andromache,staff,delphi thebes,night_duty day_duty meeting clinic follow_up pre_therapy_1 oral_therapy ward,alpha gamma omega
+antigone,Antigone,staff,delphi thebes ithaca,night_duty day_duty meeting clinic follow_up pre_therapy_1 pre_therapy_2 oral_therapy satellite,beta omega alpha
+ariadne,Ariadne,fixed_term,delphi thebes ithaca,clinic pre_therapy_1 pre_therapy_2 oral_therapy follow_up satellite,alpha beta omega
+atalanta,Atalanta,staff,delphi thebes ithaca,night_duty day_duty meeting clinic follow_up pre_therapy_2 satellite,beta delta
+bellerophon,Bellerophon,fixed_term,delphi thebes ithaca,clinic pre_therapy_1 pre_therapy_2 oral_therapy follow_up satellite,alpha beta omega
+cassandra,Cassandra,staff,ithaca,pre_therapy_1 pre_therapy_2 satellite,alpha
+castor,Castor,staff,delphi thebes,reassessment night_duty day_duty meeting clinic follow_up pre_therapy_1 oral_therapy ward,eta alpha zeta omega
+diomedes,Diomedes,staff,delphi thebes,night_duty day_duty meeting clinic follow_up pre_therapy_1 oral_therapy,alpha theta omega
+electra,Electra,fixed_term,delphi thebes ithaca,clinic pre_therapy_1 pre_therapy_2 oral_therapy follow_up satellite,alpha beta omega
+hector,Hector,fixed_term,delphi thebes,clinic pre_therapy_1 pre_therapy_2 oral_therapy follow_up satellite,theta alpha omega gamma
+helen,Helen,staff,delphi,night_duty day_duty meeting clinic follow_up oral_therapy,alpha omega gamma
+heracles,Heracles,staff,delphi thebes,night_duty day_duty meeting clinic follow_up pre_therapy_1 oral_therapy,alpha epsilon eta iota
+hippolyta,Hippolyta,staff,delphi thebes ithaca,night_duty day_duty meeting clinic follow_up pre_therapy_2 satellite,beta
+iphigenia,Iphigenia,staff,delphi thebes ithaca,night_duty day_duty meeting clinic follow_up pre_therapy_2 satellite,beta
+jason,Jason,staff,delphi thebes,reassessment night_duty day_duty meeting clinic follow_up pre_therapy_1 oral_therapy ward,alpha epsilon zeta omega
+medea,Medea,staff,delphi thebes,reassessment night_duty day_duty meeting clinic follow_up pre_therapy_1 oral_therapy,alpha zeta omega
+meleager,Meleager,staff,delphi thebes,clinic follow_up pre_therapy_1 oral_therapy,alpha omega
+nestor,Nestor,staff,delphi ithaca,meeting satellite clinic,delta
+odysseus,Odysseus,staff,delphi thebes,night_duty day_duty meeting clinic follow_up pre_therapy_1 oral_therapy,gamma alpha
+orestes,Orestes,staff,delphi thebes,night_duty day_duty meeting clinic follow_up pre_therapy_1 oral_therapy ward,gamma alpha omega
+patroclus,Patroclus,fixed_term,delphi thebes ithaca,clinic pre_therapy_1 pre_therapy_2 oral_therapy follow_up satellite,alpha beta omega
+penelope,Penelope,staff,delphi thebes,night_duty day_duty meeting clinic follow_up oral_therapy,delta beta omega epsilon
+perseus,Perseus,staff,delphi,night_duty day_duty ward,
+theseus,Theseus,staff,delphi thebes,night_duty day_duty meeting clinic follow_up pre_therapy_1 oral_therapy,alpha omega
+daphne,Daphne,resident,delphi,follow_up,alpha
+icarus,Icarus,resident,delphi,follow_up,beta
+phaedra,Phaedra,resident,delphi,pre_therapy_1 pre_therapy_2 follow_up,
+telemachus,Telemachus,resident,delphi,pre_therapy_1 pre_therapy_2 follow_up,

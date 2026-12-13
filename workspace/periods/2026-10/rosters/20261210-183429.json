@@ -1,0 +1,49 @@
+{
+  "id": "20261210-183429",
+  "time": "2026-12-10T17:34:29+00:00",
+  "how": "feasibility",
+  "costs": {},
+  "hard": 0,
+  "by": "Asclepius",
+  "context": "8d8f69bb2b89",
+  "conversation": "20261210-174838",
+  "depends_on": [
+    "data-207"
+  ],
+  "alternative": null,
+  "proven": false,
+  "roster": [
+    [
+      "antigone",
+      "night_duty_4"
+    ],
+    [
+      "atalanta",
+      "day_duty_18"
+    ],
+    [
+      "diomedes",
+      "night_duty_11"
+    ],
+    [
+      "hippolyta",
+      "night_duty_18"
+    ],
+    [
+      "medea",
+      "night_duty_24"
+    ],
+    [
+      "orestes",
+      "day_duty_25"
+    ],
+    [
+      "perseus",
+      "day_duty_24"
+    ],
+    [
+      "theseus",
+      "day_duty_11"
+    ]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "20261210-182219",
+  "time": "2026-12-10T17:22:19+00:00",
+  "how": "feasibility",
+  "costs": {},
+  "hard": 0,
+  "by": "Asclepius",
+  "context": "c4b4736a1ff5",
+  "conversation": "20261210-174838",
+  "depends_on": [
+    "data-100",
+    "data-101",
+    "data-102",
+    "data-103",
+    "data-104",
+    "data-105",
+    "data-106",
+    "data-89",
+    "data-90",
+    "data-91",
+    "data-92",
+    "data-93",
+    "data-94",
+    "data-95",
+    "data-96",
+    "data-97",
+    "data-98",
+    "data-99"
+  ],
+  "alternative": "righe-4",
+  "proven": false,
+  "roster": []
+}

@@ -1,0 +1,15 @@
+dimension,a,b
+area,ward,meeting
+area,ward,day_duty
+area,clinic,meeting
+area,clinic,day_duty
+area,pre_therapy_1,meeting
+area,pre_therapy_1,day_duty
+area,pre_therapy_2,meeting
+area,pre_therapy_2,day_duty
+area,oral_therapy,meeting
+area,oral_therapy,day_duty
+area,follow_up,day_duty
+area,follow_up,meeting
+area,reassessment,meeting
+area,reassessment,day_duty

@@ -1,0 +1,11 @@
+unavailability.reason:
+  F: ferie (negoziabile)
+  AG: assenza giustificata (non negoziabile)
+  CP: congedo parentale (non negoziabile)
+  CS: congedo studio (negoziabile)
+  POST: indisponibilità dopo una notte a cavallo con il mese precedente
+  PRE: indisponibilità prima di una notte a cavallo con il mese successivo
+  CO: da chiarire (chiedi al pianificatore)
+  FT: da chiarire (chiedi al pianificatore)
+  UNI: probabilmente attività universitaria (lezione o lavoro all'università dei medici
+    docenti), da confermare

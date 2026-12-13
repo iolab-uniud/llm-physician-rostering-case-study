@@ -1,0 +1,22 @@
+objective levels service, stability, personal_strong, fairness, personal {
+  month.pref.andromache_only_ward                personal_strong  weight 1 linear origin elicited
+  month.pref.gamma_followup_only_achilles        personal_strong  weight 1 linear origin elicited
+  month.pref.theta_clinic_only_diomedes          personal_strong  weight 1 linear origin elicited
+  month.pref.antigone_no_pt1_oral                personal_strong  weight 1 linear origin elicited
+  month.pref.antigone_no_alpha_clinic            personal_strong  weight 1 linear origin elicited
+  month.pref.achilles_only_followup              personal         weight 1 linear origin elicited
+  month.pref.penelope_no_thebes                  personal         weight 1 linear origin elicited
+  month.pref.patroclus_no_alpha_clinic_delphi    personal         weight 1 linear origin elicited
+  month.pref.bellerophon_no_alpha_clinic_delphi  personal         weight 1 linear origin elicited
+  month.pref.hector_no_alpha_clinic_delphi       personal         weight 1 linear origin elicited
+  month.pref.penelope_no_pt1_oral                personal         weight 1 linear origin elicited
+  month.pref.odysseus_no_alpha_clinic            personal         weight 1 linear origin elicited
+  month.pref.ajax_no_thebes_weekdays             personal         weight 1 linear origin elicited
+  month.pref.cassandra_no_pt2                    personal         weight 1 linear origin elicited
+  month.pref.cassandra_no_alpha_clinic           personal         weight 1 linear origin elicited
+  month.pref.diomedes_no_delphi_wed_fri          service          weight 1 linear origin elicited
+  month.pref.diomedes_no_thebes_mon_tue          service          weight 1 linear origin elicited
+  month.pref.alpha_followup_only_daphne          service          weight 1 linear origin elicited
+  month.pref.beta_followup_only_icarus           service          weight 1 linear origin elicited
+  month.pref.medea_no_monday                     personal_strong  weight 1 linear origin elicited
+}

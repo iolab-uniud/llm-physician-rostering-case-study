@@ -1,0 +1,276 @@
+id,name,optional,start,end,area,pathology,center,occupies,occ_start,occ_end,min,max,desired,source
+night_duty_1,NIGHT DUTY,false,1T20:00,2T08:00,night_duty,,delphi,,,,1,1,1,model:night_duty
+pt1_s_2,PT1*,false,2T08:00,2T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_2,PT2*,false,2T08:00,2T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_2,ALPHA-1,false,2T08:30,2T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_2,ALPHA-FU,false,2T08:30,2T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+beta_th_2,BETA-TH,false,2T08:30,2T16:00,clinic,beta,thebes,,,,1,1,1,model:beta_th
+gamma_1_2,GAMMA-1,false,2T08:30,2T16:00,clinic,gamma,delphi,,,,1,1,1,model:gamma_1
+ot1_2,OT1,false,2T08:30,2T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+pt1_2,PT1,false,2T08:30,2T16:00,pre_therapy_1,,delphi,,,,3,3,3,model:pt1
+pt2_2,PT2,false,2T08:30,2T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2
+pt2_th_2,PT2-TH*,false,2T08:30,2T16:00,pre_therapy_2,,thebes,,,,1,1,1,model:pt2_th
+satellite_2,SATELLITE,false,2T08:30,2T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+ward_2,WARD,false,2T08:30,2T16:00,ward,,delphi,,,,1,2,2,model:ward
+night_duty_2,NIGHT DUTY,false,2T20:00,3T08:00,night_duty,,delphi,,,,1,1,1,model:night_duty
+pt1_s_3,PT1*,false,3T08:00,3T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_3,PT2*,false,3T08:00,3T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_3,ALPHA-1,false,3T08:30,3T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_3,ALPHA-FU,false,3T08:30,3T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+delta_1_3,DELTA-1,false,3T08:30,3T16:00,clinic,delta,delphi,,,,1,1,1,model:delta_1
+omega_1_3,OMEGA-1,false,3T08:30,3T16:00,clinic,omega,delphi,,,,1,1,1,model:omega_1
+ot1_3,OT1,false,3T08:30,3T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+pt1_3,PT1,false,3T08:30,3T16:00,pre_therapy_1,,delphi,,,,2,2,2,model:pt1
+pt1_th_3,PT1-TH*,false,3T08:30,3T16:00,pre_therapy_1,,thebes,,,,1,1,1,model:pt1_th
+pt2_3,PT2,false,3T08:30,3T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2
+satellite_3,SATELLITE,false,3T08:30,3T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+theta_1_3,THETA-1,false,3T08:30,3T16:00,clinic,theta,delphi,,,,1,1,1,model:theta_1
+ward_3,WARD,false,3T08:30,3T16:00,ward,,delphi,,,,1,2,2,model:ward
+day_duty_4,DAY DUTY,false,4T08:00,4T20:00,day_duty,,delphi,,,,1,1,1,model:day_duty
+pt1_s_4,PT1*,false,4T08:00,4T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_4,PT2*,false,4T08:00,4T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_4,ALPHA-1,false,4T08:30,4T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_4,ALPHA-FU,false,4T08:30,4T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+alpha_th_4,ALPHA-TH,false,4T08:30,4T16:00,clinic,alpha,thebes,,,,1,1,1,model:alpha_th
+beta_1_4,BETA-1,false,4T08:30,4T16:00,clinic,beta,delphi,,,,1,1,1,model:beta_1
+delta_1_4,DELTA-1,false,4T08:30,4T16:00,clinic,delta,delphi,,,,1,1,1,model:delta_1
+ot1_4,OT1,false,4T08:30,4T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+pt1_4,PT1,false,4T08:30,4T16:00,pre_therapy_1,,delphi,,,,2,2,2,model:pt1
+pt1_th_4,PT1-TH*,false,4T08:30,4T16:00,pre_therapy_1,,thebes,,,,1,1,1,model:pt1_th
+satellite_4,SATELLITE,false,4T08:30,4T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+ward_4,WARD,false,4T08:30,4T16:00,ward,,delphi,,,,1,2,2,model:ward
+night_duty_4,NIGHT DUTY,false,4T20:00,5T08:00,night_duty,,delphi,,,,1,1,1,model:night_duty
+pt1_s_5,PT1*,false,5T08:00,5T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_5,PT2*,false,5T08:00,5T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_5,ALPHA-1,false,5T08:30,5T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_5,ALPHA-FU,false,5T08:30,5T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+ot1_5,OT1,false,5T08:30,5T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+ot1_th_5,OT1-TH*,false,5T08:30,5T16:00,oral_therapy,,thebes,,,,1,1,1,model:ot1_th
+pt1_5,PT1,false,5T08:30,5T16:00,pre_therapy_1,,delphi,,,,3,3,3,model:pt1
+pt2_5,PT2,false,5T08:30,5T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2
+satellite_5,SATELLITE,false,5T08:30,5T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+ward_5,WARD,false,5T08:30,5T16:00,ward,,delphi,,,,1,2,2,model:ward
+pt1_s_6,PT1*,false,6T08:00,6T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_6,PT2*,false,6T08:00,6T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_6,ALPHA-1,false,6T08:30,6T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_6,ALPHA-FU,false,6T08:30,6T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+alpha_th_6,ALPHA-TH,false,6T08:30,6T16:00,clinic,alpha,thebes,,,,1,1,1,model:alpha_th
+beta_1_6,BETA-1,false,6T08:30,6T16:00,clinic,beta,delphi,,,,1,1,1,model:beta_1
+epsilon_1_6,EPSILON-1,false,6T08:30,6T16:00,clinic,epsilon,delphi,,,,1,1,1,model:epsilon_1
+ot1_6,OT1,false,6T08:30,6T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+pt1_6,PT1,false,6T08:30,6T16:00,pre_therapy_1,,delphi,,,,3,3,3,model:pt1
+pt2_6,PT2,false,6T08:30,6T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2
+pt2_th_6,PT2-TH*,false,6T08:30,6T16:00,pre_therapy_2,,thebes,,,,1,1,1,model:pt2_th
+satellite_6,SATELLITE,false,6T08:30,6T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+ward_6,WARD,false,6T08:30,6T16:00,ward,,delphi,,,,1,2,2,model:ward
+day_duty_7,DAY DUTY,false,7T08:00,7T20:00,day_duty,,delphi,,,,1,1,1,model:day_duty
+night_duty_7,NIGHT DUTY,false,7T20:00,8T08:00,night_duty,,delphi,,,,1,1,1,model:night_duty
+day_duty_8,DAY DUTY,false,8T08:00,8T20:00,day_duty,,delphi,,,,1,1,1,model:day_duty
+night_duty_8,NIGHT DUTY,false,8T20:00,9T08:00,night_duty,,delphi,,,,1,1,1,model:night_duty
+day_duty_9,DAY DUTY,false,9T08:00,9T20:00,day_duty,,delphi,,,,1,1,1,model:day_duty
+pt1_s_9,PT1*,false,9T08:00,9T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_9,PT2*,false,9T08:00,9T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_9,ALPHA-1,false,9T08:30,9T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_9,ALPHA-FU,false,9T08:30,9T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+beta_th_9,BETA-TH,false,9T08:30,9T16:00,clinic,beta,thebes,,,,1,1,1,model:beta_th
+gamma_1_9,GAMMA-1,false,9T08:30,9T16:00,clinic,gamma,delphi,,,,1,1,1,model:gamma_1
+ot1_9,OT1,false,9T08:30,9T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+pt1_9,PT1,false,9T08:30,9T16:00,pre_therapy_1,,delphi,,,,3,3,3,model:pt1
+pt2_9,PT2,false,9T08:30,9T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2
+pt2_th_9,PT2-TH*,false,9T08:30,9T16:00,pre_therapy_2,,thebes,,,,1,1,1,model:pt2_th
+satellite_9,SATELLITE,false,9T08:30,9T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+ward_9,WARD,false,9T08:30,9T16:00,ward,,delphi,,,,1,2,2,model:ward
+zeta_th_9,ZETA-TH,false,9T08:30,9T16:00,clinic,zeta,thebes,,,,1,1,1,model:zeta_th
+day_duty_10,DAY DUTY,false,10T08:00,10T20:00,day_duty,,delphi,,,,1,1,1,model:day_duty
+pt1_s_10,PT1*,false,10T08:00,10T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_10,PT2*,false,10T08:00,10T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_10,ALPHA-1,false,10T08:30,10T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_10,ALPHA-FU,false,10T08:30,10T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+ot1_10,OT1,false,10T08:30,10T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+pt1_10,PT1,false,10T08:30,10T16:00,pre_therapy_1,,delphi,,,,2,2,2,model:pt1
+pt1_th_10,PT1-TH*,false,10T08:30,10T16:00,pre_therapy_1,,thebes,,,,1,1,1,model:pt1_th
+pt2_10,PT2,false,10T08:30,10T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2
+satellite_10,SATELLITE,false,10T08:30,10T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+ward_10,WARD,false,10T08:30,10T16:00,ward,,delphi,,,,1,2,2,model:ward
+night_duty_10,NIGHT DUTY,false,10T20:00,11T08:00,night_duty,,delphi,,,,1,1,1,model:night_duty
+pt1_s_11,PT1*,false,11T08:00,11T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_11,PT2*,false,11T08:00,11T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_11,ALPHA-1,false,11T08:30,11T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_11,ALPHA-FU,false,11T08:30,11T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+alpha_th_11,ALPHA-TH,false,11T08:30,11T16:00,clinic,alpha,thebes,,,,1,1,1,model:alpha_th
+beta_1_11,BETA-1,false,11T08:30,11T16:00,clinic,beta,delphi,,,,1,1,1,model:beta_1
+beta_fu_11,BETA-FU,false,11T08:30,11T16:00,follow_up,beta,delphi,,,,1,1,1,model:beta_fu
+delta_1_11,DELTA-1,false,11T08:30,11T16:00,clinic,delta,delphi,,,,1,1,1,model:delta_1
+ot1_11,OT1,false,11T08:30,11T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+pt1_11,PT1,false,11T08:30,11T16:00,pre_therapy_1,,delphi,,,,2,2,2,model:pt1
+pt1_th_11,PT1-TH*,false,11T08:30,11T16:00,pre_therapy_1,,thebes,,,,1,1,1,model:pt1_th
+satellite_11,SATELLITE,false,11T08:30,11T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+ward_11,WARD,false,11T08:30,11T16:00,ward,,delphi,,,,1,2,2,model:ward
+day_duty_12,DAY DUTY,false,12T08:00,12T20:00,day_duty,,delphi,,,,1,1,1,model:day_duty
+pt1_s_12,PT1*,false,12T08:00,12T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_12,PT2*,false,12T08:00,12T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_12,ALPHA-1,false,12T08:30,12T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_12,ALPHA-FU,false,12T08:30,12T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+ot1_12,OT1,false,12T08:30,12T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+ot1_th_12,OT1-TH*,false,12T08:30,12T16:00,oral_therapy,,thebes,,,,1,1,1,model:ot1_th
+pt1_12,PT1,false,12T08:30,12T16:00,pre_therapy_1,,delphi,,,,3,3,3,model:pt1
+pt2_12,PT2,false,12T08:30,12T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2
+satellite_12,SATELLITE,false,12T08:30,12T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+theta_th_12,THETA-TH,false,12T08:30,12T16:00,clinic,theta,thebes,,,,1,1,1,model:theta_th
+ward_12,WARD,false,12T08:30,12T16:00,ward,,delphi,,,,1,2,2,model:ward
+night_duty_12,NIGHT DUTY,false,12T20:00,13T08:00,night_duty,,delphi,,,,1,1,1,model:night_duty
+pt1_s_13,PT1*,false,13T08:00,13T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_13,PT2*,false,13T08:00,13T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_13,ALPHA-1,false,13T08:30,13T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_13,ALPHA-FU,false,13T08:30,13T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+alpha_th_13,ALPHA-TH,false,13T08:30,13T16:00,clinic,alpha,thebes,,,,1,1,1,model:alpha_th
+beta_1_13,BETA-1,false,13T08:30,13T16:00,clinic,beta,delphi,,,,1,1,1,model:beta_1
+ot1_13,OT1,false,13T08:30,13T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+pt1_13,PT1,false,13T08:30,13T16:00,pre_therapy_1,,delphi,,,,3,3,3,model:pt1
+pt2_13,PT2,false,13T08:30,13T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2
+pt2_th_13,PT2-TH*,false,13T08:30,13T16:00,pre_therapy_2,,thebes,,,,1,1,1,model:pt2_th
+satellite_13,SATELLITE,false,13T08:30,13T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+ward_13,WARD,false,13T08:30,13T16:00,ward,,delphi,,,,1,2,2,model:ward
+night_duty_14,NIGHT DUTY,false,14T20:00,15T08:00,night_duty,,delphi,,,,1,1,1,model:night_duty
+day_duty_16,DAY DUTY,false,16T08:00,16T20:00,day_duty,,delphi,,,,1,1,1,model:day_duty
+pt1_s_16,PT1*,false,16T08:00,16T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_16,PT2*,false,16T08:00,16T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_16,ALPHA-1,false,16T08:30,16T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_16,ALPHA-FU,false,16T08:30,16T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+beta_th_16,BETA-TH,false,16T08:30,16T16:00,clinic,beta,thebes,,,,1,1,1,model:beta_th
+gamma_1_16,GAMMA-1,false,16T08:30,16T16:00,clinic,gamma,delphi,,,,1,1,1,model:gamma_1
+ot1_16,OT1,false,16T08:30,16T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+pt1_16,PT1,false,16T08:30,16T16:00,pre_therapy_1,,delphi,,,,3,3,3,model:pt1
+pt2_16,PT2,false,16T08:30,16T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2
+pt2_th_16,PT2-TH*,false,16T08:30,16T16:00,pre_therapy_2,,thebes,,,,1,1,1,model:pt2_th
+satellite_16,SATELLITE,false,16T08:30,16T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+ward_16,WARD,false,16T08:30,16T16:00,ward,,delphi,,,,1,2,2,model:ward
+night_duty_16,NIGHT DUTY,false,16T20:00,17T08:00,night_duty,,delphi,,,,1,1,1,model:night_duty
+day_duty_17,DAY DUTY,false,17T08:00,17T20:00,day_duty,,delphi,,,,1,1,1,model:day_duty
+pt1_s_17,PT1*,false,17T08:00,17T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_17,PT2*,false,17T08:00,17T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_17,ALPHA-1,false,17T08:30,17T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_17,ALPHA-FU,false,17T08:30,17T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+omega_1_17,OMEGA-1,false,17T08:30,17T16:00,clinic,omega,delphi,,,,1,1,1,model:omega_1
+ot1_17,OT1,false,17T08:30,17T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+pt1_17,PT1,false,17T08:30,17T16:00,pre_therapy_1,,delphi,,,,2,2,2,model:pt1
+pt1_th_17,PT1-TH*,false,17T08:30,17T16:00,pre_therapy_1,,thebes,,,,1,1,1,model:pt1_th
+pt2_17,PT2,false,17T08:30,17T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2
+satellite_17,SATELLITE,false,17T08:30,17T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+theta_1_17,THETA-1,false,17T08:30,17T16:00,clinic,theta,delphi,,,,1,1,1,model:theta_1
+ward_17,WARD,false,17T08:30,17T16:00,ward,,delphi,,,,1,2,2,model:ward
+pt1_s_18,PT1*,false,18T08:00,18T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_18,PT2*,false,18T08:00,18T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_18,ALPHA-1,false,18T08:30,18T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_18,ALPHA-FU,false,18T08:30,18T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+alpha_th_18,ALPHA-TH,false,18T08:30,18T16:00,clinic,alpha,thebes,,,,1,1,1,model:alpha_th
+beta_1_18,BETA-1,false,18T08:30,18T16:00,clinic,beta,delphi,,,,1,1,1,model:beta_1
+delta_1_18,DELTA-1,false,18T08:30,18T16:00,clinic,delta,delphi,,,,1,1,1,model:delta_1
+ot1_18,OT1,false,18T08:30,18T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+pt1_18,PT1,false,18T08:30,18T16:00,pre_therapy_1,,delphi,,,,2,2,2,model:pt1
+pt1_th_18,PT1-TH*,false,18T08:30,18T16:00,pre_therapy_1,,thebes,,,,1,1,1,model:pt1_th
+satellite_18,SATELLITE,false,18T08:30,18T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+ward_18,WARD,false,18T08:30,18T16:00,ward,,delphi,,,,1,2,2,model:ward
+night_duty_18,NIGHT DUTY,false,18T20:00,19T08:00,night_duty,,delphi,,,,1,1,1,model:night_duty
+pt1_s_19,PT1*,false,19T08:00,19T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_19,PT2*,false,19T08:00,19T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_19,ALPHA-1,false,19T08:30,19T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_19,ALPHA-FU,false,19T08:30,19T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+ot1_19,OT1,false,19T08:30,19T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+ot1_th_19,OT1-TH*,false,19T08:30,19T16:00,oral_therapy,,thebes,,,,1,1,1,model:ot1_th
+pt1_19,PT1,false,19T08:30,19T16:00,pre_therapy_1,,delphi,,,,3,3,3,model:pt1
+pt2_19,PT2,false,19T08:30,19T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2
+satellite_19,SATELLITE,false,19T08:30,19T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+ward_19,WARD,false,19T08:30,19T16:00,ward,,delphi,,,,1,2,2,model:ward
+day_duty_20,DAY DUTY,false,20T08:00,20T20:00,day_duty,,delphi,,,,1,1,1,model:day_duty
+pt1_s_20,PT1*,false,20T08:00,20T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_20,PT2*,false,20T08:00,20T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_20,ALPHA-1,false,20T08:30,20T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_20,ALPHA-FU,false,20T08:30,20T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+alpha_th_20,ALPHA-TH,false,20T08:30,20T16:00,clinic,alpha,thebes,,,,1,1,1,model:alpha_th
+beta_1_20,BETA-1,false,20T08:30,20T16:00,clinic,beta,delphi,,,,1,1,1,model:beta_1
+delta_1_20,DELTA-1,false,20T08:30,20T16:00,clinic,delta,delphi,,,,1,1,1,model:delta_1
+ot1_20,OT1,false,20T08:30,20T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+pt1_20,PT1,false,20T08:30,20T16:00,pre_therapy_1,,delphi,,,,3,3,3,model:pt1
+pt2_20,PT2,false,20T08:30,20T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2
+pt2_th_20,PT2-TH*,false,20T08:30,20T16:00,pre_therapy_2,,thebes,,,,1,1,1,model:pt2_th
+satellite_20,SATELLITE,false,20T08:30,20T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+ward_20,WARD,false,20T08:30,20T16:00,ward,,delphi,,,,1,2,2,model:ward
+day_duty_22,DAY DUTY,false,22T08:00,22T20:00,day_duty,,delphi,,,,1,1,1,model:day_duty
+night_duty_22,NIGHT DUTY,false,22T20:00,23T08:00,night_duty,,delphi,,,,1,1,1,model:night_duty
+pt1_s_23,PT1*,false,23T08:00,23T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_23,PT2*,false,23T08:00,23T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_23,ALPHA-1,false,23T08:30,23T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_23,ALPHA-FU,false,23T08:30,23T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+beta_th_23,BETA-TH,false,23T08:30,23T16:00,clinic,beta,thebes,,,,1,1,1,model:beta_th
+ot1_23,OT1,false,23T08:30,23T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+pt1_23,PT1,false,23T08:30,23T16:00,pre_therapy_1,,delphi,,,,3,3,3,model:pt1
+pt2_23,PT2,false,23T08:30,23T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2
+pt2_th_23,PT2-TH*,false,23T08:30,23T16:00,pre_therapy_2,,thebes,,,,1,1,1,model:pt2_th
+satellite_23,SATELLITE,false,23T08:30,23T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+ward_23,WARD,false,23T08:30,23T16:00,ward,,delphi,,,,1,2,2,model:ward
+zeta_th_23,ZETA-TH,false,23T08:30,23T16:00,clinic,zeta,thebes,,,,1,1,1,model:zeta_th
+day_duty_24,DAY DUTY,false,24T08:00,24T20:00,day_duty,,delphi,,,,1,1,1,model:day_duty
+pt1_s_24,PT1*,false,24T08:00,24T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_24,PT2*,false,24T08:00,24T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_24,ALPHA-1,false,24T08:30,24T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_24,ALPHA-FU,false,24T08:30,24T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+ot1_24,OT1,false,24T08:30,24T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+pt1_24,PT1,false,24T08:30,24T16:00,pre_therapy_1,,delphi,,,,2,2,2,model:pt1
+pt1_th_24,PT1-TH*,false,24T08:30,24T16:00,pre_therapy_1,,thebes,,,,1,1,1,model:pt1_th
+pt2_24,PT2,false,24T08:30,24T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2
+satellite_24,SATELLITE,false,24T08:30,24T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+ward_24,WARD,false,24T08:30,24T16:00,ward,,delphi,,,,1,2,2,model:ward
+pt1_s_25,PT1*,false,25T08:00,25T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_25,PT2*,false,25T08:00,25T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_25,ALPHA-1,false,25T08:30,25T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_25,ALPHA-FU,false,25T08:30,25T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+alpha_th_25,ALPHA-TH,false,25T08:30,25T16:00,clinic,alpha,thebes,,,,1,1,1,model:alpha_th
+beta_1_25,BETA-1,false,25T08:30,25T16:00,clinic,beta,delphi,,,,1,1,1,model:beta_1
+beta_fu_25,BETA-FU,false,25T08:30,25T16:00,follow_up,beta,delphi,,,,1,1,1,model:beta_fu
+delta_1_25,DELTA-1,false,25T08:30,25T16:00,clinic,delta,delphi,,,,1,1,1,model:delta_1
+ot1_25,OT1,false,25T08:30,25T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+pt1_25,PT1,false,25T08:30,25T16:00,pre_therapy_1,,delphi,,,,2,2,2,model:pt1
+pt1_th_25,PT1-TH*,false,25T08:30,25T16:00,pre_therapy_1,,thebes,,,,1,1,1,model:pt1_th
+satellite_25,SATELLITE,false,25T08:30,25T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+ward_25,WARD,false,25T08:30,25T16:00,ward,,delphi,,,,1,2,2,model:ward
+night_duty_25,NIGHT DUTY,false,25T20:00,26T08:00,night_duty,,delphi,,,,1,1,1,model:night_duty
+pt1_s_26,PT1*,false,26T08:00,26T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_26,PT2*,false,26T08:00,26T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_26,ALPHA-1,false,26T08:30,26T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_26,ALPHA-FU,false,26T08:30,26T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+ot1_26,OT1,false,26T08:30,26T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+ot1_th_26,OT1-TH*,false,26T08:30,26T16:00,oral_therapy,,thebes,,,,1,1,1,model:ot1_th
+pt1_26,PT1,false,26T08:30,26T16:00,pre_therapy_1,,delphi,,,,3,3,3,model:pt1
+pt2_26,PT2,false,26T08:30,26T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2
+satellite_26,SATELLITE,false,26T08:30,26T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+theta_th_26,THETA-TH,false,26T08:30,26T16:00,clinic,theta,thebes,,,,1,1,1,model:theta_th
+ward_26,WARD,false,26T08:30,26T16:00,ward,,delphi,,,,1,2,2,model:ward
+night_duty_26,NIGHT DUTY,false,26T20:00,27T08:00,night_duty,,delphi,,,,1,1,1,model:night_duty
+day_duty_27,DAY DUTY,false,27T08:00,27T20:00,day_duty,,delphi,,,,1,1,1,model:day_duty
+pt1_s_27,PT1*,false,27T08:00,27T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_27,PT2*,false,27T08:00,27T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_27,ALPHA-1,false,27T08:30,27T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_27,ALPHA-FU,false,27T08:30,27T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+alpha_th_27,ALPHA-TH,false,27T08:30,27T16:00,clinic,alpha,thebes,,,,1,1,1,model:alpha_th
+beta_1_27,BETA-1,false,27T08:30,27T16:00,clinic,beta,delphi,,,,1,1,1,model:beta_1
+epsilon_1_27,EPSILON-1,false,27T08:30,27T16:00,clinic,epsilon,delphi,,,,1,1,1,model:epsilon_1
+ot1_27,OT1,false,27T08:30,27T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+pt1_27,PT1,false,27T08:30,27T16:00,pre_therapy_1,,delphi,,,,3,3,3,model:pt1
+pt2_27,PT2,false,27T08:30,27T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2
+pt2_th_27,PT2-TH*,false,27T08:30,27T16:00,pre_therapy_2,,thebes,,,,1,1,1,model:pt2_th
+satellite_27,SATELLITE,false,27T08:30,27T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+ward_27,WARD,false,27T08:30,27T16:00,ward,,delphi,,,,1,2,2,model:ward
+night_duty_28,NIGHT DUTY,false,28T20:00,29T08:00,night_duty,,delphi,,,,1,1,1,model:night_duty
+pt1_s_30,PT1*,false,30T08:00,30T16:00,pre_therapy_1,,delphi,,,,1,1,1,model:pt1_s
+pt2_s_30,PT2*,false,30T08:00,30T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2_s
+alpha_1_30,ALPHA-1,false,30T08:30,30T16:00,clinic,alpha,delphi,,,,1,1,1,model:alpha_1
+alpha_fu_30,ALPHA-FU,false,30T08:30,30T16:00,follow_up,alpha,delphi,,,,1,1,1,model:alpha_fu
+beta_th_30,BETA-TH,false,30T08:30,30T16:00,clinic,beta,thebes,,,,1,1,1,model:beta_th
+ot1_30,OT1,false,30T08:30,30T16:00,oral_therapy,,delphi,,,,1,1,1,model:ot1
+pt1_30,PT1,false,30T08:30,30T16:00,pre_therapy_1,,delphi,,,,3,3,3,model:pt1
+pt2_30,PT2,false,30T08:30,30T16:00,pre_therapy_2,,delphi,,,,1,1,1,model:pt2
+pt2_th_30,PT2-TH*,false,30T08:30,30T16:00,pre_therapy_2,,thebes,,,,1,1,1,model:pt2_th
+satellite_30,SATELLITE,false,30T08:30,30T16:00,satellite,,ithaca,,,,2,2,2,model:satellite
+ward_30,WARD,false,30T08:30,30T16:00,ward,,delphi,,,,1,2,2,model:ward
+night_duty_30,NIGHT DUTY,false,30T20:00,31T08:00,night_duty,,delphi,,,,1,1,1,model:night_duty

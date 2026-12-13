@@ -1,0 +1,2987 @@
+[
+ {
+  "id": "data-1",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "2",
+   "activity": "day_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:23+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:05+00:00"
+ },
+ {
+  "id": "data-2",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "3",
+   "activity": "day_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:23+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:05+00:00"
+ },
+ {
+  "id": "data-3",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "5",
+   "activity": "day_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:23+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:05+00:00"
+ },
+ {
+  "id": "data-4",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "6",
+   "activity": "day_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:23+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:05+00:00"
+ },
+ {
+  "id": "data-5",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "11",
+   "activity": "day_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:23+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:05+00:00"
+ },
+ {
+  "id": "data-6",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "13",
+   "activity": "day_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:23+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:06+00:00"
+ },
+ {
+  "id": "data-7",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "18",
+   "activity": "day_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:24+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:06+00:00"
+ },
+ {
+  "id": "data-8",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "19",
+   "activity": "day_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:24+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:06+00:00"
+ },
+ {
+  "id": "data-9",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "23",
+   "activity": "day_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:24+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:06+00:00"
+ },
+ {
+  "id": "data-10",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "25",
+   "activity": "day_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:24+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:06+00:00"
+ },
+ {
+  "id": "data-11",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "26",
+   "activity": "day_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:24+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:06+00:00"
+ },
+ {
+  "id": "data-12",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "30",
+   "activity": "day_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:24+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:06+00:00"
+ },
+ {
+  "id": "data-13",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "7",
+   "activity": "day_duty",
+   "change": "add",
+   "start": "08:00",
+   "end": "20:00",
+   "min": "1",
+   "max": "1",
+   "desired": "1"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:24+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:07+00:00"
+ },
+ {
+  "id": "data-14",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "8",
+   "activity": "day_duty",
+   "change": "add",
+   "start": "08:00",
+   "end": "20:00",
+   "min": "1",
+   "max": "1",
+   "desired": "1"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:24+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:07+00:00"
+ },
+ {
+  "id": "data-15",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "22",
+   "activity": "day_duty",
+   "change": "add",
+   "start": "08:00",
+   "end": "20:00",
+   "min": "1",
+   "max": "1",
+   "desired": "1"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:24+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:07+00:00"
+ },
+ {
+  "id": "data-16",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "3",
+   "activity": "night_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:24+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:07+00:00"
+ },
+ {
+  "id": "data-17",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "5",
+   "activity": "night_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:24+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:07+00:00"
+ },
+ {
+  "id": "data-18",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "6",
+   "activity": "night_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:24+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:07+00:00"
+ },
+ {
+  "id": "data-19",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "9",
+   "activity": "night_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:24+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:07+00:00"
+ },
+ {
+  "id": "data-20",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "11",
+   "activity": "night_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:24+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:07+00:00"
+ },
+ {
+  "id": "data-21",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "13",
+   "activity": "night_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:25+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:08+00:00"
+ },
+ {
+  "id": "data-22",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "17",
+   "activity": "night_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:25+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:08+00:00"
+ },
+ {
+  "id": "data-23",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "19",
+   "activity": "night_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:25+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:08+00:00"
+ },
+ {
+  "id": "data-24",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "20",
+   "activity": "night_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:25+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:08+00:00"
+ },
+ {
+  "id": "data-25",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "23",
+   "activity": "night_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:25+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:08+00:00"
+ },
+ {
+  "id": "data-26",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "24",
+   "activity": "night_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:25+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:08+00:00"
+ },
+ {
+  "id": "data-27",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "27",
+   "activity": "night_duty",
+   "change": "remove",
+   "start": "",
+   "end": "",
+   "min": "",
+   "max": "",
+   "desired": ""
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:25+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:08+00:00"
+ },
+ {
+  "id": "data-28",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "1",
+   "activity": "night_duty",
+   "change": "add",
+   "start": "20:00",
+   "end": "08:00",
+   "min": "1",
+   "max": "1",
+   "desired": "1"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:25+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:08+00:00"
+ },
+ {
+  "id": "data-29",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "7",
+   "activity": "night_duty",
+   "change": "add",
+   "start": "20:00",
+   "end": "08:00",
+   "min": "1",
+   "max": "1",
+   "desired": "1"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:25+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:09+00:00"
+ },
+ {
+  "id": "data-30",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "8",
+   "activity": "night_duty",
+   "change": "add",
+   "start": "20:00",
+   "end": "08:00",
+   "min": "1",
+   "max": "1",
+   "desired": "1"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:25+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:09+00:00"
+ },
+ {
+  "id": "data-31",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "14",
+   "activity": "night_duty",
+   "change": "add",
+   "start": "20:00",
+   "end": "08:00",
+   "min": "1",
+   "max": "1",
+   "desired": "1"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:25+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:09+00:00"
+ },
+ {
+  "id": "data-32",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "22",
+   "activity": "night_duty",
+   "change": "add",
+   "start": "20:00",
+   "end": "08:00",
+   "min": "1",
+   "max": "1",
+   "desired": "1"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:25+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:09+00:00"
+ },
+ {
+  "id": "data-33",
+  "op": "add",
+  "table": "exceptions",
+  "values": {
+   "day": "28",
+   "activity": "night_duty",
+   "change": "add",
+   "start": "20:00",
+   "end": "08:00",
+   "min": "1",
+   "max": "1",
+   "desired": "1"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:36:25+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:41:09+00:00"
+ },
+ {
+  "id": "data-34",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "4",
+   "activity": "day_duty",
+   "doctor": "andromache"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:37+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:08+00:00"
+ },
+ {
+  "id": "data-35",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "7",
+   "activity": "day_duty",
+   "doctor": "ajax"
+  },
+  "status": "withdrawn",
+  "time": "2026-12-12T14:42:37+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:45:16+00:00"
+ },
+ {
+  "id": "data-36",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "8",
+   "activity": "day_duty",
+   "doctor": "antigone"
+  },
+  "status": "withdrawn",
+  "time": "2026-12-12T14:42:37+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:45:17+00:00"
+ },
+ {
+  "id": "data-37",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "9",
+   "activity": "day_duty",
+   "doctor": "odysseus"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:37+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:08+00:00"
+ },
+ {
+  "id": "data-38",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "10",
+   "activity": "day_duty",
+   "doctor": "perseus"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:37+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:09+00:00"
+ },
+ {
+  "id": "data-39",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "12",
+   "activity": "day_duty",
+   "doctor": "ajax"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:37+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:09+00:00"
+ },
+ {
+  "id": "data-40",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "16",
+   "activity": "day_duty",
+   "doctor": "heracles"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:37+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:09+00:00"
+ },
+ {
+  "id": "data-41",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "17",
+   "activity": "day_duty",
+   "doctor": "jason"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:37+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:09+00:00"
+ },
+ {
+  "id": "data-42",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "20",
+   "activity": "day_duty",
+   "doctor": "castor"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:38+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:09+00:00"
+ },
+ {
+  "id": "data-43",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "22",
+   "activity": "day_duty",
+   "doctor": "iphigenia"
+  },
+  "status": "withdrawn",
+  "time": "2026-12-12T14:42:38+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:45:18+00:00"
+ },
+ {
+  "id": "data-44",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "24",
+   "activity": "day_duty",
+   "doctor": "orestes"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:38+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:09+00:00"
+ },
+ {
+  "id": "data-45",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "27",
+   "activity": "day_duty",
+   "doctor": "theseus"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:38+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:09+00:00"
+ },
+ {
+  "id": "data-46",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "1",
+   "activity": "night_duty",
+   "doctor": "odysseus"
+  },
+  "status": "withdrawn",
+  "time": "2026-12-12T14:42:38+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:45:19+00:00"
+ },
+ {
+  "id": "data-47",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "2",
+   "activity": "night_duty",
+   "doctor": "jason"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:38+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:10+00:00"
+ },
+ {
+  "id": "data-48",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "4",
+   "activity": "night_duty",
+   "doctor": "hippolyta"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:38+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:10+00:00"
+ },
+ {
+  "id": "data-49",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "7",
+   "activity": "night_duty",
+   "doctor": "medea"
+  },
+  "status": "withdrawn",
+  "time": "2026-12-12T14:42:38+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:45:20+00:00"
+ },
+ {
+  "id": "data-50",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "8",
+   "activity": "night_duty",
+   "doctor": "heracles"
+  },
+  "status": "withdrawn",
+  "time": "2026-12-12T14:42:38+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:45:21+00:00"
+ },
+ {
+  "id": "data-51",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "10",
+   "activity": "night_duty",
+   "doctor": "iphigenia"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:38+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:10+00:00"
+ },
+ {
+  "id": "data-52",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "12",
+   "activity": "night_duty",
+   "doctor": "andromache"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:38+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:10+00:00"
+ },
+ {
+  "id": "data-53",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "14",
+   "activity": "night_duty",
+   "doctor": "atalanta"
+  },
+  "status": "withdrawn",
+  "time": "2026-12-12T14:42:38+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:45:21+00:00"
+ },
+ {
+  "id": "data-54",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "16",
+   "activity": "night_duty",
+   "doctor": "antigone"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:38+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:10+00:00"
+ },
+ {
+  "id": "data-55",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "18",
+   "activity": "night_duty",
+   "doctor": "castor"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:38+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:10+00:00"
+ },
+ {
+  "id": "data-56",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "22",
+   "activity": "night_duty",
+   "doctor": "hippolyta"
+  },
+  "status": "withdrawn",
+  "time": "2026-12-12T14:42:38+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:45:22+00:00"
+ },
+ {
+  "id": "data-57",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "25",
+   "activity": "night_duty",
+   "doctor": "odysseus"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:38+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:10+00:00"
+ },
+ {
+  "id": "data-58",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "26",
+   "activity": "night_duty",
+   "doctor": "heracles"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:39+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:11+00:00"
+ },
+ {
+  "id": "data-59",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "28",
+   "activity": "night_duty",
+   "doctor": "diomedes"
+  },
+  "status": "withdrawn",
+  "time": "2026-12-12T14:42:39+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:45:23+00:00"
+ },
+ {
+  "id": "data-60",
+  "op": "add",
+  "table": "preassignments",
+  "values": {
+   "day": "30",
+   "activity": "night_duty",
+   "doctor": "theseus"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:42:39+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:55:11+00:00"
+ },
+ {
+  "id": "data-61",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "achilles",
+   "from": "30T08:00",
+   "to": "30T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:42+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-62",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "antigone",
+   "from": "13T08:00",
+   "to": "13T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:42+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-63",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "antigone",
+   "from": "20T08:00",
+   "to": "20T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:42+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-64",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "antigone",
+   "from": "25T08:00",
+   "to": "25T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:42+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-65",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "antigone",
+   "from": "26T08:00",
+   "to": "26T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:43+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-66",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "ariadne",
+   "from": "5T08:00",
+   "to": "5T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:43+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-67",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "ariadne",
+   "from": "20T08:00",
+   "to": "20T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:43+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-68",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "atalanta",
+   "from": "25T08:00",
+   "to": "25T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:43+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-69",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "atalanta",
+   "from": "26T08:00",
+   "to": "26T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:43+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-70",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "atalanta",
+   "from": "27T08:00",
+   "to": "27T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:43+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-71",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "atalanta",
+   "from": "30T08:00",
+   "to": "30T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:43+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-72",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "castor",
+   "from": "6T08:00",
+   "to": "6T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:43+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-73",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "castor",
+   "from": "9T08:00",
+   "to": "9T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:43+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-74",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "castor",
+   "from": "16T08:00",
+   "to": "16T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:43+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-75",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "castor",
+   "from": "17T08:00",
+   "to": "17T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:43+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-76",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "diomedes",
+   "from": "5T08:00",
+   "to": "5T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:43+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-77",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "diomedes",
+   "from": "6T08:00",
+   "to": "6T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:43+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-78",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "diomedes",
+   "from": "18T08:00",
+   "to": "18T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:43+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-79",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "diomedes",
+   "from": "19T08:00",
+   "to": "19T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:43+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-80",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "diomedes",
+   "from": "20T08:00",
+   "to": "20T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:44+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-81",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "diomedes",
+   "from": "27T08:00",
+   "to": "27T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:44+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-82",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "electra",
+   "from": "3T08:00",
+   "to": "3T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:44+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-83",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "electra",
+   "from": "23T08:00",
+   "to": "23T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:44+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-84",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "electra",
+   "from": "30T08:00",
+   "to": "30T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:44+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-85",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "hector",
+   "from": "5T08:00",
+   "to": "5T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:44+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-86",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "hector",
+   "from": "23T08:00",
+   "to": "23T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:44+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-87",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "2T08:00",
+   "to": "2T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:44+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-88",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "3T08:00",
+   "to": "3T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:44+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-89",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "4T08:00",
+   "to": "4T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:44+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-90",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "5T08:00",
+   "to": "5T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:44+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-91",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "6T08:00",
+   "to": "6T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:44+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-92",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "9T08:00",
+   "to": "9T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:44+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-93",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "10T08:00",
+   "to": "10T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:44+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-94",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "11T08:00",
+   "to": "11T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:44+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-95",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "12T08:00",
+   "to": "12T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:45+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-96",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "13T08:00",
+   "to": "13T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:45+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-97",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "16T08:00",
+   "to": "16T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:45+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-98",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "17T08:00",
+   "to": "17T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:45+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-99",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "18T08:00",
+   "to": "18T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:45+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-100",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "19T08:00",
+   "to": "19T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:45+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-101",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "20T08:00",
+   "to": "20T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:45+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-102",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "23T08:00",
+   "to": "23T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:45+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-103",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "24T08:00",
+   "to": "24T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:45+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-104",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "25T08:00",
+   "to": "25T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:45+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-105",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "26T08:00",
+   "to": "26T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:45+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-106",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "27T08:00",
+   "to": "27T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:45+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-107",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "helen",
+   "from": "30T08:00",
+   "to": "30T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:45+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-108",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "heracles",
+   "from": "4T08:00",
+   "to": "4T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:45+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-109",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "heracles",
+   "from": "5T08:00",
+   "to": "5T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:46+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-110",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "heracles",
+   "from": "6T08:00",
+   "to": "6T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:46+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-111",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "heracles",
+   "from": "10T08:00",
+   "to": "10T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:46+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-112",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "heracles",
+   "from": "12T08:00",
+   "to": "12T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:46+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-113",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "heracles",
+   "from": "13T08:00",
+   "to": "13T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:46+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-114",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "heracles",
+   "from": "17T08:00",
+   "to": "17T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:46+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-115",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "heracles",
+   "from": "25T08:00",
+   "to": "25T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:46+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-116",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "hippolyta",
+   "from": "3T08:00",
+   "to": "3T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:46+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-117",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "hippolyta",
+   "from": "11T08:00",
+   "to": "11T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:46+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-118",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "hippolyta",
+   "from": "19T08:00",
+   "to": "19T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:46+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-119",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "hippolyta",
+   "from": "27T08:00",
+   "to": "27T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:46+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-120",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "iphigenia",
+   "from": "6T08:00",
+   "to": "6T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:46+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-121",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "iphigenia",
+   "from": "9T08:00",
+   "to": "9T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:46+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-122",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "iphigenia",
+   "from": "13T08:00",
+   "to": "13T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:46+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-123",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "iphigenia",
+   "from": "17T08:00",
+   "to": "17T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:47+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-124",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "iphigenia",
+   "from": "25T08:00",
+   "to": "25T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:47+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-125",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "jason",
+   "from": "11T08:00",
+   "to": "11T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:47+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-126",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "jason",
+   "from": "16T08:00",
+   "to": "16T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:47+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-127",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "jason",
+   "from": "24T08:00",
+   "to": "24T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:47+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-128",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "medea",
+   "from": "2T08:00",
+   "to": "2T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:47+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-129",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "medea",
+   "from": "5T08:00",
+   "to": "5T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:47+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-130",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "medea",
+   "from": "6T08:00",
+   "to": "6T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:47+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-131",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "medea",
+   "from": "9T08:00",
+   "to": "9T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:47+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-132",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "medea",
+   "from": "19T08:00",
+   "to": "19T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:47+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-133",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "medea",
+   "from": "20T08:00",
+   "to": "20T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:47+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-134",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "medea",
+   "from": "25T08:00",
+   "to": "25T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:47+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-135",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "medea",
+   "from": "26T08:00",
+   "to": "26T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:47+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-136",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "medea",
+   "from": "27T08:00",
+   "to": "27T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:47+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-137",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "medea",
+   "from": "30T08:00",
+   "to": "30T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:47+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-138",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "odysseus",
+   "from": "3T08:00",
+   "to": "3T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:48+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-139",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "odysseus",
+   "from": "12T08:00",
+   "to": "12T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:48+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-140",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "odysseus",
+   "from": "13T08:00",
+   "to": "13T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:48+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-141",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "odysseus",
+   "from": "30T08:00",
+   "to": "30T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:48+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-142",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "orestes",
+   "from": "9T08:00",
+   "to": "9T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:48+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-143",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "orestes",
+   "from": "10T08:00",
+   "to": "10T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:48+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-144",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "orestes",
+   "from": "11T08:00",
+   "to": "11T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:48+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-145",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "orestes",
+   "from": "13T08:00",
+   "to": "13T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:48+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-146",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "patroclus",
+   "from": "6T08:00",
+   "to": "6T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:48+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-147",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "patroclus",
+   "from": "13T08:00",
+   "to": "13T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:48+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-148",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "patroclus",
+   "from": "23T08:00",
+   "to": "23T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:48+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-149",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "patroclus",
+   "from": "24T08:00",
+   "to": "24T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:48+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-150",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "patroclus",
+   "from": "25T08:00",
+   "to": "25T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:48+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-151",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "patroclus",
+   "from": "26T08:00",
+   "to": "26T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:48+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-152",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "patroclus",
+   "from": "27T08:00",
+   "to": "27T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:49+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-153",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "patroclus",
+   "from": "30T08:00",
+   "to": "30T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:49+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-154",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "2T08:00",
+   "to": "2T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:49+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-155",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "3T08:00",
+   "to": "3T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:49+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-156",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "4T08:00",
+   "to": "4T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:49+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-157",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "5T08:00",
+   "to": "5T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:49+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-158",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "6T08:00",
+   "to": "6T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:49+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-159",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "9T08:00",
+   "to": "9T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:49+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-160",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "10T08:00",
+   "to": "10T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:49+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-161",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "11T08:00",
+   "to": "11T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:49+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-162",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "12T08:00",
+   "to": "12T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:49+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-163",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "13T08:00",
+   "to": "13T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:49+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-164",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "16T08:00",
+   "to": "16T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:49+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-165",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "17T08:00",
+   "to": "17T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:49+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-166",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "18T08:00",
+   "to": "18T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:49+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-167",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "19T08:00",
+   "to": "19T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:50+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-168",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "20T08:00",
+   "to": "20T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:50+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-169",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "23T08:00",
+   "to": "23T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:50+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-170",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "24T08:00",
+   "to": "24T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:50+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-171",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "25T08:00",
+   "to": "25T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:50+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-172",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "26T08:00",
+   "to": "26T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:50+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-173",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "27T08:00",
+   "to": "27T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:50+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-174",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "penelope",
+   "from": "30T08:00",
+   "to": "30T20:00",
+   "reason": "AG"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:50+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-175",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "theseus",
+   "from": "2T08:00",
+   "to": "2T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:50+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-176",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "theseus",
+   "from": "3T08:00",
+   "to": "3T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:50+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-177",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "theseus",
+   "from": "4T08:00",
+   "to": "4T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:50+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-178",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "theseus",
+   "from": "5T08:00",
+   "to": "5T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:50+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-179",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "theseus",
+   "from": "6T08:00",
+   "to": "6T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:50+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-180",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "theseus",
+   "from": "9T08:00",
+   "to": "9T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:50+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-181",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "theseus",
+   "from": "10T08:00",
+   "to": "10T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:51+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-182",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "theseus",
+   "from": "11T08:00",
+   "to": "11T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:51+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-183",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "theseus",
+   "from": "12T08:00",
+   "to": "12T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:51+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-184",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "theseus",
+   "from": "13T08:00",
+   "to": "13T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:51+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-185",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "theseus",
+   "from": "20T08:00",
+   "to": "20T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:51+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-186",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "theseus",
+   "from": "23T08:00",
+   "to": "23T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:51+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-187",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "theseus",
+   "from": "25T08:00",
+   "to": "25T20:00",
+   "reason": "F"
+  },
+  "status": "approved",
+  "time": "2026-12-12T14:56:51+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T14:59:07+00:00"
+ },
+ {
+  "id": "data-188",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "andromache",
+   "from": "23T08:00",
+   "to": "23T20:00",
+   "reason": "CS"
+  },
+  "status": "approved",
+  "time": "2026-12-12T15:32:52+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T15:41:49+00:00"
+ },
+ {
+  "id": "data-189",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "castor",
+   "from": "23T08:00",
+   "to": "23T20:00",
+   "reason": "CS"
+  },
+  "status": "approved",
+  "time": "2026-12-12T15:32:52+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T15:41:49+00:00"
+ },
+ {
+  "id": "data-190",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "jason",
+   "from": "23T08:00",
+   "to": "23T20:00",
+   "reason": "CS"
+  },
+  "status": "approved",
+  "time": "2026-12-12T15:32:52+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T15:41:49+00:00"
+ },
+ {
+  "id": "data-191",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "orestes",
+   "from": "23T08:00",
+   "to": "23T20:00",
+   "reason": "CS"
+  },
+  "status": "approved",
+  "time": "2026-12-12T15:32:52+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T15:41:49+00:00"
+ },
+ {
+  "id": "data-192",
+  "op": "add",
+  "table": "unavailability",
+  "values": {
+   "doctor": "perseus",
+   "from": "23T08:00",
+   "to": "23T20:00",
+   "reason": "CS"
+  },
+  "status": "withdrawn",
+  "time": "2026-12-12T15:32:52+00:00",
+  "by": "Asclepius",
+  "decided": "2026-12-12T15:37:26+00:00"
+ }
+]

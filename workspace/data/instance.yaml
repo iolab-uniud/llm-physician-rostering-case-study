@@ -1,0 +1,27 @@
+# Le tabelle dell'unità, vuote (2026-12-10): solo lo schema.
+dimensions:
+  contract: []
+  center: []
+  area: []
+  pathology: []
+  resource: []
+compatible: {}
+local_holidays: []
+activity_attributes: {min: Int, max: Int, desired: Int}
+tables:
+  unavailability:
+    file: unavailability.csv
+    key: [doctor, from, reason]
+    columns:
+      doctor: Doctor
+      from: Instant
+      to: Instant
+      reason: [AG, CO, CP, CS, F, FT, POST, PRE, UNI]
+  fixed:
+    file: fixed.csv
+    key: [doctor, activity]
+    columns: {doctor: Doctor, activity: Activity}
+  capacity:
+    file: capacity.csv
+    key: [resource, day]
+    columns: {resource: resource, day: Day, capacity: Int}

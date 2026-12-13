@@ -1,0 +1,126 @@
+// The RRL prelude: standard macros and rules, in the grammar of the Core (rrl-0.3.md §8)
+
+// ── Assignment ───────────────────────────────────────────────────────────────
+
+macro forbid(S: set Doctor as d, A: set Activity as a) allows strict, hard :=
+  forall d in S, a in A : not assigned(d, a)
+
+// It does not hold on the activities that overlap an unavailability (suspended instances)
+macro require(S: set Doctor as d, A: set Activity as a) allows strict, hard :=
+  forall d in S, a in A | not absent(d, a) : assigned(d, a)
+
+macro avoid(S: set Doctor as d, A: set Activity as a) allows soft :=
+  forall d in S, a in A : not assigned(d, a)
+
+// every assignment of S outside A costs
+macro prefer(S: set Doctor as d, A: set Activity as a) allows soft :=
+  forall d in S, a: Activity | a not in A : not assigned(d, a)
+
+// every assignment of A to physicians outside S costs
+macro reserve(S: set Doctor as d, A: set Activity as a) allows soft :=
+  forall a in A, d: Doctor | d not in S : not assigned(d, a)
+
+// ── Measures ─────────────────────────────────────────────────────────────────
+
+macro staffing(a: Activity) : Int :=
+  count{ d: Doctor | assigned(d, a) }
+
+// a candidate activity is open if it has at least one physician
+macro open(a: Activity) :=
+  staffing(a) >= 1
+
+// an activity "happens" if it is mandatory or open (it occupies the resources)
+macro happens(a: Activity) :=
+  not a.optional or open(a)
+
+macro assignments(d: Doctor, A: set Activity) : Int :=
+  count{ a in A | assigned(d, a) }
+
+macro present(d: Doctor, x: Day, A: set Activity) :=
+  exists a in A | a.day = x : assigned(d, a)
+
+// If there is a free window, there is one that starts at the start of the day or R after
+// the end of an activity: the candidate starts are a finite, static set.
+macro free_day(d: Doctor, x: Day, B: Duration, R: Duration) :=
+  x.working and not absent_all_day(d, x) and
+  exists t in ({ x.start } ∪ { a.end + R for a: Activity | a.day in {x - 1, x} })
+         | x.start <= t and t + B <= x.end :
+    forall a: Activity | a overlaps (t - R) .. (t + B + R) : not assigned(d, a)
+
+// a day next to a fixed rest (a non-working day or a full-day absence)
+macro adjacent_to_rest(d: Doctor, x: Day) :=
+  exists y: Day | next_day(x, y) or next_day(y, x) : not y.working or absent_all_day(d, y)
+
+// ── Chained working block and non-isolation ──────────────────────────────────
+// The commitments of a physician are their assigned activities and their unavailabilities:
+// both form the working blocks. Unavailabilities are rows of the table `unavailability`.
+
+// d has a commitment started before x and ended less than R before x (overlapping, or with
+// a shorter rest): a commitment that starts at x does not open a block.
+macro busy_before(d: Doctor, x: Instant, R: Dur) :=
+  (exists b: Activity | b.start < x and x - b.end < R : assigned(d, b))
+  or count{ u in unavailability | u.doctor = d and u.from < x and x - u.to < R } >= 1
+
+// a is assigned to d and opens a block.
+macro block_start(d: Doctor, a: Activity, R: Dur) :=
+  assigned(d, a) and not busy_before(d, a.start, R)
+
+// A block of d opens after x and by y (x and y are less than B + R apart). The bounds on
+// t and u do not change the meaning: they keep the grounding small.
+macro opens_between(d: Doctor, x: Instant, y: Instant, R: Dur, B: Dur) :=
+  (exists t: Activity | x < t.start and t.start <= y and t.start - x < B + R and y - t.start < B + R :
+     block_start(d, t, R))
+  or (exists u in unavailability | u.doctor = d and x < u.from and u.from <= y :
+        not busy_before(d, u.from, R))
+
+// Every block of a physician of S lasts at most B, from the start of the first commitment to
+// the end of the last. The block opens at s (an activity or an unavailability) and reaches e
+// if no block opens after s and by e. The first end beyond B starts within B + R of s: the
+// guard bounds the pairs. Three cases: activity–activity, activity–unavailability,
+// unavailability–activity (two unavailabilities are fixed in the data).
+macro work_blocks(S: set Doctor as d, R: Dur, B: Dur) allows strict, hard :=
+  forall d in S :
+    (forall s, e: Activity | s.start <= e.start and e.end - s.start > B and e.start - s.start < B + R :
+       not (block_start(d, s, R) and assigned(d, e) and not opens_between(d, s.start, e.start, R, B)))
+    and (forall s: Activity, u in unavailability
+             | u.doctor = d and s.start <= u.from and u.to - s.start > B and u.from - s.start < B + R :
+           not (block_start(d, s, R) and not opens_between(d, s.start, u.from, R, B)))
+    and (forall u in unavailability, e: Activity
+             | u.doctor = d and u.from <= e.start and e.end - u.from > B and e.start - u.from < B + R :
+           not (not busy_before(d, u.from, R) and assigned(d, e)
+                and not opens_between(d, u.from, e.start, R, B)))
+
+// a and b are in the same block of d: no block opens between their starts. Used for starts
+// less than B + R apart: beyond that, two activities cannot be in a block of at most B.
+macro same_shift(d: Doctor, a: Activity, b: Activity, R: Dur, B: Dur) :=
+  (a.start <= b.start and not opens_between(d, a.start, b.start, R, B))
+  or (b.start < a.start and not opens_between(d, b.start, a.start, R, B))
+
+// Non-isolation: an activity of A assigned to a physician of S has, in the same block,
+// another activity of W assigned to them. Mandatory: it is a condition for doing A, not an
+// obligation to do W.
+macro not_isolated(S: set Doctor as d, A: set Activity as a, W: set Activity, R: Dur, B: Dur)
+    allows strict, hard :=
+  forall d in S, a in A :
+    assigned(d, a) -> exists b in W | b != a and b.start - a.start < B + R and a.start - b.start < B + R :
+                        assigned(d, b) and same_shift(d, a, b, R, B)
+
+// ── Standard rules: they hold in every problem, without rewriting them ───────
+
+rules @status(active) {
+
+  // two activities of the same physician overlap only if a `compatible` pair of the data
+  // allows it (for the whole subtree of the two values).
+  strict std.no_overlap :
+    forall d: Doctor, a, b: Activity | a != b and a overlaps b.start .. b.end and not compatible(a, b) :
+      not (assigned(d, a) and assigned(d, b))
+
+  // on every dimension on which the activity has a value, the physician has an equal or more
+  // specific label. An exception is written by adding the label to the physician.
+  strict std.eligibility :
+    forall d: Doctor, a: Activity
+        | not ((a.center = none or d.center in a.center)
+           and (a.area = none or d.area in a.area)
+           and (a.pathology = none or d.pathology in a.pathology)) :
+      not assigned(d, a)
+}

@@ -1,0 +1,10 @@
+[project]
+name = "llm-physician-rostering-case-study"
+version = "0.1.0"
+description = "Scripts that recompute, from the exported sessions, the numbers reported in the paper"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "openpyxl>=3.1.5",
+    "pyyaml>=6.0.4",
+]

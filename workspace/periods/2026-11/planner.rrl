@@ -1,0 +1,67 @@
+// Scritto dall'assistente nel workspace. Lo stato delle regole è in state.json.
+
+rules @status(proposed) {
+  @name("Perseus and Andromache do the ward on every weekday they can (not absent, no duty that stops them)")
+  hard month.req.ward_doctors_on_ward_ex15 :
+    forall d in ward_doctors, a: Activity | a.area in ward and not absent(d, a) : assigned(d, a) or exists n: Activity | n.area in night_duty and (n.day = a.day or next_day(n.day, a.day)) : assigned(d, n)
+
+  @name("Ajax does the day duty on Saturday 7 November")
+  @rationale("Preassignment from preassignments.csv; weekend duty added by the exceptions.")
+  hard month.pre.ajax_day_duty_7 :
+    forall a: Activity | a.area in day_duty and a.day.number = 7 : assigned(ajax, a)
+
+  @name("Antigone does the day duty on Sunday 8 November")
+  @rationale("Preassignment from preassignments.csv; weekend duty added by the exceptions.")
+  hard month.pre.antigone_day_duty_8 :
+    forall a: Activity | a.area in day_duty and a.day.number = 8 : assigned(antigone, a)
+
+  @name("Iphigenia does the day duty on Sunday 22 November")
+  @rationale("Preassignment from preassignments.csv; weekend duty added by the exceptions.")
+  hard month.pre.iphigenia_day_duty_22 :
+    forall a: Activity | a.area in day_duty and a.day.number = 22 : assigned(iphigenia, a)
+
+  @name("Odysseus does the night duty of Sunday 1 November")
+  @rationale("Preassignment from preassignments.csv; weekend duty added by the exceptions.")
+  hard month.pre.odysseus_night_duty_1 :
+    forall a: Activity | a.area in night_duty and a.day.number = 1 : assigned(odysseus, a)
+
+  @name("Medea does the night duty of Saturday 7 November")
+  @rationale("Preassignment from preassignments.csv; weekend duty added by the exceptions.")
+  hard month.pre.medea_night_duty_7 :
+    forall a: Activity | a.area in night_duty and a.day.number = 7 : assigned(medea, a)
+
+  @name("Heracles does the night duty of Sunday 8 November")
+  @rationale("Preassignment from preassignments.csv; weekend duty added by the exceptions.")
+  hard month.pre.heracles_night_duty_8 :
+    forall a: Activity | a.area in night_duty and a.day.number = 8 : assigned(heracles, a)
+
+  @name("Atalanta does the night duty of Saturday 14 November")
+  @rationale("Preassignment from preassignments.csv; weekend duty added by the exceptions.")
+  hard month.pre.atalanta_night_duty_14 :
+    forall a: Activity | a.area in night_duty and a.day.number = 14 : assigned(atalanta, a)
+
+  @name("Hippolyta does the night duty of Sunday 22 November")
+  @rationale("Preassignment from preassignments.csv; weekend duty added by the exceptions.")
+  hard month.pre.hippolyta_night_duty_22 :
+    forall a: Activity | a.area in night_duty and a.day.number = 22 : assigned(hippolyta, a)
+
+  @name("Diomedes does the night duty of Saturday 28 November")
+  @rationale("Preassignment from preassignments.csv; weekend duty added by the exceptions.")
+  hard month.pre.diomedes_night_duty_28 :
+    forall a: Activity | a.area in night_duty and a.day.number = 28 : assigned(diomedes, a)
+
+  @name("If possible, Medea does not work on Mondays")
+  @rationale("Her request for November: a strong personal preference.")
+  soft month.pref.medea_no_monday :
+    forall x: Day | x.weekday = Mon : not present(medea, x, Activity)
+
+  @name("Nestor never works at Ithaca on Thursdays")
+  @rationale("Request for November.")
+  hard month.ban.nestor_ithaca_thu :
+    forbid(nestor, { a: Activity | a.center in ithaca and a.weekday = Thu })
+
+  @name("Nestor must do every Satellite activity at Ithaca on Mondays, Tuesdays and Fridays, whenever eligible")
+  @rationale("November: Nestor cannot go to Ithaca on Thursdays.")
+  hard month.req.nestor_satellite :
+    require(nestor, { a: Activity | a.area in satellite and a.center in ithaca and a.weekday in { Mon, Tue, Fri } and can_do(nestor, a) })
+}
