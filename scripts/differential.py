@@ -52,6 +52,11 @@ def main() -> None:
         define("DiffRosters", len(rosters))
         define("DiffRandom", sum(r["kind"] == "random" for r in rosters))
         define("DiffPerturbed", sum(r["kind"] == "perturbed" for r in rosters))
+        # the random rosters at density 0 are all the empty roster: one per period is enough
+        empty = sum(r["kind"] == "random" and not r["assignments"] for r in rosters)
+        define("DiffEmpty", empty)
+        define("DiffDistinctRandom", sum(r["kind"] == "random" for r in rosters) - empty
+               + len(m["periods"]) * (empty > 0))
         define("DiffMaxDensityPercent", round(max(m["args"]["densities"]) * 100))
         define("DiffMaxChanges", max(m["args"]["changes"]))
         define("DiffViolations", sum(r["violations"] for r in rosters))

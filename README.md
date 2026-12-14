@@ -116,23 +116,6 @@ To produce all the `.tex` files (macros and tables) necessary for the paper, ple
 ./create-for-paper.sh              
 ```
 
-The figure of the late change is two screenshots of EunomIA, set side by side: the
-comparison card, `figures/fig-late-change.png` (the costs of the roster approved first in
-November, 20261214-171059, and of the one after the late absences, 20261214-171623, with the
-verdict and the counts of the change), and the doctors' grid of 23 November with the
-differences highlighted, `figures/fig-late-change-doctors.png` (each changed cell split in
-two: the first roster on the left, the new one on the right), as the planner saw them just
-before the final approval. Only the layout is made compact before the shot: the card's texts
-under its table, without the legend, the link to the assistant and the switch; in the grid
-only the doctors with a changed day and only those two days, wider and taller. The cells,
-colours and texts are the app's own. `scripts/screenshot_late_change.py` makes both again; it
-needs a checkout of EunomIA at 610bc1c and Playwright, and starts the app on a temporary copy
-of the workspace, without any language model:
-
-```sh
-uv run --with playwright python scripts/screenshot_late_change.py <eunomia-checkout>
-```
-
 ## EunomIA setup
 
 The sessions:

@@ -529,7 +529,7 @@ def print_latex(stats: list[dict]) -> None:
     row("Unit", [""])
     print("\\midrule")
     unit("Dimension values", lambda s: str(sum(s["dimensions"].values())))
-    unit("Overlapping areas", lambda s: str(s["overlapping_pairs"]))
+    unit("Compatible area pairs", lambda s: str(s["overlapping_pairs"]))
     unit("Physicians", lambda s: str(sum(s["doctors"].values())))
     unit("Template activities", lambda s: str(s["model"]))
     print("\\bottomrule")
@@ -626,11 +626,14 @@ def macro_values(s: dict) -> dict[str, int]:
     values["Diagnoses"] = len(s["diagnoses"])
     for ordinal, d in zip(ORDINALS, s["diagnoses"]):
         values |= {f"DiagTime{ordinal}": f"{d['seconds']:.1f}",
+                   # the time the tool printed to the planner: the conflict search only
+                   **({f"DiagTimeShown{ordinal}": f"{d['printed']:.1f}"} if d["printed"] else {}),
                    f"DiagConflicts{ordinal}": d["conflicts"],
                    f"DiagInstances{ordinal}": sum(d["sizes"]),
                    f"DiagConflictSize{ordinal}": max(d["sizes"], default=0),
                    f"DiagCorrectionsListed{ordinal}": d["corrections_listed"],
-                   # disjoint conflicts: a minimal correction relaxes one instance of each
+                   # derived, not found by the tool (which lists at most max_corrections):
+                   # with disjoint conflicts, a minimal correction relaxes one instance of each
                    f"DiagCorrections{ordinal}": prod(d["sizes"]) if d["sizes"] else 0}
     if c := s["comparison"]:
         values |= {"DiffNewAssignments": c["new"], "DiffRemovedAssignments": c["removed"],
@@ -750,8 +753,8 @@ def print_batches(stats: list[dict], period: str | None) -> None:
             total += m["kinds"]
             sentences += m["sentences"] or 0
             levels = {lv for b in m["rows"] for lv in (b["levels"] or {b["level"]: 1})}
-            # one row with rules at several levels: "mixed", or the level of most of its rules
-            level = "mixed" if len(m["rows"]) > 1 and len(levels) > 1 else ent(m["level"])
+            # a row whose soft rules are at several levels: "mixed"
+            level = "mixed" if len(levels) > 1 else ent(m["level"])
             row(m["name"], m["sentences"] if m["sentences"] is not None else "--",
                 kinds(m["kinds"]), level)
         print("\\midrule")
