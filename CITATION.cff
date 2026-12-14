@@ -21,11 +21,11 @@ authors:
   - family-names: Puglisi
     given-names: Fabio
     orcid: "https://orcid.org/0000-0003-0573-4938"
-    affiliation: "Centro di Riferimento Oncologico di Aviano (CRO) IRCCS; Department of Medicine (DAME), University of Udine"
+    affiliation: "Centro di Riferimento Oncologico di Aviano (CRO) IRCCS; Department of Medicine (DMED), University of Udine"
 doi: 10.5281/zenodo.25149713
 repository-code: "https://github.com/iolab-uniud/llm-physician-rostering-case-study"
 license: MIT
-version: cpaior27-submission-v3
+version: cpaior27-submission-v4
 date-released: 2026-12-14
 keywords:
   - physician rostering

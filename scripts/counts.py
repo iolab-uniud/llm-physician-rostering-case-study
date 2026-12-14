@@ -38,7 +38,8 @@ from pathlib import Path
 from statistics import median
 
 import yaml
-from common import ROOT, define, load_conversation, planner_messages, sessions, text_of, tool_calls
+from common import (ROOT, define, is_error, load_conversation, planner_messages, sessions,
+                    text_of, tool_calls)
 
 WORKSPACE = ROOT / "workspace"
 BUILT_IN = 2  # std.no_overlap, std.eligibility
@@ -65,6 +66,9 @@ DIMENSIONS = {"contract": "contracts", "center": "sites", "area": "areas",
 LABEL = "tab:context"
 LABEL_BATCHES = "tab:batches"
 TIME = re.compile(r"\((\d+(?:\.\d+)?)s\)")
+# a rule in the result of check_rule_on_data: id, instances, and what follows on its line
+RULE_CHECK = re.compile(r"^(\S+) on the period's data: (\d+) instances[^.\n]*\.([^\n]*)", re.M)
+OBJECTIVE_LEVELS = re.compile(r"objective levels ([^{]+)\{")
 PERIOD_IN_LOG = re.compile(r"Period (\d{4}-\d{2})")
 ORDINALS = "First Second Third Fourth Fifth Sixth Seventh Eighth Ninth Tenth".split()
 # Batches of rules, named by the prefix of their ids (first match wins).
@@ -254,6 +258,11 @@ def period_stats(folder: Path, unit: dict) -> dict:
     # session (the late requests), not entered with the input data
     proposals = json.loads(text(folder / "proposals.json")) if (folder / "proposals.json").exists() else []
     first_optimization = min((e["time"] for e in log if e["tool"] == "optimize"), default=None)
+    # the absences asked for late, approved or not (a request withdrawn is still a request)
+    late_requests = sum(
+        1 for p in proposals if p["table"] == "unavailability" and p["op"] == "add"
+        and p["status"] in ("approved", "withdrawn")
+        and first_optimization and p.get("decided", "") > first_optimization)
     late_absences = Counter(
         p["values"]["reason"] for p in proposals
         if p["table"] == "unavailability" and p["status"] == "approved"
@@ -284,6 +293,21 @@ def period_stats(folder: Path, unit: dict) -> dict:
     diagnoses = [diagnosis(e, unit["conversations"].values(), measured.get(e["time"]))
                  for e in log if e["tool"] == "diagnose"]
     comparison = compare_approved(folder, log, saved, activities)
+    # the last check on the data of each rule of the month (not the pre-assignments):
+    # instances, and how many the roster shown violated
+    rule_checks = {}
+    for e in log:
+        if e["tool"] == "check_rule_on_data" and not is_error(e["result"]):
+            for rid, n, rest in RULE_CHECK.findall(e["result"]):
+                if rid.startswith("month.") and ".preassign." not in rid and rid in active:
+                    v = re.match(r" The roster shown \(\S+\) violates it in (\d+) cases", rest)
+                    rule_checks[rid] = (int(n), int(v.group(1)) if v else None)
+    # activities of the approved roster below their desired staffing, per area
+    by_activity = {a["id"]: a for a in activities}
+    staffed = Counter(a for _, a in roster["roster"])
+    below = Counter(snake(by_activity[a]["area"]) for a in by_activity
+                    if staffed[a] < int(by_activity[a]["desired"] or 0)) \
+        if (state.get("approved_roster") or {}).get("id") == roster["version"] else Counter()
     approved_id = (state.get("approved_roster") or {}).get("id")
     approved_costs = {k: int(v) for k, v in saved.get(approved_id, {}).get("costs", {}).items()}
     conversation = unit["conversations"].get(period)
@@ -336,6 +360,12 @@ def period_stats(folder: Path, unit: dict) -> dict:
         "duty_rules": len(duty_rules),
         "absences": Counter(a["reason"] for a in absences),
         "absences_late": late_absences,
+        "late_requests": late_requests,
+        "rule_checks": rule_checks,
+        "below_desired": below,
+        "planner_levels": [lv for lv in OBJECTIVE_LEVELS.search(text(folder / "objective.rrl"))
+                           .group(1).replace(" ", "").split(",") if lv != "stability"],
+        "stability_rules": sum(1 for r in unit_active if ".stability." in r),
         "template_changes": template_changes,
         "unit_rules": Counter(unit["kinds"][r] for r in unit_active),
         "month_rules": Counter(kinds[r] for r in active),
@@ -541,6 +571,10 @@ def macro_values(s: dict) -> dict[str, int]:
         "PhysiciansNoPathology": s["no_pathology"],
         "TemplateActivities": s["model"],
         "UnitRules": sum(s["unit_rules"].values()),
+        # the unit's rules written with the planner, and those of stability (added by the
+        # system when a roster is approved)
+        "PlannerUnitRules": sum(s["unit_rules"].values()) - s["stability_rules"],
+        "StabilityRules": s["stability_rules"],
         # data of the month
         "Exceptions": s["exceptions"],
         "Activities": sum(s["activities"].values()),
@@ -556,6 +590,9 @@ def macro_values(s: dict) -> dict[str, int]:
         "Absences": sum(s["absences"].values()),
         "AbsencesInput": sum(s["absences"].values()) - sum(s["absences_late"].values()),
         "AbsencesLate": sum(s["absences_late"].values()),
+        "AbsencesRequestedLate": s["late_requests"],
+        "PlannerLevels": len(s["planner_levels"]),
+        **{"BelowDesired" + camel(area): n for area, n in s["below_desired"].items()},
         **{"Absences" + camel(name): s["absences"].get(code, 0)
            for code, name in REASON_NAMES.items()},
         "MonthRules": sum(s["month_rules"].values()),
@@ -601,6 +638,11 @@ def macro_values(s: dict) -> dict[str, int]:
                    "DiffNewOnPackageDays": c["new_on_package_days"],
                    "DiffOtherDays": c["other_days"],
                    "OldRosterViolations": c["old_on_new_absences"]}
+    for rid, (n, violated) in s["rule_checks"].items():
+        name = camel(rid.removeprefix("month."))
+        values[f"{name}Instances"] = n
+        if violated is not None:
+            values[f"{name}Violated"] = violated
     limits = {o["limit"] for o in s["optimizations"] if o["limit"]}
     if len(limits) == 1:
         limit = limits.pop()
@@ -637,7 +679,8 @@ def camel(name: str) -> str:
 
 UNIT_LEVEL = {"DimensionValues", "Contracts", "Sites", "Areas", "Pathologies", "Resources",
               "OverlapPairs", "Physicians", "Staff", "FixedTerm", "Residents", "PhysiciansNoPathology",
-              "TemplateActivities", "UnitRules", "BuiltInRules", "OptTimeLimit"}
+              "TemplateActivities", "UnitRules", "PlannerUnitRules", "StabilityRules",
+              "BuiltInRules", "OptTimeLimit"}
 
 
 def print_macros(stats: list[dict]) -> None:
