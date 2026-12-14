@@ -16,8 +16,10 @@ saved it at the end of the second session:
   (`state.json`), the levels of its soft rules (`objective.rrl`) and the
   approved roster.
 
-The times and costs of the optimizations, and the costs of the approved
-rosters, are those of the sessions: the log and the rosters as EunomIA saved them.
+The costs of the optimizations and of the approved rosters are those of the
+sessions: the rosters as EunomIA saved them. The times of the checks, diagnoses and
+optimizations are those the web app measured around each call (the conversation's
+"durations"), not those printed in the results.
 
 The two built-in strict rules (no overlap, eligibility) belong to the
 language's prelude and are not in these files: they are counted apart.
@@ -32,12 +34,11 @@ import re
 import sys
 from collections import Counter
 from math import prod
-from statistics import median
 from pathlib import Path
+from statistics import median
 
 import yaml
-
-from common import ROOT, load_conversation, planner_messages, sessions, tool_calls
+from common import ROOT, define, load_conversation, planner_messages, sessions, text_of, tool_calls
 
 WORKSPACE = ROOT / "workspace"
 BUILT_IN = 2  # std.no_overlap, std.eligibility
@@ -47,10 +48,13 @@ LEVEL = re.compile(r"^\s*(\S+)\s+(\w+)\s+weight", re.M)
 #   hard nov.dd07.ajax : require({ ajax }, { a: Activity | a.area in day_duty and a.day.number = 7 })
 #   hard month.pre.ajax_day_duty_7 :
 #     forall a: Activity | a.area in day_duty and a.day.number = 7 : assigned(ajax, a)
+# The areas are named as in the unit's files: day_duty in the sessions of 10-12 December 2026
+# (renamed after the run), DayDuty in those of 14 December (as in the input files, RENAME.md).
+DUTY_AREAS = r"(?:day_duty|night_duty|DayDuty|NightDuty)"
 DUTY_RULE = re.compile(
     r"^\s*hard\s+([\w.]+)\s*:\s*(?:require\(\{\s*\w+\s*\},\s*\{\s*a:\s*Activity\s*\|\s*"
-    r"a\.area in (?:day_duty|night_duty) and a\.day\.number = \d+\s*\}\)"
-    r"|forall a: Activity \| a\.area in (?:day_duty|night_duty) and a\.day\.number = \d+"
+    rf"a\.area in {DUTY_AREAS} and a\.day\.number = \d+\s*\}}\)"
+    rf"|forall a: Activity \| a\.area in {DUTY_AREAS} and a\.day\.number = \d+"
     r"\s*:\s*assigned\(\w+, a\))", re.M)
 # Absence codes of the unit, and their names in the paper.
 REASON_NAMES = {"F": "holiday", "CS": "conference", "AG": "personal reason", "UNI": "university"}
@@ -65,6 +69,7 @@ PERIOD_IN_LOG = re.compile(r"Period (\d{4}-\d{2})")
 ORDINALS = "First Second Third Fourth Fifth Sixth Seventh Eighth Ninth Tenth".split()
 # Batches of rules, named by the prefix of their ids (first match wins).
 BATCH_NAMES = [("pre.", "Weekend duties"), ("month.pre.", "Weekend duties"), ("nov.", "Weekend duties"),
+               ("month.preassign.", "Weekend duties"), ("unit.fixed.", "Duties, rest, absences"),
                ("unit.coverage.", "Coverage"), ("unit.preassigned", "Duties, rest, absences"),
                ("unit.pre.", "Duties, rest, absences"), ("unit.blocks.", "Working blocks"),
                ("unit.meeting.", "Meetings"), ("unit.pref.", "Workload"),
@@ -77,6 +82,13 @@ BATCH_NAMES = [("pre.", "Weekend duties"), ("month.pre.", "Weekend duties"), ("n
 # What the LLM reported for each batch of session 1. Not in the workspace: read by hand
 # from the conversation (session-1/conversation.json) and written in this file.
 BATCH_NOTES = ROOT / "scripts" / "batch-notes.yaml"
+# What the LLM noted before an approval (batch-notes.yaml), by kind: the macros
+# <month>.noted-<kind> in values.tex, totals over the batches of the month.
+NOTED = {"no effect": "NoEffect", "implied": "Implied", "forced": "Forced",
+         "cannot be violated": "CannotBeViolated", "always violated": "AlwaysViolated",
+         "approximation": "Approximation", "trade-off": "TradeOff",
+         "question": "Questions", "questions": "Questions", "remark": "Remarks",
+         "remarks": "Remarks"}
 
 
 # ----------------------------------------------------------------- reading
@@ -112,14 +124,56 @@ def find_unit() -> Path:
 
 # ---------------------------------------------------------------- counting
 
-def diagnosis(entry: dict) -> dict:
-    """Conflicts and corrections reported by one call to diagnose."""
+def full_result(entry: dict, conversations) -> str:
+    """The whole result of a call. Up to fdaeca1 the log kept 4000 characters of it, ending
+    with "…": the conversation that made the call has it whole."""
     result = entry["result"]
+    if not result.endswith("…"):
+        return result
+    head = result[:-1]
+    for conversation in conversations:
+        for _, name, _, text in tool_calls(conversation):
+            if name == entry["tool"] and text.startswith(head) and len(text) > len(head):
+                return text
+    return result
+
+
+def measured_times(log: list[dict], conversation: dict | None) -> dict[str, float]:
+    """Time of each call of the log -> seconds measured by the web app around the call (the
+    conversation's "durations"): the whole call, while the time printed in a result may leave
+    part of it out (diagnose prints the time of the conflicts, not of the corrections). Each
+    call of the log is matched, in order, to the first call of the conversation with the same
+    tool and the same result."""
+    if not conversation:
+        return {}
+    durations = conversation.get("durations", {})
+    calls = []
+    for message in conversation["messages"]:
+        if isinstance(message["content"], list):
+            calls += [b for b in message["content"] if b.get("type") in ("tool_use", "tool_result")]
+    names = {b["id"]: b["name"] for b in calls if b["type"] == "tool_use"}
+    results = [(b["tool_use_id"], names.get(b["tool_use_id"]), text_of(b.get("content")))
+               for b in calls if b["type"] == "tool_result"]
+    found, used = {}, set()
+    for e in log:
+        head = e["result"][:-1] if e["result"].endswith("…") else e["result"]
+        for uid, name, text in results:
+            if uid not in used and name == e["tool"] and text.startswith(head) and uid in durations:
+                used.add(uid)
+                found[e["time"]] = durations[uid]
+                break
+    return found
+
+
+def diagnosis(entry: dict, conversations=(), seconds: float | None = None) -> dict:
+    """Conflicts and corrections reported by one call to diagnose."""
+    result = full_result(entry, conversations)
     head = re.search(r"(\d+) disjoint conflicts? \((\d+(?:\.\d+)?)s\)", result)
     sizes = [len(re.findall(r"^\s+- ", block, re.M))
              for block in re.split(r"^Conflict \d+:", result, flags=re.M)[1:]]
     corrections = result.split("Minimal corrections", 1)[-1] if "Minimal corrections" in result else ""
-    return {"seconds": float(head.group(2)) if head else None,
+    printed = float(head.group(2)) if head else None
+    return {"seconds": seconds if seconds is not None else printed, "printed": printed,
             "conflicts": int(head.group(1)) if head else 0,
             "sizes": sizes,
             "corrections_listed": len(re.findall(r"^\s+\d+\. ", corrections, re.M)),
@@ -160,6 +214,11 @@ def compare_approved(folder, log, saved, activities) -> dict | None:
     }
 
 
+def snake(name: str) -> str:
+    """An area in snake_case, as the paper names it: DayDuty and day_duty are day_duty."""
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", name).lower()
+
+
 def period_stats(folder: Path, unit: dict) -> dict:
     """Everything the two outputs need, for one period."""
     data, inputs = folder / "data", folder / "input"
@@ -186,6 +245,11 @@ def period_stats(folder: Path, unit: dict) -> dict:
 
     # what happened in the period: the server log and the conversation
     log = [entry for entry in unit["log"] if entry.get("period") == period]
+    # the times are those measured around each call, not those printed in the results
+    measured = measured_times(log, unit["conversations"].get(period))
+
+    def took(e, m):
+        return measured.get(e["time"], float(m.group(1)))
     # data rows approved after the first optimization of the month were added during the
     # session (the late requests), not entered with the input data
     proposals = json.loads(text(folder / "proposals.json")) if (folder / "proposals.json").exists() else []
@@ -201,7 +265,7 @@ def period_stats(folder: Path, unit: dict) -> dict:
                         for field, value in p.get("changes", {}).items()]
     # a check with nothing changed since the last one gives back the same result, with
     # its time, without solving: it is not a check
-    feasibility = [float(m.group(1)) for e in log if e["tool"] == "check_feasibility"
+    feasibility = [took(e, m) for e in log if e["tool"] == "check_feasibility"
                    if not e["result"].startswith("Nothing changed")
                    if (m := TIME.search(e["result"]))]
     # the optimizations of the session: the time from the log, the costs of the roster
@@ -212,12 +276,13 @@ def period_stats(folder: Path, unit: dict) -> dict:
             version = re.search(r"Version (\S+?)\.", e["result"]).group(1)
             costs = saved.get(version, {}).get("costs", {})
             optimizations.append({
-                "seconds": float(m.group(1)), "limit": e.get("args", {}).get("seconds"),
+                "seconds": took(e, m), "limit": e.get("args", {}).get("seconds"),
                 "version": version, "costs": {k: int(v) for k, v in costs.items()}})
-    infeasible = [float(m.group(1)) for e in log if e["tool"] == "check_feasibility"
+    infeasible = [took(e, m) for e in log if e["tool"] == "check_feasibility"
                   if not e["result"].startswith("Nothing changed")
                   if (m := re.search(r"INFEASIBLE \((\d+(?:\.\d+)?)s\)", e["result"]))]
-    diagnoses = [diagnosis(e) for e in log if e["tool"] == "diagnose"]
+    diagnoses = [diagnosis(e, unit["conversations"].values(), measured.get(e["time"]))
+                 for e in log if e["tool"] == "diagnose"]
     comparison = compare_approved(folder, log, saved, activities)
     approved_id = (state.get("approved_roster") or {}).get("id")
     approved_costs = {k: int(v) for k, v in saved.get(approved_id, {}).get("costs", {}).items()}
@@ -225,7 +290,9 @@ def period_stats(folder: Path, unit: dict) -> dict:
 
     # batches: one per approval of the planner, in order
     batches = []
-    notes = yaml.safe_load(text(BATCH_NOTES))["notes"] if BATCH_NOTES.exists() else []
+    described = yaml.safe_load(text(BATCH_NOTES)) if BATCH_NOTES.exists() else {}
+    # the notes describe the batches of one month (October): not those of the others
+    notes = described.get("notes", []) if str(described.get("period")) == period else []
     for approval in state.get("approvals", []):
         ids = approval["rules"]
         name = next((n for prefix, n in BATCH_NAMES if ids[0].startswith(prefix)), ids[0])
@@ -258,7 +325,8 @@ def period_stats(folder: Path, unit: dict) -> dict:
         "no_pathology": sum(1 for d in doctors if not (d.get("pathology") or "").strip()),
         "model": len({r["code"] for r in rows(inputs / "activity_model.csv")}),
         "exceptions": len(rows(inputs / "exceptions.csv")),
-        "activities": Counter(a["area"] for a in activities),
+        # areas in snake_case, whatever the files call them (DayDuty is day_duty)
+        "activities": Counter(snake(a["area"]) for a in activities),
         # values of the dimensions that the activities of the month actually use
         "areas_used": len({a["area"] for a in activities if a.get("area")}),
         "pathologies_used": len({a["pathology"] for a in activities if a.get("pathology")}),
@@ -372,23 +440,35 @@ def print_summary(stats: list[dict]) -> None:
 # ------------------------------------------------------------------ LaTeX
 
 def print_latex(stats: list[dict]) -> None:
-    def month(s):
-        year, number = s["period"].split("-")
-        return f"{calendar.month_abbr[int(number)]}.~{year}"
+    """Table 2 in two blocks side by side: the unit (one value: the same in every period, or
+    an error) and the planning periods (one column each)."""
+    def month(period):
+        return f"{calendar.month_abbr[int(period.split('-')[1])]}."
 
-    def row(label, given, values):
-        print(f"{label:<44} & {given:<12} & " + " & ".join(values) + "\\\\")
+    def row(label, values):
+        print(f"{label:<30} & " + " & ".join(values) + "\\\\")
 
     def per(fn):
         return [fn(s) for s in stats]
 
-    def split(counter_of, keys):
-        return per(lambda s: "\\,/\\,".join(str(counter_of(s).get(k, 0)) for k in keys))
+    def slash(*numbers):
+        return "/".join(str(n) for n in numbers)
 
-    dims = list(DIMENSIONS) + sorted({d for s in stats for d in s["dimensions"]} - set(DIMENSIONS))
-    dims = [d for d in dims if any(d in s["dimensions"] for s in stats)]
+    def with_parts(total, *parts):
+        """A total with its parts in parentheses: 28 (20/8)."""
+        return f"{total} ({slash(*parts)})"
+
+    def unit(label, fn):
+        values = [fn(s) for s in stats]
+        if len(set(values)) != 1:
+            found = ", ".join(f"{s['period']}: {v}" for s, v in zip(stats, values))
+            sys.exit(f"counts.py: «{label}» differs between the periods ({found}): "
+                     "it cannot be a value of the unit in Table 2")
+        row(label, values[:1])
+
     unmapped = {c for s in stats for c in s["absences"] if c not in REASON_NAMES}
-    count = {1: "one", 2: "two", 3: "three", 4: "four"}.get(len(stats), str(len(stats)))
+    periods = len(stats)
+    count = {1: "one", 2: "two", 3: "three", 4: "four"}.get(periods, str(periods))
 
     print("% Generated by scripts/counts.py --latex: do not edit by hand.")
     if unmapped:
@@ -397,72 +477,58 @@ def print_latex(stats: list[dict]) -> None:
     print("\\centering")
     # changes to the template made in the conversation (in the case study: the ward's
     # desired staffing, set to 2 in Session 1); the counts already include them
-    changes = sorted({f"{field} staffing of the {code} set to {value}"
-                      for s in stats for code, field, value in s["template_changes"]})
-    print(f"\\caption{{Input data of the {count} planning periods.}}")
+    # a change made in some months only says which: "for October, the desired staffing ..."
+    months_of: dict[str, list[str]] = {}
+    for s in stats:
+        for code, field, value in s["template_changes"]:
+            months_of.setdefault(f"the {field} staffing of the {code} ({value})", []).append(
+                calendar.month_name[int(s["period"].split("-")[1])])
+    given = "absences"
+    for change, months in sorted(months_of.items()):
+        given += (f" and {change}" if len(months) == len(stats)
+                  else f" and, for {' and '.join(months)}, {change}")
+    changes = list(months_of)
+    print(f"\\caption{{Input data of the unit and of the {count} planning periods; {given} "
+          f"{'were' if changes else 'was'} given in the conversation.}}")
     print(f"\\label{{{LABEL}}}")
     print("\\setlength{\\tabcolsep}{3pt}\\tablesize")
-    print("\\ifdefined\\tablenotesbox\\else\\newsavebox{\\tablenotesbox}\\fi")
-    print("\\sbox{\\tablenotesbox}{%")
-    print("\\begin{tabular}{ll" + "r" * len(stats) + "}")
+    # the unit: the same in every period (the physicians by contract are in the text,
+    # unit.staff, unit.fixed-term, unit.residents in values.tex)
+    print("\\begin{tabular}[t]{@{}lr@{}}")
     print("\\toprule")
-    row("Data", "Input", per(month))
+    row("Unit", [""])
     print("\\midrule")
-    row("Dimension values", "table", per(lambda s: str(sum(s["dimensions"].values()))))
-    for d in dims:
-        row(f"\\quad {DIMENSIONS.get(d, d)}", "", per(lambda s: str(s["dimensions"].get(d, 0))))
-    row("Overlapping area pairs", "table", per(lambda s: str(s["overlapping_pairs"])))
-    row("Physicians", "file", per(lambda s: str(sum(s["doctors"].values()))))
-    row("\\quad staff / fixed-term / residents", "",
-        split(lambda s: s["doctors"], ("staff", "fixed_term", "resident")))
-    row("Weekly activity template", "file", per(lambda s: str(s["model"])))
-    row("Monthly exceptions", "file", per(lambda s: str(s["exceptions"])))
-    row("Generated activities", "generated", per(lambda s: str(sum(s["activities"].values()))))
-    # row removed from the table; the counts remain as \NumDayDuties... and \NumNightDuties...
-    # row("\\quad of which day / night duties", "",
-    #     split(lambda s: s["activities"], ("day_duty", "night_duty")))
-    row("Assignments (min. / des.)", "generated",
-        per(lambda s: f"{s['slots_min']}\\,/\\,{s['slots_desired']}"))
-    row("Pre-assigned duties", "file", per(lambda s: str(s["fixed_rows"] + s["duty_rules"])))
-    row("\\quad as rows / as rules", "", per(lambda s: f"{s['fixed_rows']}\\,/\\,{s['duty_rules']}"))
-    row("Absences (physician-days)", "list", per(lambda s: str(sum(s["absences"].values()))))
-    row("\\quad input / added later", "",
-        per(lambda s: f"{sum(s['absences'].values()) - sum(s['absences_late'].values())}"
-                      f"\\,/\\,{sum(s['absences_late'].values())}"))
-    # row removed from the table; the counts remain as \NumAbsencesHoliday... and the other reasons
+    unit("Dimension values", lambda s: str(sum(s["dimensions"].values())))
+    unit("Overlapping areas", lambda s: str(s["overlapping_pairs"]))
+    unit("Physicians", lambda s: str(sum(s["doctors"].values())))
+    unit("Template activities", lambda s: str(s["model"]))
     print("\\bottomrule")
-    print("\\end{tabular}}")
-    print("\\begin{minipage}{\\wd\\tablenotesbox}")
-    print("\\usebox{\\tablenotesbox}\\par\\smallskip")
-    legend = ("Input: \\emph{table}, edited in the interface; \\emph{file}, uploaded; "
-              "\\emph{list}, given in the conversation; \\emph{generated}, computed by the system.")
-    if changes:
-        text_changes = "; ".join(changes)
-        legend += (f" \\\\ {text_changes[0].upper()}{text_changes[1:]} in the conversation; "
-                   f"the counts include this change{'s' if len(changes) > 1 else ''}.")
-    print("\\scriptsize " + legend)
-    print("\\end{minipage}")
+    print("\\end{tabular}\\hspace{2.5em}")
+    # the planning periods
+    print("\\begin{tabular}[t]{@{}l" + "r" * periods + "@{}}")
+    print("\\toprule")
+    row("Planning period", [month(s["period"]) for s in stats])
+    print("\\midrule")
+    row("Exceptions", per(lambda s: str(s["exceptions"])))
+    row("Activities", per(lambda s: str(sum(s["activities"].values()))))
+    # the day and night duties are not in the table: october.day-duties, october.night-duties
+    row("Assignments (min.\\,/\\,des.)", per(lambda s: slash(s["slots_min"], s["slots_desired"])))
+    row("Pre-assigned (rows\\,/\\,rules)",
+        per(lambda s: with_parts(s["fixed_rows"] + s["duty_rules"], s["fixed_rows"], s["duty_rules"])))
+    row("Absence days (input\\,/\\,late)",
+        per(lambda s: with_parts(sum(s["absences"].values()),
+                                 sum(s["absences"].values()) - sum(s["absences_late"].values()),
+                                 sum(s["absences_late"].values()))))
+    # the reasons of the absences are not in the table: october.absences-holiday and the others
+    print("\\bottomrule")
+    print("\\end{tabular}")
     print("\\end{table}")
 
 
 # ------------------------------------------------------------------ macros
 
-UNITS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen "
-         "fourteen fifteen sixteen seventeen eighteen nineteen").split()
-TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
-
-
-def in_words(n: int) -> str | None:
-    """English words for 0-99, as in "twenty-one"; None above."""
-    if n < 20:
-        return UNITS[n]
-    if n < 100:
-        return TENS[n // 10] + ("" if n % 10 == 0 else "-" + UNITS[n % 10])
-    return None
-
-
 def macro_values(s: dict) -> dict[str, int]:
-    """Name -> value of the macros of one period (without the \\Num prefix)."""
+    """Name -> value of one period, in CamelCase (common.key_of makes the key)."""
     values = {
         # data of the unit: the same in every month
         "DimensionValues": sum(s["dimensions"].values()),
@@ -495,12 +561,15 @@ def macro_values(s: dict) -> dict[str, int]:
         "MonthRules": sum(s["month_rules"].values()),
         "CarriedRules": s["carried"],
         "DisabledRules": s["month_other"].get("disabled", 0),
+        # the rules of the previous month still in force: carried over and not disabled
+        "KeptRules": s["carried"] - s["month_other"].get("disabled", 0),
         "Rules": sum(s["unit_rules"].values()) + sum(s["month_rules"].values()),
         **{"Rules" + k.title(): s["unit_rules"].get(k, 0) + s["month_rules"].get(k, 0)
            for k in ("strict", "hard", "soft")},
         "BuiltInRules": BUILT_IN,
         "RosterAssignments": s["roster_size"],
         "Batches": len(s["batches"]),
+        **noted(s["batches"]),
         **{"Cost" + camel(level): cost for level, cost in s["approved_costs"].items()},
     }
     if s["planner_messages"] is not None:
@@ -538,8 +607,27 @@ def macro_values(s: dict) -> dict[str, int]:
         values["OptTimeLimit"] = int(limit) if float(limit).is_integer() else limit
     for ordinal, o in zip(ORDINALS, s["optimizations"]):
         values[f"OptTime{ordinal}"] = round(o["seconds"])
+        if o["limit"]:  # the time limit of each run (the month's OptTimeLimit when they agree)
+            values[f"OptLimit{ordinal}"] = int(o["limit"]) if float(o["limit"]).is_integer() \
+                else o["limit"]
         values |= {f"OptCost{camel(level)}{ordinal}": cost for level, cost in o["costs"].items()}
     return values
+
+
+def noted(batches: list[dict]) -> dict[str, int]:
+    """Totals of what the LLM noted in the batches of a month, by kind; nothing for a month
+    whose batches were not read (batch-notes.yaml describes October only)."""
+    if not any(b["note"] for b in batches):
+        return {}
+    found = Counter({f"Noted{kind}": 0 for kind in NOTED.values()})
+    for b in batches:
+        for item in b["note"].split("\\newline ") if b["note"] else []:
+            n, _, what = item.partition(" ")
+            if n.isdigit():
+                if what not in NOTED:
+                    raise SystemExit(f"batch-notes.yaml: unknown kind {what!r}")
+                found[f"Noted{NOTED[what]}"] += int(n)
+    return dict(found)
 
 
 def camel(name: str) -> str:
@@ -553,36 +641,32 @@ UNIT_LEVEL = {"DimensionValues", "Contracts", "Sites", "Areas", "Pathologies", "
 
 
 def print_macros(stats: list[dict]) -> None:
-    """\\newcommand definitions: \\NumPhysicians for the unit, \\NumActivitiesOctober for
-    a month, and \\NumPhysiciansWord (thirty) for every value below 100."""
+    """The values as keys (values.sty): unit.physicians for the unit, october.activities for
+    a month; no thousands separator."""
     def month(s):
         return calendar.month_name[int(s["period"].split("-")[1])]
 
-    def define(name, value):
-        if not name.isalpha():
-            raise SystemExit(f"invalid macro name \\Num{name}: LaTeX allows letters only")
-        print(f"\\newcommand{{\\Num{name}}}{{{value}}}")
-        if isinstance(value, int) and (words := in_words(value)) is not None:
-            print(f"\\newcommand{{\\Num{name}Word}}{{{words}}}")
+    def value(name, v):
+        define(name, v, thousands=None)
 
     per_period = [(month(s), macro_values(s)) for s in stats]
     print("% Generated by scripts/counts.py --macros: do not edit by hand.")
-    print("% Use as \\NumPhysicians{} physicians, or \\NumSitesWord{} sites.")
+    print("% Use as \\val{unit.physicians} physicians, or \\valword{unit.sites} sites.")
     print("% Unit")
     for name in macro_values(stats[-1]):
         if name not in UNIT_LEVEL:
             continue
-        values = {v.get(name) for _, v in per_period}
-        if len(values) == 1:
-            define(name, values.pop())
+        found = {v.get(name) for _, v in per_period}
+        if len(found) == 1:
+            value(name, found.pop())
         else:
             print(f"% {name} changes between months: defined per month below")
     for label, values in per_period:
         print(f"% {label}")
-        for name, value in values.items():
-            changes = len({v.get(name) for _, v in per_period}) > 1
+        for name, v in values.items():
+            changes = len({w.get(name) for _, w in per_period}) > 1
             if name not in UNIT_LEVEL or changes:
-                define(name + label, value)
+                value(name + label, v)
 
 
 # ----------------------------------------------------------------- batches
@@ -601,40 +685,51 @@ def print_batches(stats: list[dict], period: str | None) -> None:
     def ent(level):
         return level if level == "--" else f"\\ent{{{level.replace('_', '\\_')}}}"
 
+    # the rows of one batch name (the preferences, one approval per level) become one row
+    merged = []
+    for b in s["batches"]:
+        same = next((m for m in merged if m["name"] == b["name"] and m["scope"] == b["scope"]), None)
+        if same is None:
+            merged.append(b | {"kinds": Counter(b["kinds"]), "rows": [b]})
+        else:
+            same["kinds"] += b["kinds"]
+            same["sentences"] = (same["sentences"] or 0) + (b["sentences"] or 0)
+            same["rows"].append(b)
+
+    def block(title, batches):
+        """One tabular: the batches of a scope in the order of approval, and their total."""
+        print("\\begin{tabular}[t]{@{}lrcl@{}}")
+        print("\\toprule")
+        row(title, "Sent.", "Rules", "Level")
+        print("\\midrule")
+        total, sentences = Counter(), 0
+        for m in batches:
+            total += m["kinds"]
+            sentences += m["sentences"] or 0
+            levels = {lv for b in m["rows"] for lv in (b["levels"] or {b["level"]: 1})}
+            # one row with rules at several levels: "mixed", or the level of most of its rules
+            level = "mixed" if len(m["rows"]) > 1 and len(levels) > 1 else ent(m["level"])
+            row(m["name"], m["sentences"] if m["sentences"] is not None else "--",
+                kinds(m["kinds"]), level)
+        print("\\midrule")
+        row("Total", sentences, kinds(total), "")
+        print("\\bottomrule")
+        print("\\end{tabular}", end="")
+
     print("% Generated by scripts/counts.py --batches: do not edit by hand.")
-    print("% The last column and the note come from scripts/batch-notes.yaml, written by hand.")
     print("% Levels use the paper's \\ent macro.")
     print("\\begin{table}[t]")
     print("\\centering")
-    print(f"\\caption{{Rules entered for {month}, by batch, in the order of approval.}}")
+    print(f"\\caption{{Rules entered for {month}, by batch, in the order of approval "
+          "(Sent.: the planner's sentences; Rules: \\mbox{strict/hard/soft}; "
+          "Level: of the soft rules).}")
     print(f"\\label{{{LABEL_BATCHES}}}")
-    print("\\setlength{\\tabcolsep}{2pt}\\tablesize")
-    print("\\ifdefined\\tablenotesbox\\else\\newsavebox{\\tablenotesbox}\\fi")
-    print("\\sbox{\\tablenotesbox}{%")
-    print("\\begin{tabular}{lrcll>{\\raggedright\\arraybackslash}p{2.9cm}}")
-    print("\\toprule")
-    row("Batch", "Sent.", "Rules", "Scope", "Level", "Noted by the LLM")
-    print("\\midrule")
-    total, sentences, mixed = Counter(), 0, []
-    for b in s["batches"]:
-        total += b["kinds"]
-        sentences += b["sentences"] or 0
-        level = ent(b["level"])
-        if b["levels"]:
-            level += "*"
-            mixed.append(f"*{b['name']}: " + ", ".join(
-                f"{n} at {ent(lv)}" for lv, n in b["levels"].most_common()) + ".")
-        row(b["name"], b["sentences"] if b["sentences"] is not None else "--",
-            kinds(b["kinds"]), b["scope"], level, b["note"])
-    print("\\midrule")
-    row("Total", sentences, kinds(total), "", "", "")
-    print("\\bottomrule")
-    print("\\end{tabular}}")
-    print("\\begin{minipage}{\\wd\\tablenotesbox}")
-    print("\\usebox{\\tablenotesbox}\\par\\smallskip")
-    legend = yaml.safe_load(text(BATCH_NOTES))["legend"] if BATCH_NOTES.exists() else ""
-    print("\\scriptsize " + legend.replace("{levels}", " ".join(mixed)).replace("  ", " "))
-    print("\\end{minipage}")
+    print("\\setlength{\\tabcolsep}{2.5pt}\\tablesize")
+    # two blocks side by side: the rules of the unit, then those of the period
+    block("Unit rules", [m for m in merged if m["scope"] == "unit"])
+    print("\\hfill")
+    block("Planning period rules", [m for m in merged if m["scope"] != "unit"])
+    print()
     print("\\end{table}")
 
 

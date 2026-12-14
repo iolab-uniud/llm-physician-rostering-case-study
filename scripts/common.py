@@ -40,20 +40,6 @@ def tool_calls(conversation: dict):
                     yield (*call, text_of(block.get("content")))
 
 
-UNITS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen "
-         "fourteen fifteen sixteen seventeen eighteen nineteen").split()
-TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
-
-
-def in_words(n: int) -> str | None:
-    """English words for 0-99, as in "twenty-one"; None above."""
-    if n < 20:
-        return UNITS[n]
-    if n < 100:
-        return TENS[n // 10] + ("" if n % 10 == 0 else "-" + UNITS[n % 10])
-    return None
-
-
 CONTEXT = re.compile(r"\[Contesto\].*?\[/Contesto\]", re.S)
 INTERFACE = "[Interfaccia]"
 
@@ -78,14 +64,59 @@ def planner_messages(conversation: dict) -> tuple[int, int]:
     return typed, interface_only
 
 SESSION_NAMES = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"]
+ORDINALS = "First Second Third Fourth Fifth Sixth Seventh Eighth Ninth Tenth".split()
+MONTHS = ("January February March April May June July August September October November "
+          "December").split()
+WORD = re.compile(r"[A-Z]+(?=[A-Z][a-z]|\d|$)|[A-Z]?[a-z]+|\d+")
 
 
-def define(name: str, value) -> None:
-    """A LaTeX macro \\Num<name>, and \\Num<name>Word for small counts."""
-    shown = f"{value:,}" if isinstance(value, int) and value >= 1000 else value
-    print(f"\\newcommand{{\\Num{name}}}{{{shown}}}")
-    if isinstance(value, int) and (words := in_words(value)) is not None:
-        print(f"\\newcommand{{\\Num{name}Word}}{{{words}}}")
+
+def key_of(name: str, topic: tuple[str, str] | None = None) -> str:
+    """The key of a value, from its name in CamelCase: OptTimeFirstOctober ->
+    october.opt-time.1; with the topic ("Asp", "asp"), AspGroundAtomsOctober ->
+    asp.october.ground-atoms.
+
+    A key is <context>.<name>[.<index>]: the context is unit, a month, session-<n> or total
+    (a topic, for the measures, comes before it); the name is the rest of the name in lower
+    case with hyphens; an ordinal (First, Second, ...) becomes the index.
+    """
+    words = WORD.findall(name)
+    if "".join(words) != name:
+        raise SystemExit(f"cannot split the name {name}")
+    head = []
+    if topic:
+        if words[0] != topic[0]:
+            raise SystemExit(f"{name}: expected a name starting with {topic[0]}")
+        words, head = words[1:], [topic[1]]
+    context = "unit"
+    if words[-1] in MONTHS:
+        context = words.pop().lower()
+    elif words[-1] == "Total":
+        context = words.pop().lower()
+    elif len(words) > 1 and words[-2] == "Session" and words[-1] in SESSION_NAMES:
+        context = f"session-{SESSION_NAMES.index(words.pop()) + 1}"
+        words.pop()
+    index = []
+    if words and words[-1] in ORDINALS:
+        index = [str(ORDINALS.index(words.pop()) + 1)]
+    if not words:
+        raise SystemExit(f"{name}: nothing left for the name of the key")
+    if topic and context == "unit":
+        return ".".join([*head, "-".join(w.lower() for w in words), *index])
+    return ".".join([*head, context, "-".join(w.lower() for w in words), *index])
+
+
+def define(name: str, value, topic: tuple[str, str] | None = None,
+           thousands: int | None = 1000) -> None:
+    """A value of the paper, \\setvalue{key}{value} (values.sty), read with \\val{key}, or
+    \\valword{key} in words. Integers from `thousands` on get a thousands separator (None:
+    never)."""
+    key = key_of(name, topic)
+    if thousands is not None and isinstance(value, int) and value >= thousands:
+        shown = f"{value:,}"
+    else:
+        shown = value
+    print(f"\\setvalue{{{key}}}{{{shown}}}")
 
 
 def is_error(text: str) -> bool:

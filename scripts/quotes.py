@@ -1,4 +1,4 @@
-"""Would the assistant's decisions of each session pass EunomIA's check of the planner's words?
+"""The assistant's decisions of each session, checked against the planner's words.
 
 Usage: uv run scripts/quotes.py            # per session, tab-separated
        uv run scripts/quotes.py --list     # every decision whose quote is not found
@@ -7,15 +7,26 @@ Usage: uv run scripts/quotes.py            # per session, tab-separated
 Since commit 097087e EunomIA lets a decision of the assistant (approving rules or a package,
 a priority, disabling a rule, ...) through only if its planner_quote is the planner's: in one
 of their last three messages, words compared (not case, nor punctuation; "…" joins
-fragments; the interface's notes do not count). The sessions were held before: this script
-applies the same check to their calls. The decisions about a roster (approve, unapprove,
-delete) are counted apart: EunomIA now asks the planner to confirm them with a button.
+fragments; the interface's notes do not count). The sessions ran on fdaeca1, which already
+had this check: a decision whose quote was not found would have been refused. This script
+applies the same check again to the calls of the conversations. A call the server refused
+for another reason (an unknown rule, ...) decided nothing and is not counted. The decisions
+about a roster (approve, unapprove, delete) are counted apart: the planner confirms them
+with a button.
 """
 
 import re
 import sys
 
-from common import SESSION_NAMES, define, load_conversation, planner_words, sessions
+from common import (
+    SESSION_NAMES,
+    define,
+    is_error,
+    load_conversation,
+    planner_words,
+    sessions,
+    text_of,
+)
 
 DECIDE = {"approve_rules", "disable_rules", "move_to_unit", "restore_rules",
           "set_priority_levels", "set_rule_priority", "approve_package",
@@ -42,14 +53,19 @@ def quoted(quote: str, said: list[str]) -> bool:
 def decisions(session) -> list[dict]:
     """The assistant's decisions, each with its quote and whether the check finds it."""
     out, said = [], []
-    for message in load_conversation(session)["messages"]:
+    conversation = load_conversation(session)
+    refused = {b["tool_use_id"] for m in conversation["messages"] if isinstance(m["content"], list)
+               for b in m["content"] if b.get("type") == "tool_result"
+               and (b.get("is_error") or is_error(text_of(b.get("content"))))}
+    for message in conversation["messages"]:
         content = message["content"]
         if message["role"] == "user" and isinstance(content, str):
             if text := planner_words(content):
                 said = (said + [text])[-QUOTED:]
         elif message["role"] == "assistant" and isinstance(content, list):
             for b in content:
-                if b.get("type") == "tool_use" and b["name"] in DECIDE | FINAL:
+                if (b.get("type") == "tool_use" and b["name"] in DECIDE | FINAL
+                        and b["id"] not in refused):
                     quote = str((b.get("input") or {}).get("planner_quote") or "")
                     out.append({"tool": b["name"], "quote": quote, "final": b["name"] in FINAL,
                                 "found": quoted(quote, said)})

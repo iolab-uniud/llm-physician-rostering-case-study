@@ -1,0 +1,42 @@
+% values.sty: the paper's values, by key (the scripts write them in values.tex).
+%   \setvalue{october.opt-time.1}{227}   stores a value (values.tex does it)
+%   \val{october.opt-time.1}             prints it as stored: 227
+%   \valword{october.noted-no-effect}    prints an integer in words: nine
+%   \Valword{october.noted-no-effect}    the same, capitalised: Nine
+% A value not measured yet is stored as NA: the three commands print it as NA, in red bold.
+% A key with no value stops the compilation with an error that names it.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{values}[2026/12/14 The paper's values by key]
+\RequirePackage{fmtcount}
+\RequirePackage{xcolor}
+\ExplSyntaxOn
+\prop_new:N \g__values_prop
+\tl_new:N \l__values_tl
+\msg_new:nnn { values } { missing }
+  { No~value~for~the~key~'#1':~is~values.tex~loaded~and~up~to~date? }
+\msg_new:nnn { values } { twice }
+  { The~key~'#1'~has~a~value~already. }
+\NewDocumentCommand \setvalue { m m }
+  {
+    \prop_if_in:NnT \g__values_prop {#1} { \msg_error:nnn { values } { twice } {#1} }
+    \prop_gput:Nnn \g__values_prop {#1} {#2}
+  }
+\cs_new:Npn \__values_item:n #1
+  {
+    \prop_if_in:NnTF \g__values_prop {#1}
+      { \prop_item:Nn \g__values_prop {#1} }
+      { \msg_expandable_error:nnn { values } { missing } {#1} 0 }
+  }
+% #2: what to do with the value when it is not NA
+\cs_new_protected:Npn \__values_show:nn #1 #2
+  {
+    \tl_set:Ne \l__values_tl { \__values_item:n {#1} }
+    \tl_if_eq:NnTF \l__values_tl { NA }
+      { \textcolor{red}{\textbf{NA}} }
+      { \exp_args:NV #2 \l__values_tl }
+  }
+\NewDocumentCommand \val { m } { \__values_show:nn {#1} { \use:n } }
+\NewDocumentCommand \valword { m } { \__values_show:nn {#1} { \numberstringnum } }
+\NewDocumentCommand \Valword { m } { \__values_show:nn {#1} { \Numberstringnum } }
+\ExplSyntaxOff
+\endinput

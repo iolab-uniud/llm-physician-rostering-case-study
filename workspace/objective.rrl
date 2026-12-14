@@ -1,6 +1,6 @@
 objective levels service, stability, personal_strong, fairness, personal {
   unit.coverage.desired                             service          weight 1 linear origin elicited
-  unit.dayduty.with_0800                            service          weight 1 linear origin elicited
+  unit.day_duty.with_0800                           service          weight 1 linear origin elicited
   unit.supervision.ithaca_without_nestor_cassandra  service          weight 1 linear origin elicited
   unit.fair.pt_0800_staff                           fairness         weight 1 linear origin elicited
   unit.fair.clinic_fixed_term                       fairness         weight 1 linear origin elicited
@@ -16,23 +16,23 @@ objective levels service, stability, personal_strong, fairness, personal {
   unit.fair.clinic_beta                             fairness         weight 1 linear origin elicited
   unit.fair.clinic_delta                            fairness         weight 1 linear origin elicited
   unit.meeting.ward_doctors_avoid                   service          weight 1 linear origin elicited
+  unit.pref.fixed_term_no_first_visits              service          weight 1 linear origin elicited
   unit.pref.resident_few_activities                 fairness         weight 1 linear origin elicited
-  unit.pref.fixed_term_no_first_visits_delphi       service          weight 1 linear origin elicited
-  unit.pref.fixed_term_clinic_week_peak             fairness         weight 1 linear origin elicited
-  unit.pref.fixed_term_pt_week_peak                 fairness         weight 1 linear origin elicited
-  unit.pref.fixed_term_oral_week_peak               fairness         weight 1 linear origin elicited
-  unit.pref.pt_month_peak                           fairness         weight 1 linear origin elicited
-  unit.pref.oral_month_peak                         fairness         weight 1 linear origin elicited
-  unit.pref.free_days_even                          fairness         weight 1 linear origin elicited
-  unit.pref.free_days_weekly_cap                    fairness         weight 1 linear origin elicited
-  unit.pref.free_day_not_adjacent                   fairness         weight 1 linear origin elicited
-  unit.pref.ithaca_days_even                        fairness         weight 1 linear origin elicited
-  unit.pref.ithaca_weekly_cap                       fairness         weight 1 linear origin elicited
-  unit.pref.ithaca_fair_share                       fairness         weight 1 linear origin elicited
-  unit.pref.thebes_days_even                        fairness         weight 1 linear origin elicited
-  unit.pref.thebes_weekly_cap                       fairness         weight 1 linear origin elicited
-  unit.pref.no_consecutive_openings                 fairness         weight 1 linear origin elicited
-  unit.pref.no_same_activity_consecutive            fairness         weight 1 linear origin elicited
+  unit.fair.fixed_term_clinic_peak_week             fairness         weight 1 linear origin elicited
+  unit.fair.fixed_term_pt_peak_week                 fairness         weight 1 linear origin elicited
+  unit.fair.fixed_term_oral_peak_week               fairness         weight 1 linear origin elicited
+  unit.fair.pt_max_month                            fairness         weight 1 linear origin elicited
+  unit.fair.oral_max_month                          fairness         weight 1 linear origin elicited
+  unit.fair.free_days                               fairness         weight 1 linear origin elicited
+  unit.fair.free_days_weekly                        fairness         weight 1 linear origin elicited
+  unit.fair.free_days_isolated                      fairness         weight 1 linear origin elicited
+  unit.fair.ithaca_days                             fairness         weight 1 linear origin elicited
+  unit.fair.ithaca_weekly                           fairness         weight 1 linear origin elicited
+  unit.fair.ithaca_share                            fairness         weight 1 linear origin elicited
+  unit.fair.thebes_days                             fairness         weight 1 linear origin elicited
+  unit.fair.thebes_weekly                           fairness         weight 1 linear origin elicited
+  unit.fair.openings_consecutive                    fairness         weight 1 linear origin elicited
+  unit.fair.same_activity_consecutive               fairness         weight 1 linear origin elicited
   unit.stability.kept                               stability        weight 1 linear origin manual
   unit.stability.new                                stability        weight 1 linear origin manual
 }

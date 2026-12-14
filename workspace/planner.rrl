@@ -1,229 +1,243 @@
 // Scritto dall'assistente nel workspace. Lo stato delle regole è in state.json.
 
-macro free_day_of(d: Doctor, x: Day) :=
-  x.working and not (exists u in unavailability | u.doctor = d : u.from < x.end and x.start < u.to) and not (exists a: Activity | a.day = x or a.end_day = x : assigned(d, a))
+macro can_do(d: Doctor, a: Activity) :=
+  (a.center = none or d.center in a.center) and (a.area = none or d.area in a.area) and (a.pathology = none or d.pathology in a.pathology)
 
-macro day_off_for(d: Doctor, y: Day) :=
-  not y.working or (exists u in unavailability | u.doctor = d : u.from < y.end and y.start < u.to) or not (exists a: Activity | a.day = y and a.area not in night_duty : assigned(d, a))
+macro absent_on(d: Doctor, x: Day) :=
+  count{ u in unavailability | u.doctor = d and u.from < x.end and x.start < u.to } >= 1
+
+macro is_free(d: Doctor, x: Day) :=
+  x.working and not absent_on(d, x) and not (exists a: Activity | a.day = x or a.end_day = x : assigned(d, a))
 
 sets {
-  set ward_doctors : Doctor = { perseus, andromache }
-  set free_day_doctors : Doctor = { d: Doctor | d.contract not in resident and d not in ward_doctors and d not in { achilles, nestor, cassandra } }
-  set ithaca_doctors : Doctor = { d: Doctor | d.center in ithaca and d not in { nestor, cassandra } }
-  set thebes_doctors : Doctor = { d: Doctor | d.center in thebes and d not in { diomedes, penelope, cassandra, ajax } }
-  set openings : Activity = { a: Activity | a.area in { pre_therapy_1, pre_therapy_2 } and a.start_time = 08:00 }
+  set free_day_doctors : Doctor = { d: Doctor | d.contract in { staff, fixed_term } and d not in { perseus, andromache, achilles, nestor, cassandra } and count{ x: Day | x.working and count{ u in unavailability | u.doctor = d and u.from < x.end and x.start < u.to } = 0 } >= 1 }
+  set ithaca_doctors : Doctor = { d: Doctor | count{ b: Activity | b.center in ithaca and (b.area = none or d.area in b.area) and (b.pathology = none or d.pathology in b.pathology) and d.center in ithaca and not absent(d, b) } >= 1 }
+  set ithaca_shared : Doctor = { d: Doctor | d in ithaca_doctors and d not in { nestor, cassandra } }
+  set thebes_shared : Doctor = { d: Doctor | d not in { diomedes, penelope, cassandra, ajax } and count{ b: Activity | b.center in thebes and (b.area = none or d.area in b.area) and (b.pathology = none or d.pathology in b.pathology) and d.center in thebes and not absent(d, b) } >= 1 }
 }
 
 rules @status(proposed) {
   @name("Every activity has between its minimum and maximum number of doctors")
-  hard unit.coverage.bounds :
-    forall a: Activity : happens(a) -> a.min <= staffing(a) <= a.max
+  hard unit.coverage.min_max :
+    forall a: Activity : a.min <= staffing(a) <= a.max
 
   @name("If possible, every activity has its preferred number of doctors")
   soft unit.coverage.desired :
-    forall a: Activity | not a.optional : staffing(a) = a.desired
+    forall a: Activity : staffing(a) = a.desired
 
   @name("Every pre-assigned duty is done by the doctor it is assigned to")
-  hard unit.pre.fixed_done :
+  hard unit.fixed.respected :
     forall f in fixed : assigned(f.doctor, f.activity)
 
   @name("A doctor on night duty does no other activity on the day the night starts or on the following day")
   hard unit.night.no_other_activity :
-    forall d: Doctor, n, a: Activity | n.area in night_duty and a != n and (a.day = n.day or next_day(n.day, a.day)) : not (assigned(d, n) and assigned(d, a))
+    forall d: Doctor, n, a: Activity | n.area in NightDuty and a != n and (a.day = n.day or next_day(n.day, a.day)) : not (assigned(d, n) and assigned(d, a))
 
   @name("A doctor never does an activity that overlaps an absence for personal reasons or a parental leave, even partially")
-  @rationale("Can never be relaxed.")
+  @rationale("This can never be relaxed.")
   strict unit.absence.personal_parental :
     forall u in unavailability, a: Activity | u.reason in { AG, CP } and a overlaps u.from .. u.to : not assigned(u.doctor, a)
 
-  @name("A doctor never does an activity that overlaps an absence for any other reason (holidays, conferences, university, ...), even partially")
+  @name("A doctor never does an activity that overlaps an absence for any other reason, such as holidays, conferences or university, even partially")
   @rationale("If no roster exists, these absences can be reviewed.")
   hard unit.absence.other :
     forall u in unavailability, a: Activity | u.reason not in { AG, CP } and a overlaps u.from .. u.to : not assigned(u.doctor, a)
 
-  @name("Commitments less than 11 hours apart form one working block (absences count); a working block lasts at most 12 hours, so between two blocks there are always at least 11 hours of rest")
+  @name("The commitments of a doctor less than 11 hours apart form one working block (absences count as commitments): a working block lasts at most 12 hours, so that between two blocks there are always at least 11 hours of rest")
   hard unit.blocks.max_12h :
     work_blocks(Doctor, 11h, 12h)
 
-  @name("Two activities of the same doctor less than 11 hours apart must be compatible and at the same site")
+  @name("Two activities of the same doctor that are less than 11 hours apart must be compatible and at the same site")
   hard unit.blocks.compatible_same_site :
     forall d: Doctor, a, b: Activity | a != b and a.start <= b.start and b.start - a.end < 11h and not (compatible(a, b) and a.center = b.center) : not (assigned(d, a) and assigned(d, b))
 
-  @name("On working days the day duty is never done alone: in the same working block the doctor also has a clinic, oral-therapy, PT1, PT2 or ward activity (follow-up is not enough)")
-  hard unit.dayduty.not_alone :
-    not_isolated(Doctor, { a: Activity | a.area in day_duty and a.day.working }, { b: Activity | b.area in { clinic, oral_therapy, pre_therapy_1, pre_therapy_2, ward } }, 11h, 12h)
+  @name("On working days, a doctor on day duty also has, in the same working block, a clinic, oral therapy, PT1, PT2, follow-up or ward activity: the day duty is never done alone")
+  hard unit.day_duty.not_alone :
+    not_isolated(Doctor, { a: Activity | a.area in DayDuty and a.day.working }, { b: Activity | b.area in { Clinic, OralTherapy, PreTherapy1, PreTherapy2, FollowUp, Ward } }, 11h, 12h)
 
   @name("If possible, a doctor on day duty also does an activity starting at 08:00 on the same day and at the same site, when there is one they can do")
-  soft unit.dayduty.with_0800 :
-    forall d: Doctor, a: Activity | a.area in day_duty and exists b: Activity | b != a and b.day = a.day and b.start_time = 08:00 and b.center = a.center : (b.area = none or d.area in b.area) and (b.center = none or d.center in b.center) and (b.pathology = none or d.pathology in b.pathology) : assigned(d, a) -> exists b: Activity | b != a and b.day = a.day and b.start_time = 08:00 and b.center = a.center : assigned(d, b)
+  soft unit.day_duty.with_0800 :
+    forall d: Doctor, a: Activity | a.area in DayDuty and count{ b: Activity | b != a and b.day = a.day and b.start_time = 08:00 and b.center = a.center and (b.center = none or d.center in b.center) and (b.area = none or d.area in b.area) and (b.pathology = none or d.pathology in b.pathology) } >= 1 : assigned(d, a) -> exists b: Activity | b != a and b.day = a.day and b.start_time = 08:00 and b.center = a.center and (b.center = none or d.center in b.center) and (b.area = none or d.area in b.area) and (b.pathology = none or d.pathology in b.pathology) : assigned(d, b)
 
-  @name("A meeting is never done alone: in the same working block the doctor also has a clinic, oral-therapy, PT1, PT2, ward or follow-up activity")
+  @name("A meeting is never done alone: on every day, a doctor in a meeting also has, in the same working block, a clinic, oral therapy, PT1, PT2, follow-up or ward activity")
   hard unit.meeting.not_alone :
-    not_isolated(Doctor, { a: Activity | a.area in meeting }, { b: Activity | b.area in { clinic, oral_therapy, pre_therapy_1, pre_therapy_2, ward, follow_up } }, 11h, 12h)
+    not_isolated(Doctor, { a: Activity | a.area in Meeting }, { b: Activity | b.area in { Clinic, OralTherapy, PreTherapy1, PreTherapy2, FollowUp, Ward } }, 11h, 12h)
 
   @name("Fixed-term doctors never do activities starting before 08:30")
-  hard unit.contract.fixed_term_not_before_0830 :
+  hard unit.contract.fixed_term_no_early :
     forbid({ d: Doctor | d.contract in fixed_term }, { a: Activity | a.start_time < 08:30 })
 
   @name("Residents never do ward, clinic, oral-therapy, meeting, night-duty, day-duty, on-call or Satellite activities")
   hard unit.contract.resident_areas :
-    forbid({ d: Doctor | d.contract in resident }, { a: Activity | a.area in { ward, clinic, oral_therapy, meeting, night_duty, day_duty, on_call, satellite } })
+    forbid({ d: Doctor | d.contract in resident }, { a: Activity | a.area in { Ward, Clinic, OralTherapy, Meeting, NightDuty, DayDuty, OnCall, Satellite } })
 
   @name("Residents never do activities starting before 08:30")
-  hard unit.contract.resident_not_before_0830 :
+  hard unit.contract.resident_no_early :
     forbid({ d: Doctor | d.contract in resident }, { a: Activity | a.start_time < 08:30 })
 
-  @name("At Delphi, in PT1 and in PT2, on each day the activities done by residents and fixed-term doctors are no more than those done by staff doctors (Meleager not counted)")
+  @name("At Delphi, in PT1 and in PT2, on each day the activities done by residents and fixed-term doctors are no more than those done by staff doctors (Meleager is not counted)")
   hard unit.supervision.delphi_pt :
-    forall x: Day, ar: area | ar in { pre_therapy_1, pre_therapy_2 } : count{ d: Doctor, a: Activity | d.contract in { resident, fixed_term } and a.center in delphi and a.area in ar and a.day = x and assigned(d, a) } <= count{ d: Doctor, a: Activity | d.contract in staff and d != meleager and a.center in delphi and a.area in ar and a.day = x and assigned(d, a) }
+    forall x: Day, r in { PreTherapy1, PreTherapy2 } : count{ d: Doctor, a: Activity | d.contract in { resident, fixed_term } and a.center in delphi and a.area in r and a.day = x and assigned(d, a) } <= count{ d: Doctor, a: Activity | d.contract in staff and d != meleager and a.center in delphi and a.area in r and a.day = x and assigned(d, a) }
 
-  @name("At Ithaca, on each day and in each area, the activities done by residents and fixed-term doctors are no more than those done by staff doctors (Meleager not counted)")
+  @name("At Ithaca, on each day and in each area, the activities done by residents and fixed-term doctors are no more than those done by staff doctors (Meleager is not counted)")
   hard unit.supervision.ithaca :
-    forall x: Day, ar: area | exists b: Activity | b.center in ithaca and b.day = x : b.area in ar : count{ d: Doctor, a: Activity | d.contract in { resident, fixed_term } and a.center in ithaca and a.area in ar and a.day = x and assigned(d, a) } <= count{ d: Doctor, a: Activity | d.contract in staff and d != meleager and a.center in ithaca and a.area in ar and a.day = x and assigned(d, a) }
+    forall x: Day, r: area | count{ a: Activity | a.center in ithaca and a.area in r and a.day = x } >= 1 : count{ d: Doctor, a: Activity | d.contract in { resident, fixed_term } and a.center in ithaca and a.area in r and a.day = x and assigned(d, a) } <= count{ d: Doctor, a: Activity | d.contract in staff and d != meleager and a.center in ithaca and a.area in r and a.day = x and assigned(d, a) }
 
-  @name("If possible, at Ithaca, on each day and in each area, the activities done by residents and fixed-term doctors are no more than those done by staff doctors other than Nestor and Cassandra (Meleager not counted), on the days and areas where Nestor or Cassandra could work at Ithaca")
+  @name("If possible, at Ithaca, on each day and in each area where Nestor or Cassandra could work, the activities done by residents and fixed-term doctors are no more than those done by staff doctors other than Nestor and Cassandra (Meleager is not counted)")
+  @rationale("Nestor and Cassandra can supervise, but it is better to avoid it.")
   soft unit.supervision.ithaca_without_nestor_cassandra :
-    forall x: Day, ar: area | exists n in { nestor, cassandra }, b: Activity | b.center in ithaca and b.day = x and b.area in ar : (b.area = none or n.area in b.area) and (b.center = none or n.center in b.center) and (b.pathology = none or n.pathology in b.pathology) and not absent(n, b) : count{ d: Doctor, a: Activity | d.contract in { resident, fixed_term } and a.center in ithaca and a.area in ar and a.day = x and assigned(d, a) } <= count{ d: Doctor, a: Activity | d.contract in staff and d not in { meleager, nestor, cassandra } and a.center in ithaca and a.area in ar and a.day = x and assigned(d, a) }
+    forall x: Day, r: area | count{ a: Activity | a.center in ithaca and a.area in r and a.day = x and (can_do(nestor, a) and not absent(nestor, a) or can_do(cassandra, a) and not absent(cassandra, a)) } >= 1 : count{ d: Doctor, a: Activity | d.contract in { resident, fixed_term } and a.center in ithaca and a.area in r and a.day = x and assigned(d, a) } <= count{ d: Doctor, a: Activity | d.contract in staff and d not in { meleager, nestor, cassandra } and a.center in ithaca and a.area in r and a.day = x and assigned(d, a) }
 
-  @name("At Delphi, on each day, every clinic or follow-up activity done by a fixed-term doctor or a resident has its own supervisor: a different staff doctor for each, who that day does a clinic, follow-up or reassessment activity at Delphi and can do the pathology of the supervised activity")
-  @rationale("Checked for each pathology and for the day as a whole.")
-  hard unit.supervision.delphi_clinic_fu :
-    forall x: Day : count{ d: Doctor, a: Activity | d.contract in { resident, fixed_term } and a.center in delphi and a.area in { clinic, follow_up } and a.day = x and assigned(d, a) } <= count{ s: Doctor | s.contract in staff and present(s, x, { c: Activity | c.center in delphi and c.area in { clinic, follow_up, reassessment } }) } and forall p: pathology : count{ d: Doctor, a: Activity | d.contract in { resident, fixed_term } and a.center in delphi and a.area in { clinic, follow_up } and a.day = x and a.pathology = p and assigned(d, a) } <= count{ s: Doctor | s.contract in staff and s.pathology in p and present(s, x, { c: Activity | c.center in delphi and c.area in { clinic, follow_up, reassessment } }) }
+  @name("At Delphi, on each day, every clinic or follow-up activity done by a fixed-term doctor or a resident has its own supervisor: a different staff doctor for each, who on the same day does a clinic, follow-up or reassessment activity at Delphi and can do the pathology of the supervised activity")
+  @rationale("Written as: for every group of up to 5 pathologies of the day's clinics and follow-ups at Delphi, the supervised activities of those pathologies are no more than the staff doctors present who can do at least one of them (this guarantees a different supervisor for each).")
+  hard unit.supervision.delphi_clinic :
+    forall x: Day, p1, p2, p3, p4, p5: pathology | count{ a: Activity | a.day = x and a.center in delphi and a.area in { Clinic, FollowUp } and a.pathology = p1 } >= 1 and count{ a: Activity | a.day = x and a.center in delphi and a.area in { Clinic, FollowUp } and a.pathology = p2 } >= 1 and count{ a: Activity | a.day = x and a.center in delphi and a.area in { Clinic, FollowUp } and a.pathology = p3 } >= 1 and count{ a: Activity | a.day = x and a.center in delphi and a.area in { Clinic, FollowUp } and a.pathology = p4 } >= 1 and count{ a: Activity | a.day = x and a.center in delphi and a.area in { Clinic, FollowUp } and a.pathology = p5 } >= 1 : count{ d: Doctor, a: Activity | d.contract in { resident, fixed_term } and a.day = x and a.center in delphi and a.area in { Clinic, FollowUp } and a.pathology in { p1, p2, p3, p4, p5 } and assigned(d, a) } <= count{ s: Doctor | s.contract in staff and (s.pathology in p1 or s.pathology in p2 or s.pathology in p3 or s.pathology in p4 or s.pathology in p5) and present(s, x, { b: Activity | b.center in delphi and b.area in { Clinic, FollowUp, Reassessment } }) }
 
-  @name("At Thebes, on each day, every activity done by a fixed-term doctor or a resident has its own supervisor: a different staff doctor for each, who works at Thebes that day and could do that activity too")
-  @rationale("Checked for each activity and for the day as a whole.")
+  @name("At Thebes, on each day, every activity done by a fixed-term doctor or a resident has its own supervisor: a different staff doctor for each, who works at Thebes on the same day and could do that activity too")
+  @rationale("Written as: for every group of up to 4 activities of the day at Thebes, those done by fixed-term doctors and residents are no more than the staff doctors working at Thebes that day who could do at least one of them (this guarantees a different supervisor for each).")
   hard unit.supervision.thebes :
-    forall x: Day : count{ d: Doctor, a: Activity | d.contract in { resident, fixed_term } and a.center in thebes and a.day = x and assigned(d, a) } <= count{ s: Doctor | s.contract in staff and present(s, x, { c: Activity | c.center in thebes }) } and forall b: Activity | b.center in thebes and b.day = x : count{ d: Doctor | d.contract in { resident, fixed_term } and assigned(d, b) } <= count{ s: Doctor | s.contract in staff and (b.area = none or s.area in b.area) and (b.center = none or s.center in b.center) and (b.pathology = none or s.pathology in b.pathology) and present(s, x, { c: Activity | c.center in thebes }) }
+    forall a1, a2, a3, a4: Activity | a1.center in thebes and a2.center in thebes and a3.center in thebes and a4.center in thebes and a2.day = a1.day and a3.day = a1.day and a4.day = a1.day : count{ d: Doctor, a: Activity | d.contract in { resident, fixed_term } and a in { a1, a2, a3, a4 } and assigned(d, a) } <= count{ s: Doctor | s.contract in staff and (can_do(s, a1) or can_do(s, a2) or can_do(s, a3) or can_do(s, a4)) and present(s, a1.day, { b: Activity | b.center in thebes }) }
 
-  @name("PT1 or PT2 pre-therapy activities starting at 08:00 are spread evenly among the staff doctors, except Achilles, Helen, Penelope, Cassandra and the ward doctors")
-  @rationale("Among the staff doctors who can do them (Delphi, PT1 or PT2).")
+  @name("PT1 or PT2 pre-therapy activities starting at 08:00 are spread evenly among the staff doctors, except Achilles, Helen, Penelope, Cassandra and the ward doctors (Perseus and Andromache)")
+  @rationale("Only the doctors who can take part count: qualified for at least one such activity of the month and not absent on it.")
   soft unit.fair.pt_0800_staff :
-    minimize range{ d: Doctor | d.contract in staff and d not in { achilles, helen, penelope, cassandra } and d not in ward_doctors and d.center in delphi and (d.area in pre_therapy_1 or d.area in pre_therapy_2) : count{ a: Activity | a.area in { pre_therapy_1, pre_therapy_2 } and a.start_time = 08:00 and assigned(d, a) } }
+    minimize range{ d: Doctor | d.contract in staff and d not in { achilles, helen, penelope, cassandra, perseus, andromache } and count{ b: Activity | b.area in { PreTherapy1, PreTherapy2 } and b.start_time = 08:00 and can_do(d, b) and not absent(d, b) } >= 1 : count{ a: Activity | a.area in { PreTherapy1, PreTherapy2 } and a.start_time = 08:00 and assigned(d, a) } }
 
   @name("Clinic activities are spread evenly among the fixed-term doctors")
+  @rationale("Only the doctors who can take part count: qualified for at least one such activity of the month and not absent on it.")
   soft unit.fair.clinic_fixed_term :
-    minimize range{ d: Doctor | d.contract in fixed_term : count{ a: Activity | a.area in clinic and assigned(d, a) } }
+    minimize range{ d: Doctor | d.contract in fixed_term and count{ b: Activity | b.area in Clinic and can_do(d, b) and not absent(d, b) } >= 1 : count{ a: Activity | a.area in Clinic and assigned(d, a) } }
 
   @name("PT1 or PT2 pre-therapy activities are spread evenly among the fixed-term doctors")
+  @rationale("Only the doctors who can take part count: qualified for at least one such activity of the month and not absent on it.")
   soft unit.fair.pt_fixed_term :
-    minimize range{ d: Doctor | d.contract in fixed_term : count{ a: Activity | a.area in { pre_therapy_1, pre_therapy_2 } and assigned(d, a) } }
+    minimize range{ d: Doctor | d.contract in fixed_term and count{ b: Activity | b.area in { PreTherapy1, PreTherapy2 } and can_do(d, b) and not absent(d, b) } >= 1 : count{ a: Activity | a.area in { PreTherapy1, PreTherapy2 } and assigned(d, a) } }
 
   @name("Oral-therapy activities are spread evenly among the fixed-term doctors")
+  @rationale("Only the doctors who can take part count: qualified for at least one such activity of the month and not absent on it.")
   soft unit.fair.oral_fixed_term :
-    minimize range{ d: Doctor | d.contract in fixed_term : count{ a: Activity | a.area in oral_therapy and assigned(d, a) } }
+    minimize range{ d: Doctor | d.contract in fixed_term and count{ b: Activity | b.area in OralTherapy and can_do(d, b) and not absent(d, b) } >= 1 : count{ a: Activity | a.area in OralTherapy and assigned(d, a) } }
 
   @name("Follow-up activities are spread evenly among the fixed-term doctors")
+  @rationale("Only the doctors who can take part count: qualified for at least one such activity of the month and not absent on it.")
   soft unit.fair.followup_fixed_term :
-    minimize range{ d: Doctor | d.contract in fixed_term : count{ a: Activity | a.area in follow_up and assigned(d, a) } }
+    minimize range{ d: Doctor | d.contract in fixed_term and count{ b: Activity | b.area in FollowUp and can_do(d, b) and not absent(d, b) } >= 1 : count{ a: Activity | a.area in FollowUp and assigned(d, a) } }
 
   @name("Epsilon clinic activities are spread evenly among the staff doctors who can do them, site by site (Delphi and Thebes)")
+  @rationale("Only the doctors who can take part count: qualified for at least one such activity of the month at that site and not absent on it.")
   soft unit.fair.clinic_epsilon :
-    forall c: center | c in { delphi, thebes } : minimize range{ d: Doctor | d.contract in staff and d.area in clinic and d.pathology in epsilon and d.center in c : count{ a: Activity | a.area in clinic and a.pathology in epsilon and a.center in c and assigned(d, a) } }
+    forall c in { delphi, thebes } : minimize range{ d: Doctor | d.contract in staff and count{ b: Activity | b.center in c and b.area in Clinic and b.pathology in epsilon and can_do(d, b) and not absent(d, b) } >= 1 : count{ a: Activity | a.center in c and a.area in Clinic and a.pathology in epsilon and assigned(d, a) } }
 
   @name("Zeta clinic activities are spread evenly among the staff doctors who can do them, site by site (Delphi and Thebes)")
+  @rationale("Only the doctors who can take part count: qualified for at least one such activity of the month at that site and not absent on it.")
   soft unit.fair.clinic_zeta :
-    forall c: center | c in { delphi, thebes } : minimize range{ d: Doctor | d.contract in staff and d.area in clinic and d.pathology in zeta and d.center in c : count{ a: Activity | a.area in clinic and a.pathology in zeta and a.center in c and assigned(d, a) } }
+    forall c in { delphi, thebes } : minimize range{ d: Doctor | d.contract in staff and count{ b: Activity | b.center in c and b.area in Clinic and b.pathology in zeta and can_do(d, b) and not absent(d, b) } >= 1 : count{ a: Activity | a.center in c and a.area in Clinic and a.pathology in zeta and assigned(d, a) } }
 
   @name("Eta clinic activities are spread evenly among the staff doctors who can do them, site by site (Delphi and Thebes)")
+  @rationale("Only the doctors who can take part count: qualified for at least one such activity of the month at that site and not absent on it.")
   soft unit.fair.clinic_eta :
-    forall c: center | c in { delphi, thebes } : minimize range{ d: Doctor | d.contract in staff and d.area in clinic and d.pathology in eta and d.center in c : count{ a: Activity | a.area in clinic and a.pathology in eta and a.center in c and assigned(d, a) } }
+    forall c in { delphi, thebes } : minimize range{ d: Doctor | d.contract in staff and count{ b: Activity | b.center in c and b.area in Clinic and b.pathology in eta and can_do(d, b) and not absent(d, b) } >= 1 : count{ a: Activity | a.center in c and a.area in Clinic and a.pathology in eta and assigned(d, a) } }
 
   @name("Gamma clinic activities are spread evenly among the staff doctors who can do them, except Achilles, site by site (Delphi and Thebes)")
+  @rationale("Only the doctors who can take part count: qualified for at least one such activity of the month at that site and not absent on it.")
   soft unit.fair.clinic_gamma :
-    forall c: center | c in { delphi, thebes } : minimize range{ d: Doctor | d.contract in staff and d != achilles and d.area in clinic and d.pathology in gamma and d.center in c : count{ a: Activity | a.area in clinic and a.pathology in gamma and a.center in c and assigned(d, a) } }
+    forall c in { delphi, thebes } : minimize range{ d: Doctor | d.contract in staff and d != achilles and count{ b: Activity | b.center in c and b.area in Clinic and b.pathology in gamma and can_do(d, b) and not absent(d, b) } >= 1 : count{ a: Activity | a.center in c and a.area in Clinic and a.pathology in gamma and assigned(d, a) } }
 
   @name("Alpha clinic activities are spread evenly among the staff doctors who can do them, except Odysseus and Antigone, site by site (Delphi and Thebes)")
+  @rationale("Only the doctors who can take part count: qualified for at least one such activity of the month at that site and not absent on it.")
   soft unit.fair.clinic_alpha :
-    forall c: center | c in { delphi, thebes } : minimize range{ d: Doctor | d.contract in staff and d not in { odysseus, antigone } and d.area in clinic and d.pathology in alpha and d.center in c : count{ a: Activity | a.area in clinic and a.pathology in alpha and a.center in c and assigned(d, a) } }
+    forall c in { delphi, thebes } : minimize range{ d: Doctor | d.contract in staff and d not in { odysseus, antigone } and count{ b: Activity | b.center in c and b.area in Clinic and b.pathology in alpha and can_do(d, b) and not absent(d, b) } >= 1 : count{ a: Activity | a.center in c and a.area in Clinic and a.pathology in alpha and assigned(d, a) } }
 
   @name("Alpha reassessment activities are spread evenly among the staff doctors who can do them, site by site (Delphi and Thebes)")
+  @rationale("Only the doctors who can take part count: qualified for at least one such activity of the month at that site and not absent on it.")
   soft unit.fair.reassessment_alpha :
-    forall c: center | c in { delphi, thebes } : minimize range{ d: Doctor | d.contract in staff and d.area in reassessment and d.pathology in alpha and d.center in c : count{ a: Activity | a.area in reassessment and a.pathology in alpha and a.center in c and assigned(d, a) } }
+    forall c in { delphi, thebes } : minimize range{ d: Doctor | d.contract in staff and count{ b: Activity | b.center in c and b.area in Reassessment and b.pathology in alpha and can_do(d, b) and not absent(d, b) } >= 1 : count{ a: Activity | a.center in c and a.area in Reassessment and a.pathology in alpha and assigned(d, a) } }
 
   @name("Beta clinic activities are spread evenly among the staff doctors who can do them, site by site (Delphi and Thebes)")
+  @rationale("Only the doctors who can take part count: qualified for at least one such activity of the month at that site and not absent on it.")
   soft unit.fair.clinic_beta :
-    forall c: center | c in { delphi, thebes } : minimize range{ d: Doctor | d.contract in staff and d.area in clinic and d.pathology in beta and d.center in c : count{ a: Activity | a.area in clinic and a.pathology in beta and a.center in c and assigned(d, a) } }
+    forall c in { delphi, thebes } : minimize range{ d: Doctor | d.contract in staff and count{ b: Activity | b.center in c and b.area in Clinic and b.pathology in beta and can_do(d, b) and not absent(d, b) } >= 1 : count{ a: Activity | a.center in c and a.area in Clinic and a.pathology in beta and assigned(d, a) } }
 
   @name("Delta clinic activities are spread evenly among the staff doctors who can do them, except Nestor, site by site (Delphi and Thebes)")
+  @rationale("Only the doctors who can take part count: qualified for at least one such activity of the month at that site and not absent on it.")
   soft unit.fair.clinic_delta :
-    forall c: center | c in { delphi, thebes } : minimize range{ d: Doctor | d.contract in staff and d != nestor and d.area in clinic and d.pathology in delta and d.center in c : count{ a: Activity | a.area in clinic and a.pathology in delta and a.center in c and assigned(d, a) } }
+    forall c in { delphi, thebes } : minimize range{ d: Doctor | d.contract in staff and d != nestor and count{ b: Activity | b.center in c and b.area in Clinic and b.pathology in delta and can_do(d, b) and not absent(d, b) } >= 1 : count{ a: Activity | a.center in c and a.area in Clinic and a.pathology in delta and assigned(d, a) } }
 
   @name("A doctor attends at most two meetings a week")
   hard unit.meeting.weekly_cap :
-    forall d: Doctor, w: Week : count{ a: Activity | a.area in meeting and a.week = w and assigned(d, a) } <= 2
+    forall d: Doctor, w: Week : count{ a: Activity | a.area in Meeting and a.week = w and assigned(d, a) } <= 2
 
-  @name("If possible, the ward doctors do not attend meetings")
+  @name("If possible, the ward doctors (Perseus and Andromache) do not attend meetings")
   soft unit.meeting.ward_doctors_avoid :
-    avoid(ward_doctors, { a: Activity | a.area in meeting })
+    avoid({ perseus, andromache }, { a: Activity | a.area in Meeting })
 
   @name("Residents do as few activities as possible")
   soft unit.pref.resident_few_activities :
     forall d: Doctor | d.contract in resident : minimize count{ a: Activity | assigned(d, a) }
 
   @name("If possible, fixed-term doctors do not do first visits (clinic activities with a pathology) at Delphi")
-  soft unit.pref.fixed_term_no_first_visits_delphi :
-    avoid({ d: Doctor | d.contract in fixed_term }, { a: Activity | a.area in clinic and a.pathology != none and a.center in delphi })
+  soft unit.pref.fixed_term_no_first_visits :
+    avoid({ d: Doctor | d.contract in fixed_term }, { a: Activity | a.center in delphi and a.area in Clinic and a.pathology != none })
 
   @name("For each fixed-term doctor, the number of clinic activities in their busiest week is as low as possible")
-  soft unit.pref.fixed_term_clinic_week_peak :
-    forall d: Doctor | d.contract in fixed_term : minimize max{ w: Week : count{ a: Activity | a.area in clinic and a.week = w and assigned(d, a) } }
+  soft unit.fair.fixed_term_clinic_peak_week :
+    forall d: Doctor | d.contract in fixed_term : minimize max{ w: Week : count{ a: Activity | a.area in Clinic and a.week = w and assigned(d, a) } }
 
   @name("For each fixed-term doctor, the number of PT1 and PT2 activities in their busiest week is as low as possible")
-  soft unit.pref.fixed_term_pt_week_peak :
-    forall d: Doctor | d.contract in fixed_term : minimize max{ w: Week : count{ a: Activity | a.area in { pre_therapy_1, pre_therapy_2 } and a.week = w and assigned(d, a) } }
+  soft unit.fair.fixed_term_pt_peak_week :
+    forall d: Doctor | d.contract in fixed_term : minimize max{ w: Week : count{ a: Activity | a.area in { PreTherapy1, PreTherapy2 } and a.week = w and assigned(d, a) } }
 
   @name("For each fixed-term doctor, the number of oral-therapy activities in their busiest week is as low as possible")
-  soft unit.pref.fixed_term_oral_week_peak :
-    forall d: Doctor | d.contract in fixed_term : minimize max{ w: Week : count{ a: Activity | a.area in oral_therapy and a.week = w and assigned(d, a) } }
+  soft unit.fair.fixed_term_oral_peak_week :
+    forall d: Doctor | d.contract in fixed_term : minimize max{ w: Week : count{ a: Activity | a.area in OralTherapy and a.week = w and assigned(d, a) } }
 
-  @name("The doctor with the most PT1 and PT2 activities in the month has as few as possible (ward doctors, Achilles, Nestor and Cassandra not counted)")
-  soft unit.pref.pt_month_peak :
-    minimize max{ d: Doctor | d not in ward_doctors and d not in { achilles, nestor, cassandra } : count{ a: Activity | a.area in { pre_therapy_1, pre_therapy_2 } and assigned(d, a) } }
+  @name("The doctor with the most PT1 and PT2 activities in the month has as few as possible (the ward doctors, Achilles, Nestor and Cassandra are not counted)")
+  soft unit.fair.pt_max_month :
+    minimize max{ d: Doctor | d not in { perseus, andromache, achilles, nestor, cassandra } : count{ a: Activity | a.area in { PreTherapy1, PreTherapy2 } and assigned(d, a) } }
 
-  @name("The doctor with the most oral-therapy activities in the month has as few as possible (ward doctors, Achilles, Nestor and Cassandra not counted)")
-  soft unit.pref.oral_month_peak :
-    minimize max{ d: Doctor | d not in ward_doctors and d not in { achilles, nestor, cassandra } : count{ a: Activity | a.area in oral_therapy and assigned(d, a) } }
+  @name("The doctor with the most oral-therapy activities in the month has as few as possible (the ward doctors, Achilles, Nestor and Cassandra are not counted)")
+  soft unit.fair.oral_max_month :
+    minimize max{ d: Doctor | d not in { perseus, andromache, achilles, nestor, cassandra } : count{ a: Activity | a.area in OralTherapy and assigned(d, a) } }
 
-  @name("Free days are spread evenly among the doctors, except residents, the ward doctors, Achilles, Nestor and Cassandra, and the doctors with no working day without absences in the month")
-  soft unit.pref.free_days_even :
-    minimize range{ d in free_day_doctors | exists x: Day | x.working : not (exists u in unavailability | u.doctor = d : u.from < x.end and x.start < u.to) : count{ x: Day | free_day_of(d, x) } }
+  @name("Free days are spread evenly among the doctors, except residents, the ward doctors, Achilles, Nestor and Cassandra")
+  soft unit.fair.free_days :
+    minimize range{ d in free_day_doctors : count{ x: Day | is_free(d, x) } }
 
   @name("If possible, each of these doctors has at most one free day a week")
-  soft unit.pref.free_days_weekly_cap :
-    forall d in free_day_doctors, w: Week : count{ x: Day | x.week = w and free_day_of(d, x) } <= 1
+  soft unit.fair.free_days_weekly :
+    forall d in free_day_doctors, w: Week : count{ x: Day | x.week = w and is_free(d, x) } <= 1
 
-  @name("If possible, a free day is not next to a non-working day, an absence or a working day without daytime activities; days outside the month count as days off")
-  soft unit.pref.free_day_not_adjacent :
-    forall d in free_day_doctors, x: Day | x.working : free_day_of(d, x) -> (exists y: Day : next_day(y, x)) and (exists y: Day : next_day(x, y)) and not (exists y: Day | next_day(x, y) or next_day(y, x) : day_off_for(d, y))
+  @name("If possible, a free day is not next to a non-working day, an absence or a working day without daytime activities (days outside the month count as days off)")
+  soft unit.fair.free_days_isolated :
+    forall d in free_day_doctors, x: Day | x.working : is_free(d, x) -> not (count{ y: Day | next_day(y, x) } = 0 or count{ y: Day | next_day(x, y) } = 0 or exists y: Day | next_day(y, x) or next_day(x, y) : not y.working or absent_on(d, y) or not present(d, y, { a: Activity | a.start_time < 20:00 }))
 
   @name("Days at Ithaca are spread evenly among the doctors who can go there, except Nestor and Cassandra")
-  soft unit.pref.ithaca_days_even :
-    minimize range{ d in ithaca_doctors : count{ x: Day | present(d, x, { a: Activity | a.center in ithaca }) } }
+  soft unit.fair.ithaca_days :
+    minimize range{ d in ithaca_shared : count{ x: Day | present(d, x, { a: Activity | a.center in ithaca }) } }
 
   @name("If possible, each of these doctors goes to Ithaca at most once a week")
-  soft unit.pref.ithaca_weekly_cap :
-    forall d in ithaca_doctors, w: Week : count{ x: Day | x.week = w and present(d, x, { a: Activity | a.center in ithaca }) } <= 1
+  soft unit.fair.ithaca_weekly :
+    forall d in ithaca_shared, w: Week : count{ x: Day | x.week = w and present(d, x, { a: Activity | a.center in ithaca }) } <= 1
 
-  @name("If possible, none of these doctors goes to Ithaca more than their fair share: the days requested at Ithaca divided by the doctors who can go there, rounded up")
-  soft unit.pref.ithaca_fair_share :
-    forall d in ithaca_doctors : count{ x: Day | present(d, x, { a: Activity | a.center in ithaca }) } <= ceil(sum{ a: Activity | a.center in ithaca : a.desired } / count{ e in ithaca_doctors })
+  @name("If possible, none of these doctors goes to Ithaca more than their fair share: the days requested at Ithaca divided by the doctors who can go there except Nestor and Cassandra, rounded up")
+  soft unit.fair.ithaca_share :
+    forall d in ithaca_shared : count{ x: Day | present(d, x, { a: Activity | a.center in ithaca }) } <= ceil(sum{ a: Activity | a.center in ithaca : a.desired } / count{ e in ithaca_shared })
 
   @name("Days at Thebes are spread evenly among the doctors who can go there, except Diomedes, Penelope, Cassandra and Ajax")
-  soft unit.pref.thebes_days_even :
-    minimize range{ d in thebes_doctors : count{ x: Day | present(d, x, { a: Activity | a.center in thebes }) } }
+  soft unit.fair.thebes_days :
+    minimize range{ d in thebes_shared : count{ x: Day | present(d, x, { a: Activity | a.center in thebes }) } }
 
   @name("If possible, each of these doctors goes to Thebes at most once a week")
-  soft unit.pref.thebes_weekly_cap :
-    forall d in thebes_doctors, w: Week : count{ x: Day | x.week = w and present(d, x, { a: Activity | a.center in thebes }) } <= 1
+  soft unit.fair.thebes_weekly :
+    forall d in thebes_shared, w: Week : count{ x: Day | x.week = w and present(d, x, { a: Activity | a.center in thebes }) } <= 1
 
   @name("If possible, nobody does an opening (a PT1 or PT2 activity starting at 08:00) on two consecutive days")
-  soft unit.pref.no_consecutive_openings :
-    forall d: Doctor, x, y: Day | next_day(x, y) : not (present(d, x, openings) and present(d, y, openings))
+  soft unit.fair.openings_consecutive :
+    forall d: Doctor, x, y: Day | next_day(x, y) : not (present(d, x, { a: Activity | a.area in { PreTherapy1, PreTherapy2 } and a.start_time = 08:00 }) and present(d, y, { a: Activity | a.area in { PreTherapy1, PreTherapy2 } and a.start_time = 08:00 }))
 
-  @name("If possible, staff doctors do not do the same activity (same area and pathology) on two consecutive days, except the ward doctors, Nestor and Cassandra")
-  @rationale("Cassandra must do the Satellite every weekday.")
-  soft unit.pref.no_same_activity_consecutive :
-    forall d: Doctor, a, b: Activity | d.contract in staff and d not in ward_doctors and d not in { nestor, cassandra } and next_day(a.day, b.day) and a.area = b.area and a.pathology = b.pathology : not (assigned(d, a) and assigned(d, b))
+  @name("If possible, staff doctors do not do the same activity (same area and pathology) on two consecutive days; not for the ward doctors, Nestor and Cassandra")
+  soft unit.fair.same_activity_consecutive :
+    forall d: Doctor, a, b: Activity | d.contract in staff and d not in { perseus, andromache, nestor, cassandra } and next_day(a.day, b.day) and a.area = b.area and a.pathology = b.pathology : not (assigned(d, a) and assigned(d, b))
 
   @name("If possible, keep the assignments of the approved roster")
   soft unit.stability.kept :

@@ -43,11 +43,16 @@ rules {
 
 - `data_overview` lists the dimensions with their values, the doctors and the tables of the period
   with their columns: use the names as they are there.
-- Dimensions are trees: `a.area in Clinic` holds for `Clinic` and its children (`Clinic/delta`). On a
-  doctor it holds if one of their values falls in it. `d.pathology in a.pathology`: the doctor has
-  the activity's pathology (or a more specific one). `a.center = none`: no value.
-- Literals: integers `3`; times `08:30`; durations `11h`, `30m`, `1h30m`; instants `27T08:00` (day,
-  time); paths `Clinic/delta`; strings `"…"`.
+- Dimensions are trees: `a.area in clinic` holds for `clinic` and its children (`clinic/delta`),
+  `a.area = clinic` only for `clinic`. On a doctor `in` holds if one of their values falls in it.
+  `d.pathology in a.pathology`: the doctor has the activity's pathology (or a more specific one).
+- `none` is a value: an activity with no value in a dimension has `none` there, and it compares
+  like any other value. `a.pathology = b.pathology` also holds when both have none;
+  `a.pathology != mel` holds when it has none; `none` is under no value, so `a.pathology in mel` is
+  false. To leave out the activities without a value, say so: `a.pathology != none and …`.
+- A day is not a number: `a.day.number = 23`, not `a.day = 23`; `a.day = b.day` compares two days.
+- Literals: integers `3`; times `08:30`; durations `11h`, `30m`, `1h30m`; instants from the data
+  (`a.start`, `u.from`) and arithmetic on them (`a.start + 2h`); paths `clinic/delta`; strings `"…"`.
 - Arithmetic: `Instant - Instant` is a duration, `Day + 1` a day, `/` gives a real (use `ceil`,
   `floor`, `round`).
 - `unavailability` (doctor, from, to, reason) holds the absences; a whole day is `08:00–20:00`.
@@ -58,10 +63,13 @@ rules {
 - `and`, `or`, `not`, `->` (implication); comparisons `= != < <= > >=`, chained: `1 <= t <= 3`.
 - `forall x: T | guard : body`, `exists x in S | guard : body`; several bindings at once:
   `forall d: Doctor, w: Week : …`.
-- `t in S`, `t not in S`; `a overlaps x .. y` (the activity meets the interval `[x, y)`).
+- `t in S`, `t not in S`; `a overlaps x .. y` (the activity meets the interval `[x, y)`). Activities
+  are half-open too, `[start, end)`: one that ends at 14:00 does not overlap one that starts then.
 - Aggregates: `count{ a: Activity | φ }`, `sum{ x in S | φ : t }`, and `min`, `max`, `range`
-  (max − min), `mad` (mean absolute deviation) over a term.
-- Sets: a type, a table, a named set, `{ mon, tue }`, `{ a: Activity | φ }`, `{ t for x in S | φ }`,
+  (max − min), `mad` (mean absolute deviation) over a term. Over an empty set `count`, `sum`,
+  `range` and `mad` are 0; `min` and `max` are infinite, an error if they end up in a cost: guard
+  them (`count{…} > 0 -> …`).
+- Sets: a type, a table, a named set, `{ Mon, Tue }`, `{ a: Activity | φ }`, `{ t for x in S | φ }`,
   `S union T`.
 - Primitives: `assigned(d, a)` (the only decision: d does a); `absent(d, a)` (an absence of d meets
   a); `absent_all_day(d, x)`; `next_day(x, y)`; `compatible(a, b)`. The rest is in the prelude:
@@ -117,7 +125,7 @@ exceptions {
     exempt Doctor in { castor } because "on a course most of November"
 }
 sets {
-  set openings : Activity = { a: Activity | a.area in { PreTherapy1, PreTherapy2 } and a.start_time = 08:00 }
+  set openings : Activity = { a: Activity | a.area in { pre_therapy_1, pre_therapy_2 } and a.start_time = 08:00 }
 }
 ```
 
@@ -130,9 +138,9 @@ sets {
 
 ```rrl
 rules {
-  @name("Nestor does every Satellite activity at Ithaca on Mon, Tue and Fri")
+  @name("Nestor does every satellite activity at Ithaca on Mon, Tue and Fri")
   hard month.req.nestor_satellite :
-    forall a: Activity | a.area in Satellite and a.center in ithaca
+    forall a: Activity | a.area in satellite and a.center in ithaca
         and a.weekday in { Mon, Tue, Fri } and not absent(nestor, a) :
       assigned(nestor, a)
 

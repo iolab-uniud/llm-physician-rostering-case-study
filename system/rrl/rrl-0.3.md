@@ -127,6 +127,7 @@ Unicode synonyms, equivalent in every respect to the keywords: `→` and `⇒` f
 - **Connectives**: the classical ones; `->` is implication.
 - **Bounded quantifiers**: `forall x: T | φ : ψ`, `exists x in S | φ : ψ`. The domain is finite: a sort, a set, a table.
 - **`in` on dimensions**. `a.area in pre_therapy_1` is true if the value is `pre_therapy_1` or one of its descendants. On a set-valued attribute (the physicians) it is true if at least one value falls in the subtree. A term can stand on the right: `d.pathology in a.pathology` is the match "the physician has an equal or more specific value". `a.center = none` checks that there is no value.
+- **`none` is a value.** A dimension of an activity with no value is `none`, and `none` compares like any other value: `a.pathology = b.pathology` holds also when both are missing, `a.pathology != mel` holds when it is missing. `none` is under no value, so `a.pathology in mel` is false.
 - **`t overlaps x .. y`**: the interval of t (an activity) intersects `[x, y)`.
 - **Aggregates**. `count{ x | φ }` counts the bindings that make φ true; with `: t`, `sum`, `min`, `max`, `range` (max − min) and `mad` (mean absolute deviation) aggregate the term t. On an empty set `count`, `sum`, `range` and `mad` are 0; `max` and `min` are −∞ and +∞, and an infinite cost is an error of the evaluator.
 

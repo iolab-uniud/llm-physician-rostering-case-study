@@ -14,7 +14,12 @@ import json
 import sys
 from datetime import datetime
 
-from common import ROOT, define
+from common import ROOT
+from common import define as define_value
+
+
+def define(name: str, value) -> None:
+    define_value(name, value, topic=("Diff", "diff"))
 
 
 def measure(commit: str | None) -> dict:

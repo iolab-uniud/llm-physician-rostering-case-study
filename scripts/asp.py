@@ -1,38 +1,106 @@
-"""The size and time of the ASP programs, as measured by EunomIA's scripts/study_grounding.py
-(it needs EunomIA's code; its results are kept in measures/grounding-<commit>.json, with the
-commit, the clingo version and the machine).
+"""The size and time of the ASP programs of each period, as EunomIA logged them during the
+session (workspace/log.jsonl, solver statistics from EunomIA 0.3.0a2): the feasibility and
+checking programs of the last feasible check, the program of the last optimization and of
+the diagnosis, and the diagnosis of each month as an example (the conflict search,
+QuickXplain from the core, and the corrections, CAMUS). Times are of one run in the session.
 
-The example's macros (assumptions, core, solver calls and seconds of the conflicts, size of the
-MUS, corrections) come from the grounding measure; up to fdaeca1, when the diagnosis had two
-stages, those of the direct search come from measures/mus-strategies-<commit>.json (made by
-EunomIA's scripts/study_mus_strategies.py, in git up to 1f88f59).
-
-Usage: uv run scripts/asp.py [--commit 4c3c2bd]            # per period, tab-separated
-       uv run scripts/asp.py [--commit 4c3c2bd] --macros   # LaTeX macros
-       uv run scripts/asp.py [--commit 4c3c2bd] --latex    # sizes of feasibility and optimization
-       uv run scripts/asp.py [--commit 4c3c2bd] --programs # the four programs: atoms, time
+Usage: uv run scripts/asp.py             # per period, tab-separated
+       uv run scripts/asp.py --macros    # the values, as keys (values.sty)
+       uv run scripts/asp.py --latex     # sizes of feasibility and optimization
+       uv run scripts/asp.py --programs  # the four programs: atoms, time
 
 The four programs share one metric: symbolic atoms after grounding, and the time from the
-rules to the ground program (compile and ground, no search; median of the runs).
-
-Without --commit: the only measure there is (an error if there are several).
+rules to the ground program (compile and ground, no search).
 """
 
 import json
 import sys
 from datetime import datetime
 
-from common import ROOT, define
+from common import ROOT
+from common import define as define_value
 
 
-def measure(commit: str | None) -> dict:
-    files = sorted((ROOT / "measures").glob("grounding-*.json"))
-    if commit:
-        files = [f for f in files if f.stem == f"grounding-{commit}"]
-    if len(files) != 1:
-        raise SystemExit(f"measures: {len(files)} grounding files"
-                         + ("" if commit else ": choose one with --commit"))
-    return json.loads(files[0].read_text())
+def define(name: str, value) -> None:
+    define_value(name, value, topic=("Asp", "asp"))
+
+LOG = ROOT / "workspace" / "log.jsonl"
+
+
+def measure() -> dict:
+    periods = from_log()
+    if not periods:
+        raise SystemExit("asp.py: the session log has no solver statistics")
+    log = read_log()
+    return {"periods": periods, "examples": examples_from_log(),
+            "code": sorted({e["code"]["eunomia"] for e in log if "code" in e}),
+            "clingo": sorted({e["code"]["clingo"] for e in log if "code" in e})}
+
+
+def read_log() -> list[dict]:
+    return [json.loads(line) for line in LOG.read_text().splitlines() if line.strip()] \
+        if LOG.exists() else []
+
+
+def from_log() -> dict:
+    """The sizes of the programs of each period whose session logged them, in the shape of the
+    grounding measure (only the fields the outputs use)."""
+    out = {}
+    for period in sorted({e.get("period") for e in read_log() if e.get("stats")} - {None}):
+        log = [e for e in read_log() if e.get("period") == period and e.get("stats")]
+        checks = [e for e in log if e["tool"] == "check_feasibility"
+                  if e["result"].startswith("Feasible") and "check" in e["stats"]]
+        optimizations = [e for e in log if e["tool"] == "optimize"]
+        diagnoses = [e for e in log if e["tool"] == "diagnose"]
+        if not (checks and optimizations):
+            continue
+        f, c = checks[-1]["stats"]["feasibility"], checks[-1]["stats"]["check"]
+        o = optimizations[-1]["stats"]["optimization"]
+        folder = ROOT / "workspace" / "periods" / period / "data"
+        count = lambda name: len((folder / name).read_text().splitlines()) - 1  # noqa: E731
+        p = {"pairs": count("doctors.csv") * count("activities.csv"),
+             "feasibility": {"rrl_rules": f["rrl_rules"], "asp_rules": f["asp_rules"],
+                             "atoms": f["atoms"], "rules": f["rules"],
+                             "vars": f["variables"], "constraints": f["constraints"],
+                             "ground": f["ground_s"], "solve": f["solve_s"]},
+             "optimization": {"rrl_rules": o["rrl_rules"], "soft_rules": o["soft_rules"],
+                              "symbolic_atoms": o["symbolic_atoms"], "build": o["ground_s"]},
+             "programs": {"feasibility": {"atoms": f["symbolic_atoms"], "seconds": f["ground_s"]},
+                          "optimization": {"atoms": o["symbolic_atoms"], "seconds": o["ground_s"]},
+                          "checking": {"atoms": c["symbolic_atoms"], "seconds": c["ground_s"]}}}
+        if diagnoses:
+            d = diagnoses[-1]["stats"]["diagnosis"]
+            p["programs"]["diagnosis"] = {"atoms": d["symbolic_atoms"], "seconds": d["ground_s"],
+                                          "assumptions": d["assumptions"]}
+        out[period] = p
+    return out
+
+
+def examples_from_log() -> list[dict]:
+    """The diagnosis of each logged period as an example, in the one-stage shape of the
+    grounding measure: assumptions and core of the conflict search (QuickXplain from the core),
+    its solver calls, seconds and MUS sizes, and the corrections found (CAMUS)."""
+    out = []
+    for period in sorted({e.get("period") for e in read_log() if e.get("stats")} - {None}):
+        diagnoses = [e for e in read_log() if e.get("period") == period
+                     and e["tool"] == "diagnose" and e.get("stats")]
+        if not diagnoses:
+            continue
+        d, f = diagnoses[-1]["stats"]["diagnosis"], diagnoses[-1]["stats"]["corrections"]
+        out.append({"period": period, "assumptions": d["assumptions"],
+                    "core": d["mus"][0]["core"],
+                    "conflicts": {"calls": sum(x["calls"] for x in d["mus"]),
+                                  "seconds": sum(x["seconds"] for x in d["mus"]),
+                                  "sizes": [x["size"] for x in d["mus"]]},
+                    "corrections": {"count": len(f["sizes"]), "calls": f["solve_calls"],
+                                    "seconds": f["solve_s"]}})
+    return out
+
+
+def source(m: dict) -> str:
+    """Where the numbers come from, for the header of an output."""
+    return (f"From the session log: EunomIA {'/'.join(m['code'])}, "
+            f"clingo {'/'.join(m['clingo'])}.")
 
 
 def month(period: str) -> str:
@@ -41,11 +109,9 @@ def month(period: str) -> str:
 
 def main() -> None:
     args = sys.argv[1:]
-    commit = args[args.index("--commit") + 1] if "--commit" in args else None
-    m = measure(commit)
+    m = measure()
     if "--macros" in args:
-        print(f"% Generated by scripts/asp.py --macros from EunomIA {m['commit']}, clingo "
-              f"{m['clingo']}, {m['machine']}: do not edit by hand.")
+        print(f"% Generated by scripts/asp.py --macros: do not edit by hand. {source(m)}")
         for period, p in m["periods"].items():
             f, o, name = p["feasibility"], p["optimization"], month(period)
             define(f"AspPairs{name}", p["pairs"])
@@ -61,10 +127,7 @@ def main() -> None:
             define(f"AspSolveMs{name}", round(f["solve"] * 1000))
             define(f"AspOptAtoms{name}", o["symbolic_atoms"])
             define(f"AspOptBuildMs{name}", round(o["build"] * 1000))
-            progs = dict(p.get("programs", {}))
-            if "diagnosis" not in progs and "diagnosis_fine" in progs:
-                progs["diagnosis"] = progs["diagnosis_fine"]  # up to fdaeca1: two stages
-            for key, prog in progs.items():
+            for key, prog in p["programs"].items():
                 tag = "".join(w.capitalize() for w in key.split("_"))
                 define(f"AspProg{tag}Atoms{name}", prog["atoms"])
                 define(f"AspProg{tag}Ms{name}", round(prog["seconds"] * 1000))
@@ -73,65 +136,39 @@ def main() -> None:
                     define(f"AspProg{tag}Assumptions{name}", prog["assumptions"])
         for ex in m.get("examples", []):
             name = month(ex["period"])
-            if "fine_all" in ex:  # up to fdaeca1: the two stages, measured stage by stage
-                define(f"AspExFineAllAssumptions{name}", ex["fine_all"]["assumptions"])
-                define(f"AspExFineAllCore{name}", ex["fine_all"]["core"])
-                define(f"AspExCoarseUnits{name}", ex["coarse"]["assumptions"])
-                define(f"AspExCoarseCore{name}", ex["coarse"]["core"])
-                define(f"AspExCoarseMus{name}", ex["coarse"]["mus"])
-                define(f"AspExFineInstances{name}", ex["fine"]["assumptions"])
-                define(f"AspExFineCore{name}", ex["fine"]["core"])
-                define(f"AspExFineMus{name}", ex["fine"]["mus"])
-                define(f"AspExConflictsSeconds{name}", f"{ex['conflicts']['seconds']:.1f}")
-                define(f"AspExCorrections{name}", ex["conflicts"]["corrections"])
-                define(f"AspExAssumptions{name}", ex["fine_all"]["assumptions"])
-                define(f"AspExCore{name}", ex["fine_all"]["core"])
-                direct = ROOT / "measures" / f"mus-strategies-{m['commit']}.json"
-                if direct.exists():  # the direct search, measured apart
-                    d = json.loads(direct.read_text())
-                    runs = sorted(d["runs"]["direct"], key=lambda r: r["seconds"])
-                    median = runs[len(runs) // 2]
-                    define(f"AspExDirectCalls{name}", median["solver_calls"])
-                    define(f"AspExDirectSeconds{name}", f"{median['seconds']:.1f}")
-                    define(f"AspExDirectMus{name}", median["mus"])
-            else:  # one stage: QuickXplain from the core, then CAMUS
-                c, f = ex["conflicts"], ex["corrections"]
-                define(f"AspExAssumptions{name}", ex["assumptions"])
-                define(f"AspExCore{name}", ex["core"])
-                define(f"AspExDirectCalls{name}", c["calls"])
-                define(f"AspExDirectSeconds{name}", f"{c['seconds']:.1f}")
-                define(f"AspExDirectMus{name}", sum(c["sizes"]))
-                define(f"AspExConflictsSeconds{name}", f"{c['seconds']:.1f}")
-                define(f"AspExCorrections{name}", f["count"])
-                define(f"AspExCorrectionsCalls{name}", f["calls"])
-                define(f"AspExCorrectionsSeconds{name}", f"{f['seconds']:.1f}")
+            c, f = ex["conflicts"], ex["corrections"]
+            define(f"AspExAssumptions{name}", ex["assumptions"])
+            define(f"AspExCore{name}", ex["core"])
+            define(f"AspExDirectCalls{name}", c["calls"])
+            define(f"AspExDirectSeconds{name}", f"{c['seconds']:.1f}")
+            define(f"AspExDirectMus{name}", sum(c["sizes"]))
+            define(f"AspExConflictsSeconds{name}", f"{c['seconds']:.1f}")
+            define(f"AspExCorrections{name}", f["count"])
+            define(f"AspExCorrectionsCalls{name}", f["calls"])
+            define(f"AspExCorrectionsSeconds{name}", f"{f['seconds']:.1f}")
     elif "--programs" in args:
         periods = list(m["periods"])
-        print(f"% Generated by scripts/asp.py --programs from EunomIA {m['commit']}, clingo "
-              f"{m['clingo']}: do not edit by hand.")
+        print(f"% Generated by scripts/asp.py --programs: do not edit by hand. {source(m)}")
         print("\\begin{tabular}{l" + "rr" * len(periods) + "}")
         print("\\toprule")
         print(" & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{month(p)}}}" for p in periods)
               + " \\\\")
         print("Program" + " & Atoms & Time (ms)" * len(periods) + " \\\\")
         print("\\midrule")
-        # diagnosis: an assumption per instance of every hard rule (the program the direct
-        # search grounds once; at 4c3c2bd the refinement of the two stages over all rules)
+        # diagnosis: an assumption per instance of every hard rule, grounded once
         rows = [("Feasibility", "feasibility"), ("Diagnosis", "diagnosis"),
                 ("Optimization", "optimization"), ("Checking", "checking")]
         for label, key in rows:
             cells = []
             for period in periods:
-                progs = m["periods"][period]["programs"]
-                prog = progs.get(key) or progs[f"{key}_fine"]  # up to fdaeca1: two stages
+                prog = m["periods"][period]["programs"][key]
                 cells += [f"{prog['atoms']:,}", f"{round(prog['seconds'] * 1000):,}"]
             print(label + " & " + " & ".join(cells) + " \\\\")
         print("\\bottomrule")
         print("\\end{tabular}")
     elif "--latex" in args:
         periods = list(m["periods"])
-        print(f"% Generated by scripts/asp.py --latex from EunomIA {m['commit']}, clingo "
-              f"{m['clingo']}: do not edit by hand.")
+        print(f"% Generated by scripts/asp.py --latex: do not edit by hand. {source(m)}")
         print("\\begin{tabular}{l" + "r" * len(periods) + "}")
         print("\\toprule")
         print(" & " + " & ".join(month(p) for p in periods) + " \\\\")
@@ -147,13 +184,11 @@ def main() -> None:
                 ("Optimization: atoms", lambda p: p["optimization"]["symbolic_atoms"]),
                 ("Optimization: build (ms)", lambda p: round(p["optimization"]["build"] * 1000))]
         for label, value in rows:
-            print(label + " & " + " & ".join(f"{value(m['periods'][p]):,}" for p in periods)
-                  + " \\\\")
+            print(label + " & " + " & ".join(f"{value(m['periods'][p]):,}" for p in periods) + " \\\\")
         print("\\bottomrule")
         print("\\end{tabular}")
     else:
-        print(f"EunomIA {m['commit']}, clingo {m['clingo']}, {m['machine']}, "
-              f"median of {m['repeat']}")
+        print(source(m))
         for period, p in m["periods"].items():
             f, o = p["feasibility"], p["optimization"]
             print(f"{period}\tpairs {p['pairs']}\tRRL rules {o['rrl_rules']} "

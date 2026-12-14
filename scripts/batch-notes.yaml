@@ -1,25 +1,29 @@
-# What the LLM noted for each batch of rules of October (session 1), read by hand
-# from session-1/conversation.json, and the note under the table.
-# Used by counts.py --batches. In "notes", "level" is needed only where a batch name
-# has more than one row; each item of "noted" is a line of the cell.
-# In "legend", {levels} stands for the levels of the batches with more than one.
+# What the LLM noted for each batch of rules of October (session 1, 14 December 2026) before
+# the planner approved it, read by hand from session-1/conversation.json: the last message of
+# the LLM before each approval. Used by counts.py --macros for the totals by kind
+# (october.noted-<kind> in values.tex). "level" is needed only where a batch name has more than one
+# approval; each item of "noted" is "<count> <kind>". Batches with nothing noted (Contract,
+# Ward rule) are not listed.
+period: 2026-10
 notes:
 - batch: Weekend duties
   noted: [offered by the LLM]
 - batch: Coverage
-  noted: [1 question]
+  noted: [1 remark]
+- batch: Duties, rest, absences
+  noted: [1 implied]
 - batch: Working blocks
-  noted: [1 no effect, 1 question]
+  noted: [2 implied, 1 no effect]
 - batch: Supervision
-  noted: [1 question, 1 approximation]
+  noted: [2 questions, 1 approximation]
 - batch: Fair distribution
   noted: [2 no effect, 1 remark]
 - batch: Meetings
   noted: [2 no effect]
 - batch: Workload
-  noted: [2 questions]
+  noted: [3 questions]
 - batch: Requirements, bans
-  noted: [3 no effect, 1 implied]
+  noted: [3 no effect, 1 implied, 1 trade-off]
 - batch: Minimum counts
   noted: [1 forced]
 - batch: Preferences
@@ -27,14 +31,7 @@ notes:
   noted: [1 no effect, 1 always violated]
 - batch: Preferences
   level: personal
-  noted: [4 cannot be violated]
+  noted: [4 cannot be violated, 1 trade-off]
 - batch: Preferences
   level: service
   noted: [1 trade-off]
-legend: >-
-  Sent.: sentences of the planner; Rules: strict/hard/soft; Level: level of the soft rules.
-  {levels} Ward rule: added a first roster; Stability: added by the system when the
-  roster is approved. Noted by the LLM before approval: rules with no effect this month
-  or implied by the data, preferences that cannot be violated or are always violated,
-  assignments forced by the data, requests captured by approximation, trade-offs with a
-  lower level, and questions or remarks to the planner.

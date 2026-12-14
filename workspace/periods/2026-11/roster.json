@@ -1,1408 +1,1408 @@
 {
-  "time": "2026-12-12T16:01:27+00:00",
-  "how": "optimize",
-  "version": "20261212-170127",
-  "proven": true,
-  "roster": [
-    [
-      "achilles",
-      "omega_1_17"
-    ],
-    [
-      "achilles",
-      "omega_1_3"
-    ],
-    [
-      "ajax",
-      "day_duty_12"
-    ],
-    [
-      "ajax",
-      "day_duty_7"
-    ],
-    [
-      "ajax",
-      "delta_1_20"
-    ],
-    [
-      "ajax",
-      "delta_1_3"
-    ],
-    [
-      "ajax",
-      "pt2_16"
-    ],
-    [
-      "ajax",
-      "pt2_17"
-    ],
-    [
-      "ajax",
-      "pt2_26"
-    ],
-    [
-      "ajax",
-      "pt2_5"
-    ],
-    [
-      "ajax",
-      "pt2_6"
-    ],
-    [
-      "ajax",
-      "pt2_9"
-    ],
-    [
-      "ajax",
-      "pt2_s_12"
-    ],
-    [
-      "ajax",
-      "pt2_s_13"
-    ],
-    [
-      "ajax",
-      "pt2_s_25"
-    ],
-    [
-      "ajax",
-      "pt2_s_27"
-    ],
-    [
-      "ajax",
-      "satellite_11"
-    ],
-    [
-      "ajax",
-      "satellite_4"
-    ],
-    [
-      "andromache",
-      "day_duty_4"
-    ],
-    [
-      "andromache",
-      "night_duty_12"
-    ],
-    [
-      "andromache",
-      "ward_10"
-    ],
-    [
-      "andromache",
-      "ward_11"
-    ],
-    [
-      "andromache",
-      "ward_16"
-    ],
-    [
-      "andromache",
-      "ward_17"
-    ],
-    [
-      "andromache",
-      "ward_18"
-    ],
-    [
-      "andromache",
-      "ward_19"
-    ],
-    [
-      "andromache",
-      "ward_2"
-    ],
-    [
-      "andromache",
-      "ward_20"
-    ],
-    [
-      "andromache",
-      "ward_24"
-    ],
-    [
-      "andromache",
-      "ward_25"
-    ],
-    [
-      "andromache",
-      "ward_26"
-    ],
-    [
-      "andromache",
-      "ward_27"
-    ],
-    [
-      "andromache",
-      "ward_3"
-    ],
-    [
-      "andromache",
-      "ward_30"
-    ],
-    [
-      "andromache",
-      "ward_4"
-    ],
-    [
-      "andromache",
-      "ward_5"
-    ],
-    [
-      "andromache",
-      "ward_6"
-    ],
-    [
-      "andromache",
-      "ward_9"
-    ],
-    [
-      "antigone",
-      "beta_1_11"
-    ],
-    [
-      "antigone",
-      "beta_1_4"
-    ],
-    [
-      "antigone",
-      "beta_th_30"
-    ],
-    [
-      "antigone",
-      "day_duty_8"
-    ],
-    [
-      "antigone",
-      "night_duty_16"
-    ],
-    [
-      "antigone",
-      "pt1_s_9"
-    ],
-    [
-      "antigone",
-      "pt2_12"
-    ],
-    [
-      "antigone",
-      "pt2_19"
-    ],
-    [
-      "antigone",
-      "pt2_23"
-    ],
-    [
-      "antigone",
-      "pt2_3"
-    ],
-    [
-      "antigone",
-      "pt2_s_18"
-    ],
-    [
-      "antigone",
-      "pt2_s_2"
-    ],
-    [
-      "antigone",
-      "pt2_th_27"
-    ],
-    [
-      "antigone",
-      "pt2_th_6"
-    ],
-    [
-      "ariadne",
-      "ot1_17"
-    ],
-    [
-      "ariadne",
-      "ot1_3"
-    ],
-    [
-      "ariadne",
-      "ot1_30"
-    ],
-    [
-      "ariadne",
-      "ot1_4"
-    ],
-    [
-      "ariadne",
-      "pt1_12"
-    ],
-    [
-      "ariadne",
-      "pt1_16"
-    ],
-    [
-      "ariadne",
-      "pt1_18"
-    ],
-    [
-      "ariadne",
-      "pt1_9"
-    ],
-    [
-      "ariadne",
-      "pt2_th_23"
-    ],
-    [
-      "atalanta",
-      "beta_1_13"
-    ],
-    [
-      "atalanta",
-      "night_duty_14"
-    ],
-    [
-      "atalanta",
-      "pt2_s_10"
-    ],
-    [
-      "atalanta",
-      "pt2_s_11"
-    ],
-    [
-      "atalanta",
-      "pt2_s_16"
-    ],
-    [
-      "atalanta",
-      "pt2_s_17"
-    ],
-    [
-      "atalanta",
-      "pt2_s_19"
-    ],
-    [
-      "atalanta",
-      "pt2_s_20"
-    ],
-    [
-      "atalanta",
-      "pt2_s_23"
-    ],
-    [
-      "atalanta",
-      "pt2_s_4"
-    ],
-    [
-      "atalanta",
-      "pt2_s_6"
-    ],
-    [
-      "atalanta",
-      "pt2_s_9"
-    ],
-    [
-      "atalanta",
-      "satellite_5"
-    ],
-    [
-      "bellerophon",
-      "alpha_th_18"
-    ],
-    [
-      "bellerophon",
-      "alpha_th_27"
-    ],
-    [
-      "bellerophon",
-      "alpha_th_4"
-    ],
-    [
-      "bellerophon",
-      "ot1_10"
-    ],
-    [
-      "bellerophon",
-      "ot1_11"
-    ],
-    [
-      "bellerophon",
-      "ot1_19"
-    ],
-    [
-      "bellerophon",
-      "ot1_6"
-    ],
-    [
-      "bellerophon",
-      "ot1_th_12"
-    ],
-    [
-      "bellerophon",
-      "ot1_th_26"
-    ],
-    [
-      "bellerophon",
-      "pt1_23"
-    ],
-    [
-      "bellerophon",
-      "pt1_3"
-    ],
-    [
-      "bellerophon",
-      "pt1_5"
-    ],
-    [
-      "bellerophon",
-      "pt2_th_30"
-    ],
-    [
-      "bellerophon",
-      "pt2_th_9"
-    ],
-    [
-      "bellerophon",
-      "satellite_25"
-    ],
-    [
-      "cassandra",
-      "satellite_10"
-    ],
-    [
-      "cassandra",
-      "satellite_11"
-    ],
-    [
-      "cassandra",
-      "satellite_12"
-    ],
-    [
-      "cassandra",
-      "satellite_13"
-    ],
-    [
-      "cassandra",
-      "satellite_16"
-    ],
-    [
-      "cassandra",
-      "satellite_17"
-    ],
-    [
-      "cassandra",
-      "satellite_18"
-    ],
-    [
-      "cassandra",
-      "satellite_19"
-    ],
-    [
-      "cassandra",
-      "satellite_2"
-    ],
-    [
-      "cassandra",
-      "satellite_20"
-    ],
-    [
-      "cassandra",
-      "satellite_23"
-    ],
-    [
-      "cassandra",
-      "satellite_24"
-    ],
-    [
-      "cassandra",
-      "satellite_25"
-    ],
-    [
-      "cassandra",
-      "satellite_26"
-    ],
-    [
-      "cassandra",
-      "satellite_27"
-    ],
-    [
-      "cassandra",
-      "satellite_3"
-    ],
-    [
-      "cassandra",
-      "satellite_30"
-    ],
-    [
-      "cassandra",
-      "satellite_4"
-    ],
-    [
-      "cassandra",
-      "satellite_5"
-    ],
-    [
-      "cassandra",
-      "satellite_6"
-    ],
-    [
-      "cassandra",
-      "satellite_9"
-    ],
-    [
-      "castor",
-      "alpha_1_11"
-    ],
-    [
-      "castor",
-      "alpha_1_2"
-    ],
-    [
-      "castor",
-      "alpha_1_5"
-    ],
-    [
-      "castor",
-      "day_duty_20"
-    ],
-    [
-      "castor",
-      "night_duty_18"
-    ],
-    [
-      "castor",
-      "pt1_13"
-    ],
-    [
-      "castor",
-      "pt1_25"
-    ],
-    [
-      "castor",
-      "pt1_27"
-    ],
-    [
-      "castor",
-      "pt1_30"
-    ],
-    [
-      "castor",
-      "pt1_s_12"
-    ],
-    [
-      "castor",
-      "pt1_s_20"
-    ],
-    [
-      "castor",
-      "pt1_s_26"
-    ],
-    [
-      "castor",
-      "pt1_s_3"
-    ],
-    [
-      "castor",
-      "pt1_th_10"
-    ],
-    [
-      "daphne",
-      "alpha_fu_10"
-    ],
-    [
-      "daphne",
-      "alpha_fu_11"
-    ],
-    [
-      "daphne",
-      "alpha_fu_12"
-    ],
-    [
-      "daphne",
-      "alpha_fu_13"
-    ],
-    [
-      "daphne",
-      "alpha_fu_16"
-    ],
-    [
-      "daphne",
-      "alpha_fu_17"
-    ],
-    [
-      "daphne",
-      "alpha_fu_18"
-    ],
-    [
-      "daphne",
-      "alpha_fu_19"
-    ],
-    [
-      "daphne",
-      "alpha_fu_2"
-    ],
-    [
-      "daphne",
-      "alpha_fu_20"
-    ],
-    [
-      "daphne",
-      "alpha_fu_23"
-    ],
-    [
-      "daphne",
-      "alpha_fu_24"
-    ],
-    [
-      "daphne",
-      "alpha_fu_25"
-    ],
-    [
-      "daphne",
-      "alpha_fu_26"
-    ],
-    [
-      "daphne",
-      "alpha_fu_27"
-    ],
-    [
-      "daphne",
-      "alpha_fu_3"
-    ],
-    [
-      "daphne",
-      "alpha_fu_30"
-    ],
-    [
-      "daphne",
-      "alpha_fu_4"
-    ],
-    [
-      "daphne",
-      "alpha_fu_5"
-    ],
-    [
-      "daphne",
-      "alpha_fu_6"
-    ],
-    [
-      "daphne",
-      "alpha_fu_9"
-    ],
-    [
-      "diomedes",
-      "alpha_1_16"
-    ],
-    [
-      "diomedes",
-      "alpha_1_23"
-    ],
-    [
-      "diomedes",
-      "alpha_1_30"
-    ],
-    [
-      "diomedes",
-      "alpha_th_13"
-    ],
-    [
-      "diomedes",
-      "night_duty_28"
-    ],
-    [
-      "diomedes",
-      "ot1_24"
-    ],
-    [
-      "diomedes",
-      "pt1_2"
-    ],
-    [
-      "diomedes",
-      "pt1_9"
-    ],
-    [
-      "diomedes",
-      "pt1_th_25"
-    ],
-    [
-      "diomedes",
-      "theta_1_17"
-    ],
-    [
-      "diomedes",
-      "theta_1_3"
-    ],
-    [
-      "diomedes",
-      "theta_th_12"
-    ],
-    [
-      "diomedes",
-      "theta_th_26"
-    ],
-    [
-      "electra",
-      "alpha_th_25"
-    ],
-    [
-      "electra",
-      "ot1_18"
-    ],
-    [
-      "electra",
-      "ot1_2"
-    ],
-    [
-      "electra",
-      "ot1_26"
-    ],
-    [
-      "electra",
-      "ot1_5"
-    ],
-    [
-      "electra",
-      "pt1_19"
-    ],
-    [
-      "electra",
-      "pt1_6"
-    ],
-    [
-      "electra",
-      "pt2_13"
-    ],
-    [
-      "electra",
-      "pt2_24"
-    ],
-    [
-      "hector",
-      "alpha_th_11"
-    ],
-    [
-      "hector",
-      "alpha_th_6"
-    ],
-    [
-      "hector",
-      "ot1_12"
-    ],
-    [
-      "hector",
-      "ot1_13"
-    ],
-    [
-      "hector",
-      "ot1_20"
-    ],
-    [
-      "hector",
-      "ot1_27"
-    ],
-    [
-      "hector",
-      "pt1_2"
-    ],
-    [
-      "hector",
-      "pt1_25"
-    ],
-    [
-      "hector",
-      "pt1_30"
-    ],
-    [
-      "hector",
-      "pt1_4"
-    ],
-    [
-      "hector",
-      "pt1_9"
-    ],
-    [
-      "heracles",
-      "alpha_1_18"
-    ],
-    [
-      "heracles",
-      "alpha_1_20"
-    ],
-    [
-      "heracles",
-      "alpha_1_24"
-    ],
-    [
-      "heracles",
-      "day_duty_16"
-    ],
-    [
-      "heracles",
-      "night_duty_26"
-    ],
-    [
-      "heracles",
-      "night_duty_8"
-    ],
-    [
-      "heracles",
-      "pt1_19"
-    ],
-    [
-      "heracles",
-      "pt1_2"
-    ],
-    [
-      "heracles",
-      "pt1_23"
-    ],
-    [
-      "heracles",
-      "pt1_s_16"
-    ],
-    [
-      "heracles",
-      "pt1_th_3"
-    ],
-    [
-      "hippolyta",
-      "beta_1_20"
-    ],
-    [
-      "hippolyta",
-      "beta_1_25"
-    ],
-    [
-      "hippolyta",
-      "beta_1_6"
-    ],
-    [
-      "hippolyta",
-      "beta_th_2"
-    ],
-    [
-      "hippolyta",
-      "beta_th_9"
-    ],
-    [
-      "hippolyta",
-      "night_duty_22"
-    ],
-    [
-      "hippolyta",
-      "night_duty_4"
-    ],
-    [
-      "hippolyta",
-      "pt2_10"
-    ],
-    [
-      "hippolyta",
-      "pt2_s_24"
-    ],
-    [
-      "hippolyta",
-      "pt2_s_30"
-    ],
-    [
-      "hippolyta",
-      "pt2_th_13"
-    ],
-    [
-      "hippolyta",
-      "pt2_th_16"
-    ],
-    [
-      "hippolyta",
-      "satellite_18"
-    ],
-    [
-      "hippolyta",
-      "satellite_26"
-    ],
-    [
-      "icarus",
-      "beta_fu_11"
-    ],
-    [
-      "icarus",
-      "beta_fu_25"
-    ],
-    [
-      "iphigenia",
-      "beta_1_18"
-    ],
-    [
-      "iphigenia",
-      "beta_1_27"
-    ],
-    [
-      "iphigenia",
-      "beta_th_16"
-    ],
-    [
-      "iphigenia",
-      "beta_th_23"
-    ],
-    [
-      "iphigenia",
-      "day_duty_22"
-    ],
-    [
-      "iphigenia",
-      "night_duty_10"
-    ],
-    [
-      "iphigenia",
-      "pt2_2"
-    ],
-    [
-      "iphigenia",
-      "pt2_30"
-    ],
-    [
-      "iphigenia",
-      "pt2_s_26"
-    ],
-    [
-      "iphigenia",
-      "pt2_s_3"
-    ],
-    [
-      "iphigenia",
-      "pt2_s_5"
-    ],
-    [
-      "iphigenia",
-      "pt2_th_20"
-    ],
-    [
-      "iphigenia",
-      "satellite_12"
-    ],
-    [
-      "iphigenia",
-      "satellite_19"
-    ],
-    [
-      "jason",
-      "alpha_1_12"
-    ],
-    [
-      "jason",
-      "alpha_1_4"
-    ],
-    [
-      "jason",
-      "day_duty_17"
-    ],
-    [
-      "jason",
-      "epsilon_1_27"
-    ],
-    [
-      "jason",
-      "epsilon_1_6"
-    ],
-    [
-      "jason",
-      "night_duty_2"
-    ],
-    [
-      "jason",
-      "ot1_25"
-    ],
-    [
-      "jason",
-      "pt1_18"
-    ],
-    [
-      "jason",
-      "pt1_20"
-    ],
-    [
-      "jason",
-      "pt1_30"
-    ],
-    [
-      "jason",
-      "pt1_s_10"
-    ],
-    [
-      "jason",
-      "pt1_s_17"
-    ],
-    [
-      "jason",
-      "pt1_s_5"
-    ],
-    [
-      "jason",
-      "ward_13"
-    ],
-    [
-      "jason",
-      "zeta_th_9"
-    ],
-    [
-      "medea",
-      "alpha_1_10"
-    ],
-    [
-      "medea",
-      "alpha_1_3"
-    ],
-    [
-      "medea",
-      "night_duty_7"
-    ],
-    [
-      "medea",
-      "pt1_12"
-    ],
-    [
-      "medea",
-      "pt1_17"
-    ],
-    [
-      "medea",
-      "pt1_24"
-    ],
-    [
-      "medea",
-      "pt1_s_11"
-    ],
-    [
-      "medea",
-      "pt1_s_13"
-    ],
-    [
-      "medea",
-      "pt1_th_18"
-    ],
-    [
-      "medea",
-      "pt1_th_4"
-    ],
-    [
-      "medea",
-      "zeta_th_23"
-    ],
-    [
-      "meleager",
-      "alpha_1_13"
-    ],
-    [
-      "meleager",
-      "alpha_1_6"
-    ],
-    [
-      "meleager",
-      "alpha_1_9"
-    ],
-    [
-      "meleager",
-      "alpha_th_20"
-    ],
-    [
-      "meleager",
-      "ot1_23"
-    ],
-    [
-      "meleager",
-      "ot1_th_5"
-    ],
-    [
-      "meleager",
-      "pt1_10"
-    ],
-    [
-      "meleager",
-      "pt1_16"
-    ],
-    [
-      "meleager",
-      "pt1_17"
-    ],
-    [
-      "meleager",
-      "pt1_19"
-    ],
-    [
-      "meleager",
-      "pt1_26"
-    ],
-    [
-      "meleager",
-      "pt1_27"
-    ],
-    [
-      "meleager",
-      "pt1_s_2"
-    ],
-    [
-      "meleager",
-      "pt1_s_25"
-    ],
-    [
-      "meleager",
-      "pt1_s_4"
-    ],
-    [
-      "meleager",
-      "pt1_th_11"
-    ],
-    [
-      "nestor",
-      "delta_1_11"
-    ],
-    [
-      "nestor",
-      "delta_1_18"
-    ],
-    [
-      "nestor",
-      "delta_1_25"
-    ],
-    [
-      "nestor",
-      "delta_1_4"
-    ],
-    [
-      "nestor",
-      "satellite_10"
-    ],
-    [
-      "nestor",
-      "satellite_13"
-    ],
-    [
-      "nestor",
-      "satellite_16"
-    ],
-    [
-      "nestor",
-      "satellite_17"
-    ],
-    [
-      "nestor",
-      "satellite_2"
-    ],
-    [
-      "nestor",
-      "satellite_20"
-    ],
-    [
-      "nestor",
-      "satellite_23"
-    ],
-    [
-      "nestor",
-      "satellite_24"
-    ],
-    [
-      "nestor",
-      "satellite_27"
-    ],
-    [
-      "nestor",
-      "satellite_3"
-    ],
-    [
-      "nestor",
-      "satellite_30"
-    ],
-    [
-      "nestor",
-      "satellite_6"
-    ],
-    [
-      "nestor",
-      "satellite_9"
-    ],
-    [
-      "odysseus",
-      "day_duty_9"
-    ],
-    [
-      "odysseus",
-      "gamma_1_16"
-    ],
-    [
-      "odysseus",
-      "gamma_1_9"
-    ],
-    [
-      "odysseus",
-      "night_duty_1"
-    ],
-    [
-      "odysseus",
-      "night_duty_25"
-    ],
-    [
-      "odysseus",
-      "ot1_th_19"
-    ],
-    [
-      "odysseus",
-      "pt1_11"
-    ],
-    [
-      "odysseus",
-      "pt1_20"
-    ],
-    [
-      "odysseus",
-      "pt1_27"
-    ],
-    [
-      "odysseus",
-      "pt1_4"
-    ],
-    [
-      "odysseus",
-      "pt1_5"
-    ],
-    [
-      "odysseus",
-      "pt1_6"
-    ],
-    [
-      "odysseus",
-      "pt1_s_18"
-    ],
-    [
-      "odysseus",
-      "pt1_s_23"
-    ],
-    [
-      "odysseus",
-      "pt1_th_24"
-    ],
-    [
-      "orestes",
-      "alpha_1_25"
-    ],
-    [
-      "orestes",
-      "alpha_1_27"
-    ],
-    [
-      "orestes",
-      "day_duty_24"
-    ],
-    [
-      "orestes",
-      "gamma_1_2"
-    ],
-    [
-      "orestes",
-      "pt1_16"
-    ],
-    [
-      "orestes",
-      "pt1_20"
-    ],
-    [
-      "orestes",
-      "pt1_26"
-    ],
-    [
-      "orestes",
-      "pt1_3"
-    ],
-    [
-      "orestes",
-      "pt1_5"
-    ],
-    [
-      "orestes",
-      "pt1_s_19"
-    ],
-    [
-      "orestes",
-      "pt1_s_24"
-    ],
-    [
-      "orestes",
-      "pt1_s_30"
-    ],
-    [
-      "orestes",
-      "pt1_s_6"
-    ],
-    [
-      "orestes",
-      "pt1_th_17"
-    ],
-    [
-      "orestes",
-      "ward_12"
-    ],
-    [
-      "patroclus",
-      "ot1_16"
-    ],
-    [
-      "patroclus",
-      "ot1_9"
-    ],
-    [
-      "patroclus",
-      "pt1_10"
-    ],
-    [
-      "patroclus",
-      "pt1_11"
-    ],
-    [
-      "patroclus",
-      "pt1_12"
-    ],
-    [
-      "patroclus",
-      "pt2_20"
-    ],
-    [
-      "patroclus",
-      "pt2_th_2"
-    ],
-    [
-      "perseus",
-      "day_duty_10"
-    ],
-    [
-      "perseus",
-      "ward_10"
-    ],
-    [
-      "perseus",
-      "ward_11"
-    ],
-    [
-      "perseus",
-      "ward_12"
-    ],
-    [
-      "perseus",
-      "ward_13"
-    ],
-    [
-      "perseus",
-      "ward_16"
-    ],
-    [
-      "perseus",
-      "ward_17"
-    ],
-    [
-      "perseus",
-      "ward_18"
-    ],
-    [
-      "perseus",
-      "ward_19"
-    ],
-    [
-      "perseus",
-      "ward_2"
-    ],
-    [
-      "perseus",
-      "ward_20"
-    ],
-    [
-      "perseus",
-      "ward_23"
-    ],
-    [
-      "perseus",
-      "ward_24"
-    ],
-    [
-      "perseus",
-      "ward_25"
-    ],
-    [
-      "perseus",
-      "ward_26"
-    ],
-    [
-      "perseus",
-      "ward_27"
-    ],
-    [
-      "perseus",
-      "ward_3"
-    ],
-    [
-      "perseus",
-      "ward_30"
-    ],
-    [
-      "perseus",
-      "ward_4"
-    ],
-    [
-      "perseus",
-      "ward_5"
-    ],
-    [
-      "perseus",
-      "ward_6"
-    ],
-    [
-      "perseus",
-      "ward_9"
-    ],
-    [
-      "phaedra",
-      "pt1_13"
-    ],
-    [
-      "phaedra",
-      "pt1_26"
-    ],
-    [
-      "telemachus",
-      "pt1_13"
-    ],
-    [
-      "telemachus",
-      "pt1_23"
-    ],
-    [
-      "telemachus",
-      "pt1_6"
-    ],
-    [
-      "telemachus",
-      "pt2_27"
-    ],
-    [
-      "theseus",
-      "alpha_1_17"
-    ],
-    [
-      "theseus",
-      "alpha_1_19"
-    ],
-    [
-      "theseus",
-      "alpha_1_26"
-    ],
-    [
-      "theseus",
-      "day_duty_27"
-    ],
-    [
-      "theseus",
-      "night_duty_30"
-    ],
-    [
-      "theseus",
-      "pt1_24"
-    ],
-    [
-      "theseus",
-      "pt1_s_27"
-    ]
-  ]
+"time": "2026-12-14T16:16:23+00:00",
+"how": "optimize",
+"version": "20261214-171623",
+"proven": true,
+"roster": [
+[
+"achilles",
+"omega_1_17"
+],
+[
+"achilles",
+"omega_1_3"
+],
+[
+"ajax",
+"day_duty_12"
+],
+[
+"ajax",
+"day_duty_7"
+],
+[
+"ajax",
+"delta_1_20"
+],
+[
+"ajax",
+"delta_1_3"
+],
+[
+"ajax",
+"pt2_30"
+],
+[
+"ajax",
+"pt2_6"
+],
+[
+"ajax",
+"pt2_9"
+],
+[
+"ajax",
+"pt2_s_12"
+],
+[
+"ajax",
+"pt2_s_13"
+],
+[
+"ajax",
+"pt2_s_2"
+],
+[
+"ajax",
+"pt2_s_24"
+],
+[
+"ajax",
+"pt2_s_25"
+],
+[
+"ajax",
+"pt2_s_27"
+],
+[
+"ajax",
+"satellite_11"
+],
+[
+"ajax",
+"satellite_18"
+],
+[
+"ajax",
+"satellite_26"
+],
+[
+"andromache",
+"day_duty_4"
+],
+[
+"andromache",
+"night_duty_12"
+],
+[
+"andromache",
+"ward_10"
+],
+[
+"andromache",
+"ward_11"
+],
+[
+"andromache",
+"ward_16"
+],
+[
+"andromache",
+"ward_17"
+],
+[
+"andromache",
+"ward_18"
+],
+[
+"andromache",
+"ward_19"
+],
+[
+"andromache",
+"ward_2"
+],
+[
+"andromache",
+"ward_20"
+],
+[
+"andromache",
+"ward_24"
+],
+[
+"andromache",
+"ward_25"
+],
+[
+"andromache",
+"ward_26"
+],
+[
+"andromache",
+"ward_27"
+],
+[
+"andromache",
+"ward_3"
+],
+[
+"andromache",
+"ward_30"
+],
+[
+"andromache",
+"ward_4"
+],
+[
+"andromache",
+"ward_5"
+],
+[
+"andromache",
+"ward_6"
+],
+[
+"andromache",
+"ward_9"
+],
+[
+"antigone",
+"alpha_1_23"
+],
+[
+"antigone",
+"beta_th_30"
+],
+[
+"antigone",
+"day_duty_8"
+],
+[
+"antigone",
+"night_duty_16"
+],
+[
+"antigone",
+"pt1_9"
+],
+[
+"antigone",
+"pt2_s_11"
+],
+[
+"antigone",
+"pt2_s_18"
+],
+[
+"antigone",
+"pt2_s_4"
+],
+[
+"antigone",
+"pt2_th_27"
+],
+[
+"antigone",
+"pt2_th_6"
+],
+[
+"antigone",
+"satellite_5"
+],
+[
+"ariadne",
+"alpha_th_11"
+],
+[
+"ariadne",
+"alpha_th_27"
+],
+[
+"ariadne",
+"alpha_th_6"
+],
+[
+"ariadne",
+"ot1_13"
+],
+[
+"ariadne",
+"ot1_2"
+],
+[
+"ariadne",
+"ot1_26"
+],
+[
+"ariadne",
+"ot1_30"
+],
+[
+"ariadne",
+"pt1_16"
+],
+[
+"ariadne",
+"pt1_9"
+],
+[
+"ariadne",
+"pt2_17"
+],
+[
+"ariadne",
+"pt2_23"
+],
+[
+"ariadne",
+"satellite_25"
+],
+[
+"atalanta",
+"beta_1_11"
+],
+[
+"atalanta",
+"beta_1_13"
+],
+[
+"atalanta",
+"beta_1_6"
+],
+[
+"atalanta",
+"beta_th_9"
+],
+[
+"atalanta",
+"night_duty_14"
+],
+[
+"atalanta",
+"pt2_12"
+],
+[
+"atalanta",
+"pt2_s_10"
+],
+[
+"atalanta",
+"pt2_s_16"
+],
+[
+"atalanta",
+"pt2_s_23"
+],
+[
+"atalanta",
+"pt2_s_5"
+],
+[
+"atalanta",
+"pt2_th_20"
+],
+[
+"atalanta",
+"satellite_19"
+],
+[
+"atalanta",
+"satellite_4"
+],
+[
+"bellerophon",
+"ot1_10"
+],
+[
+"bellerophon",
+"ot1_25"
+],
+[
+"bellerophon",
+"ot1_4"
+],
+[
+"bellerophon",
+"ot1_5"
+],
+[
+"bellerophon",
+"ot1_6"
+],
+[
+"bellerophon",
+"pt1_11"
+],
+[
+"bellerophon",
+"pt1_12"
+],
+[
+"bellerophon",
+"pt1_17"
+],
+[
+"bellerophon",
+"pt1_19"
+],
+[
+"bellerophon",
+"pt1_3"
+],
+[
+"bellerophon",
+"pt2_13"
+],
+[
+"bellerophon",
+"pt2_2"
+],
+[
+"bellerophon",
+"pt2_27"
+],
+[
+"bellerophon",
+"pt2_th_23"
+],
+[
+"cassandra",
+"satellite_10"
+],
+[
+"cassandra",
+"satellite_11"
+],
+[
+"cassandra",
+"satellite_12"
+],
+[
+"cassandra",
+"satellite_13"
+],
+[
+"cassandra",
+"satellite_16"
+],
+[
+"cassandra",
+"satellite_17"
+],
+[
+"cassandra",
+"satellite_18"
+],
+[
+"cassandra",
+"satellite_19"
+],
+[
+"cassandra",
+"satellite_2"
+],
+[
+"cassandra",
+"satellite_20"
+],
+[
+"cassandra",
+"satellite_23"
+],
+[
+"cassandra",
+"satellite_24"
+],
+[
+"cassandra",
+"satellite_25"
+],
+[
+"cassandra",
+"satellite_26"
+],
+[
+"cassandra",
+"satellite_27"
+],
+[
+"cassandra",
+"satellite_3"
+],
+[
+"cassandra",
+"satellite_30"
+],
+[
+"cassandra",
+"satellite_4"
+],
+[
+"cassandra",
+"satellite_5"
+],
+[
+"cassandra",
+"satellite_6"
+],
+[
+"cassandra",
+"satellite_9"
+],
+[
+"castor",
+"alpha_1_10"
+],
+[
+"castor",
+"alpha_1_24"
+],
+[
+"castor",
+"alpha_1_5"
+],
+[
+"castor",
+"day_duty_20"
+],
+[
+"castor",
+"night_duty_18"
+],
+[
+"castor",
+"ot1_27"
+],
+[
+"castor",
+"pt1_13"
+],
+[
+"castor",
+"pt1_30"
+],
+[
+"castor",
+"pt1_4"
+],
+[
+"castor",
+"pt1_s_2"
+],
+[
+"castor",
+"pt1_s_20"
+],
+[
+"castor",
+"pt1_s_26"
+],
+[
+"castor",
+"ward_12"
+],
+[
+"daphne",
+"alpha_fu_10"
+],
+[
+"daphne",
+"alpha_fu_11"
+],
+[
+"daphne",
+"alpha_fu_12"
+],
+[
+"daphne",
+"alpha_fu_13"
+],
+[
+"daphne",
+"alpha_fu_16"
+],
+[
+"daphne",
+"alpha_fu_17"
+],
+[
+"daphne",
+"alpha_fu_18"
+],
+[
+"daphne",
+"alpha_fu_19"
+],
+[
+"daphne",
+"alpha_fu_2"
+],
+[
+"daphne",
+"alpha_fu_20"
+],
+[
+"daphne",
+"alpha_fu_23"
+],
+[
+"daphne",
+"alpha_fu_24"
+],
+[
+"daphne",
+"alpha_fu_25"
+],
+[
+"daphne",
+"alpha_fu_26"
+],
+[
+"daphne",
+"alpha_fu_27"
+],
+[
+"daphne",
+"alpha_fu_3"
+],
+[
+"daphne",
+"alpha_fu_30"
+],
+[
+"daphne",
+"alpha_fu_4"
+],
+[
+"daphne",
+"alpha_fu_5"
+],
+[
+"daphne",
+"alpha_fu_6"
+],
+[
+"daphne",
+"alpha_fu_9"
+],
+[
+"diomedes",
+"alpha_th_13"
+],
+[
+"diomedes",
+"alpha_th_25"
+],
+[
+"diomedes",
+"night_duty_28"
+],
+[
+"diomedes",
+"pt1_2"
+],
+[
+"diomedes",
+"pt1_23"
+],
+[
+"diomedes",
+"pt1_s_30"
+],
+[
+"diomedes",
+"pt1_s_9"
+],
+[
+"diomedes",
+"pt1_th_11"
+],
+[
+"diomedes",
+"theta_1_17"
+],
+[
+"diomedes",
+"theta_1_3"
+],
+[
+"diomedes",
+"theta_th_12"
+],
+[
+"diomedes",
+"theta_th_26"
+],
+[
+"electra",
+"ot1_9"
+],
+[
+"electra",
+"ot1_th_26"
+],
+[
+"electra",
+"pt1_10"
+],
+[
+"electra",
+"pt1_13"
+],
+[
+"electra",
+"pt1_16"
+],
+[
+"electra",
+"pt1_18"
+],
+[
+"electra",
+"pt1_2"
+],
+[
+"electra",
+"pt1_25"
+],
+[
+"electra",
+"pt1_27"
+],
+[
+"electra",
+"pt1_5"
+],
+[
+"electra",
+"pt1_6"
+],
+[
+"hector",
+"alpha_th_18"
+],
+[
+"hector",
+"ot1_16"
+],
+[
+"hector",
+"ot1_19"
+],
+[
+"hector",
+"ot1_3"
+],
+[
+"hector",
+"ot1_th_12"
+],
+[
+"hector",
+"pt1_13"
+],
+[
+"hector",
+"pt1_20"
+],
+[
+"hector",
+"pt1_30"
+],
+[
+"hector",
+"pt1_6"
+],
+[
+"hector",
+"pt1_th_25"
+],
+[
+"hector",
+"pt2_24"
+],
+[
+"hector",
+"pt2_th_2"
+],
+[
+"hector",
+"pt2_th_9"
+],
+[
+"heracles",
+"alpha_1_11"
+],
+[
+"heracles",
+"alpha_1_19"
+],
+[
+"heracles",
+"day_duty_16"
+],
+[
+"heracles",
+"night_duty_26"
+],
+[
+"heracles",
+"night_duty_8"
+],
+[
+"heracles",
+"ot1_23"
+],
+[
+"heracles",
+"pt1_20"
+],
+[
+"heracles",
+"pt1_24"
+],
+[
+"heracles",
+"pt1_s_16"
+],
+[
+"heracles",
+"pt1_s_3"
+],
+[
+"heracles",
+"pt1_th_18"
+],
+[
+"hippolyta",
+"beta_1_18"
+],
+[
+"hippolyta",
+"beta_1_25"
+],
+[
+"hippolyta",
+"beta_th_16"
+],
+[
+"hippolyta",
+"night_duty_22"
+],
+[
+"hippolyta",
+"night_duty_4"
+],
+[
+"hippolyta",
+"pt2_10"
+],
+[
+"hippolyta",
+"pt2_26"
+],
+[
+"hippolyta",
+"pt2_s_17"
+],
+[
+"hippolyta",
+"pt2_s_20"
+],
+[
+"hippolyta",
+"pt2_s_30"
+],
+[
+"hippolyta",
+"pt2_s_6"
+],
+[
+"hippolyta",
+"pt2_s_9"
+],
+[
+"hippolyta",
+"pt2_th_13"
+],
+[
+"icarus",
+"beta_fu_11"
+],
+[
+"icarus",
+"beta_fu_25"
+],
+[
+"iphigenia",
+"beta_1_20"
+],
+[
+"iphigenia",
+"beta_1_27"
+],
+[
+"iphigenia",
+"beta_1_4"
+],
+[
+"iphigenia",
+"beta_th_2"
+],
+[
+"iphigenia",
+"beta_th_23"
+],
+[
+"iphigenia",
+"day_duty_22"
+],
+[
+"iphigenia",
+"night_duty_10"
+],
+[
+"iphigenia",
+"pt2_16"
+],
+[
+"iphigenia",
+"pt2_5"
+],
+[
+"iphigenia",
+"pt2_s_19"
+],
+[
+"iphigenia",
+"pt2_s_26"
+],
+[
+"iphigenia",
+"pt2_s_3"
+],
+[
+"iphigenia",
+"pt2_th_30"
+],
+[
+"iphigenia",
+"satellite_12"
+],
+[
+"jason",
+"alpha_1_18"
+],
+[
+"jason",
+"alpha_1_25"
+],
+[
+"jason",
+"alpha_th_20"
+],
+[
+"jason",
+"day_duty_17"
+],
+[
+"jason",
+"epsilon_1_27"
+],
+[
+"jason",
+"epsilon_1_6"
+],
+[
+"jason",
+"night_duty_2"
+],
+[
+"jason",
+"ot1_th_19"
+],
+[
+"jason",
+"pt1_10"
+],
+[
+"jason",
+"pt1_26"
+],
+[
+"jason",
+"pt1_30"
+],
+[
+"jason",
+"pt1_4"
+],
+[
+"jason",
+"pt1_s_12"
+],
+[
+"jason",
+"pt1_s_17"
+],
+[
+"jason",
+"ward_13"
+],
+[
+"jason",
+"zeta_th_9"
+],
+[
+"medea",
+"alpha_1_3"
+],
+[
+"medea",
+"alpha_1_4"
+],
+[
+"medea",
+"night_duty_7"
+],
+[
+"medea",
+"ot1_17"
+],
+[
+"medea",
+"pt1_12"
+],
+[
+"medea",
+"pt1_24"
+],
+[
+"medea",
+"pt1_s_13"
+],
+[
+"medea",
+"pt1_s_18"
+],
+[
+"medea",
+"pt1_th_10"
+],
+[
+"medea",
+"zeta_th_23"
+],
+[
+"meleager",
+"alpha_1_13"
+],
+[
+"meleager",
+"alpha_1_16"
+],
+[
+"meleager",
+"alpha_1_17"
+],
+[
+"meleager",
+"alpha_1_2"
+],
+[
+"meleager",
+"alpha_1_26"
+],
+[
+"meleager",
+"alpha_1_6"
+],
+[
+"meleager",
+"alpha_1_9"
+],
+[
+"meleager",
+"ot1_12"
+],
+[
+"meleager",
+"ot1_th_5"
+],
+[
+"meleager",
+"pt1_11"
+],
+[
+"meleager",
+"pt1_20"
+],
+[
+"meleager",
+"pt1_25"
+],
+[
+"meleager",
+"pt1_27"
+],
+[
+"meleager",
+"pt1_3"
+],
+[
+"meleager",
+"pt1_s_23"
+],
+[
+"meleager",
+"pt1_s_4"
+],
+[
+"nestor",
+"delta_1_11"
+],
+[
+"nestor",
+"delta_1_18"
+],
+[
+"nestor",
+"delta_1_25"
+],
+[
+"nestor",
+"delta_1_4"
+],
+[
+"nestor",
+"satellite_10"
+],
+[
+"nestor",
+"satellite_13"
+],
+[
+"nestor",
+"satellite_16"
+],
+[
+"nestor",
+"satellite_17"
+],
+[
+"nestor",
+"satellite_2"
+],
+[
+"nestor",
+"satellite_20"
+],
+[
+"nestor",
+"satellite_23"
+],
+[
+"nestor",
+"satellite_24"
+],
+[
+"nestor",
+"satellite_27"
+],
+[
+"nestor",
+"satellite_3"
+],
+[
+"nestor",
+"satellite_30"
+],
+[
+"nestor",
+"satellite_6"
+],
+[
+"nestor",
+"satellite_9"
+],
+[
+"odysseus",
+"day_duty_9"
+],
+[
+"odysseus",
+"gamma_1_16"
+],
+[
+"odysseus",
+"gamma_1_9"
+],
+[
+"odysseus",
+"night_duty_1"
+],
+[
+"odysseus",
+"night_duty_25"
+],
+[
+"odysseus",
+"ot1_18"
+],
+[
+"odysseus",
+"ot1_20"
+],
+[
+"odysseus",
+"ot1_24"
+],
+[
+"odysseus",
+"pt1_19"
+],
+[
+"odysseus",
+"pt1_23"
+],
+[
+"odysseus",
+"pt1_27"
+],
+[
+"odysseus",
+"pt1_s_10"
+],
+[
+"odysseus",
+"pt1_s_11"
+],
+[
+"odysseus",
+"pt1_s_5"
+],
+[
+"odysseus",
+"pt1_s_6"
+],
+[
+"odysseus",
+"pt1_th_4"
+],
+[
+"orestes",
+"alpha_1_12"
+],
+[
+"orestes",
+"alpha_1_20"
+],
+[
+"orestes",
+"alpha_1_27"
+],
+[
+"orestes",
+"alpha_1_30"
+],
+[
+"orestes",
+"day_duty_24"
+],
+[
+"orestes",
+"gamma_1_2"
+],
+[
+"orestes",
+"pt1_17"
+],
+[
+"orestes",
+"pt1_19"
+],
+[
+"orestes",
+"pt1_26"
+],
+[
+"orestes",
+"pt1_5"
+],
+[
+"orestes",
+"pt1_6"
+],
+[
+"orestes",
+"pt1_s_24"
+],
+[
+"orestes",
+"pt1_s_25"
+],
+[
+"orestes",
+"pt1_th_3"
+],
+[
+"patroclus",
+"alpha_th_4"
+],
+[
+"patroclus",
+"ot1_11"
+],
+[
+"patroclus",
+"pt1_12"
+],
+[
+"patroclus",
+"pt1_5"
+],
+[
+"patroclus",
+"pt1_9"
+],
+[
+"patroclus",
+"pt2_19"
+],
+[
+"patroclus",
+"pt2_20"
+],
+[
+"patroclus",
+"pt2_th_16"
+],
+[
+"perseus",
+"day_duty_10"
+],
+[
+"perseus",
+"ward_10"
+],
+[
+"perseus",
+"ward_11"
+],
+[
+"perseus",
+"ward_12"
+],
+[
+"perseus",
+"ward_13"
+],
+[
+"perseus",
+"ward_16"
+],
+[
+"perseus",
+"ward_17"
+],
+[
+"perseus",
+"ward_18"
+],
+[
+"perseus",
+"ward_19"
+],
+[
+"perseus",
+"ward_2"
+],
+[
+"perseus",
+"ward_20"
+],
+[
+"perseus",
+"ward_23"
+],
+[
+"perseus",
+"ward_24"
+],
+[
+"perseus",
+"ward_25"
+],
+[
+"perseus",
+"ward_26"
+],
+[
+"perseus",
+"ward_27"
+],
+[
+"perseus",
+"ward_3"
+],
+[
+"perseus",
+"ward_30"
+],
+[
+"perseus",
+"ward_4"
+],
+[
+"perseus",
+"ward_5"
+],
+[
+"perseus",
+"ward_6"
+],
+[
+"perseus",
+"ward_9"
+],
+[
+"telemachus",
+"pt1_2"
+],
+[
+"telemachus",
+"pt1_23"
+],
+[
+"telemachus",
+"pt2_3"
+],
+[
+"theseus",
+"day_duty_27"
+],
+[
+"theseus",
+"night_duty_30"
+],
+[
+"theseus",
+"pt1_16"
+],
+[
+"theseus",
+"pt1_18"
+],
+[
+"theseus",
+"pt1_26"
+],
+[
+"theseus",
+"pt1_s_19"
+],
+[
+"theseus",
+"pt1_s_27"
+],
+[
+"theseus",
+"pt1_th_17"
+],
+[
+"theseus",
+"pt1_th_24"
+]
+]
 }

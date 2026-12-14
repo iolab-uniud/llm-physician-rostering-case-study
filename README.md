@@ -32,7 +32,6 @@ The material of each session is in a folder `session-n/`, with `n` a progressive
 | `conversation.json` | The conversation as exported by EunomIA (pending minor revision for readability of files): every message, the assistant's reasoning, every tool call with its input and output, timings and token usage. |
 | `output/` | The rosters, as exported to Excel. |
 
-The folder `measures/` holds measures taken with EunomIA's code (see below).
 
 
 The folder `workspace/` holds the state of the unit as EunomIA saved it at the end of the second session:
@@ -49,14 +48,14 @@ The folder `workspace/` holds the state of the unit as EunomIA saved it at the e
 
 
 
-The folder `system/` holds what the LLM received in the sessions besides the conversation, from EunomIA v0.3.0a1 (commit fdaeca1):
+The folder `system/` holds what the LLM received in the sessions besides the conversation, from EunomIA v0.3.0a2 (commit 610bc1c); both conversations record the same system prompt and the same tools:
 
 | Path | Content |
 |---|---|
-| `system-prompt.md` | The system prompt of every call, as EunomIA assembled it for these sessions (phase `regime`, English): the instructions of the rrl-mcp server followed by the web prompt v2. |
-| `tools.json` | The tools offered to the LLM, with their descriptions and input schemas, as listed by the rrl-mcp server and filtered by the web app. |
-| `prompts/` | The sources of the web prompt: `v2.md`, with the `{phase}` placeholder filled by `regime.md` (or `bootstrap.md`, unused here) and the interface labels filled in. |
-| `rrl/` | The language: `rrl-guide.md` and `prelude.rrl`, which the `language_reference` tool returned (its full output as the LLM read it, with the unit's macros and sets, is in `conversation.json`; here the comments of the prelude are translated into English), and the reference specification `rrl-0.3.md`, translated into English for this repository, with examples from this case study. |
+| `system-prompt.md` | The system prompt of every call, as EunomIA assembled it for these sessions (phase `regime`, English): the instructions of the rrl-mcp server followed by the web prompt v3. Taken from the conversations, which record it with its hash. |
+| `tools.json` | The tools offered to the LLM, with their descriptions and input schemas, as listed by the rrl-mcp server and filtered by the web app; taken from the conversations. |
+| `prompts/` | The sources of the web prompt: `v3.md`, with the `{phase}` placeholder filled by `regime.md` (or `bootstrap.md`, unused here: the planner entered dimensions and compatibilities in the table editor before the first message) and `{language}` by the language of the session. |
+| `rrl/` | The language: `rrl-guide.md` and `prelude.rrl`, which the `language_reference` tool returned (its full output as the LLM read it, with the unit's macros and sets, is in `conversation.json`), and the reference specification `rrl-0.3.md`, translated into English for this repository, with examples from this case study. |
 
 ## Reproducing the numbers
 
@@ -73,35 +72,65 @@ uv run scripts/usage.py            # planner messages, LLM calls and tokens, per
 uv run scripts/usage.py --macros   # the same data as LaTeX macros
 uv run scripts/counts.py           # physicians, activities, absences, rules and approved roster, per month
 uv run scripts/counts.py --latex   # the same data as the LaTeX table of input data in the paper
-uv run scripts/counts.py --macros  # the same data as LaTeX macros (\NumPhysicians, \NumActivitiesOctober, ...)
+uv run scripts/counts.py --macros  # the same data as values by key (unit.physicians, october.activities, ...)
 uv run scripts/counts.py --batches # the table of the rules entered in October, by batch
 uv run scripts/tools.py            # tool calls per session and tool: errors, repeats, times
 uv run scripts/rules.py            # the life of the rules per month: proposed, revised, approved
 uv run scripts/quotes.py           # the assistant's decisions checked against the planner's words
-uv run scripts/asp.py              # size and time of the ASP programs (from measures/)
+uv run scripts/asp.py              # size and time of the ASP programs (from the session log)
 uv run scripts/asp.py --programs   # the four programs (feasibility, diagnosis, optimization, checking): atoms and time
-uv run scripts/differential.py     # the checking program against the evaluator (from measures/)
+uv run scripts/differential.py     # the checking program against the reference evaluator (from measures/)
 ```
 
-Each takes `--macros` for LaTeX macros; `rules.py --rules` lists every rule, `quotes.py --list`
+Each takes `--macros` for its values by key (`\setvalue{key}{value}`); `rules.py --rules` lists every rule, `quotes.py --list`
 the decisions whose quote is not found, `asp.py --latex` gives the table of the ASP programs.
 
-The measures need EunomIA's code, which is not part of this repository; their results are
-kept in `measures/`, so the scripts above reproduce the paper's numbers without it. The size
-and time of the ASP programs are measured with EunomIA's `scripts/study_grounding.py`, at the
-commit of the sessions (fdaeca1), and kept in `measures/grounding-<commit>.json` with the clingo
-version and the machine (times: median of three runs): the four programs on the approved state
-of each month, and the diagnosis of
-the infeasible state of 23 November (the five study leaves), stage by stage, run with
-`--example 2026-11 unavailability perseus,23T08:00,23T20:00,CS`. The checking program is compared with the reference
-evaluator on random rosters and on perturbations of the approved ones, for both months, with
-`scripts/study_differential.py --random 10 --perturbed 10` at commit 45a85d3, and kept in
-`measures/differential-<commit>.json`.
+`./create-for-paper.sh` writes all the tables in `generated-latex/`, and the values of every
+script (`keys-*.tex`) merged in `values.tex`: one `\setvalue{october.opt-time.1}{227}` per
+value, which the paper prints with `\val{october.opt-time.1}`, or `\valword{...}` for an
+integer in words, from `values.sty`. A key is the context (`unit`, `october`, `november`,
+`session-1`, `session-2`, `total`; `asp` before it for the ASP programs), the name and,
+for a sequence, the index.
+
+Both sessions were run on 14 December 2026, and every value comes from their records: the
+conversations, the workspace and its log. The size and time of the ASP programs are the solver
+statistics EunomIA wrote in `workspace/log.jsonl` during the sessions (the feasibility and
+checking programs of the last feasible check, the last optimization and the diagnosis of each
+month; one run each, as it happened in the session).
+
+One measure only is taken apart, after the sessions: the differential test (`diff`), which
+compares the checking program with EunomIA's reference evaluator on random rosters and on
+perturbations of the approved ones, for both months. It needs EunomIA's code, which is not
+part of this repository; it was run with `scripts/study_differential.py --random 10
+--perturbed 10` (seed 0) at commit 610bc1c, on the same machine, and its result is kept in
+`measures/differential-610bc1c.json` with the commit, the clingo version and the machine, so
+`scripts/differential.py` reproduces its numbers without EunomIA:
+
+```sh
+uv run scripts/study_differential.py <this-folder> --random 10 --perturbed 10   # in EunomIA, at 610bc1c
+```
 
 To produce all the `.tex` files (macros and tables) necessary for the paper, please run:
 
 ```sh
 ./create-for-paper.sh              
+```
+
+The figure of the late change is two screenshots of EunomIA, set side by side: the
+comparison card, `figures/fig-late-change.png` (the costs of the roster approved first in
+November, 20261214-171059, and of the one after the late absences, 20261214-171623, with the
+verdict and the counts of the change), and the doctors' grid of 23 and 24 November with the
+differences highlighted, `figures/fig-late-change-doctors.png` (each changed cell split in
+two: the first roster on the left, the new one on the right), as the planner saw them just
+before the final approval. Only the layout is made compact before the shot: the card's texts
+under its table, without the legend, the link to the assistant and the switch; in the grid
+only the doctors with a changed day and only those two days, wider and taller. The cells,
+colours and texts are the app's own. `scripts/screenshot_late_change.py` makes both again; it
+needs a checkout of EunomIA at 610bc1c and Playwright, and starts the app on a temporary copy
+of the workspace, without any language model:
+
+```sh
+uv run --with playwright python scripts/screenshot_late_change.py <eunomia-checkout>
 ```
 
 ## EunomIA setup
@@ -110,21 +139,15 @@ The sessions:
 
 | | |
 |---|---|
-| Machine | Apple M3, 16 GB, macOS |
+| Machine | Apple M3 laptop, 16 GB, macOS 27.2.1 |
 | Runtime | Docker 4.44.3 (local); image from the Docker registry |
-| EunomIA | v0.3.0a1 (commit fdaeca1), system prompt v2 |
+| EunomIA | v0.3.0a2 (commit 610bc1c), system prompt v3 |
 | Solver | clingo 5.8.2 |
 | LLM | Claude Opus 5.5 (`claude-opus-5-5`) |
 
-The times of the sessions (feasibility checks, optimizations, diagnoses) are those in
-`workspace/log.jsonl`, taken on that machine. The measures in `measures/` were taken apart, with
-EunomIA's code at the commit named in each file:
-
-| | |
-|---|---|
-| Machine | Apple M4, 32 GB, macOS 27.2 |
-| Runtime | Python 3.14.6, clingo 5.8.2 (no Docker) |
-| EunomIA | commit fdaeca1 for `grounding-fdaeca1.json`, 45a85d3 for `differential-45a85d3.json` |
+The times of the sessions (feasibility checks, optimizations, diagnoses) and the size of the
+ASP programs are those in `workspace/log.jsonl`, taken on that machine; every call to the LLM
+and every entry of the log records the version of EunomIA, clingo and Python it ran with.
 
 
 ## Generative AI disclosure

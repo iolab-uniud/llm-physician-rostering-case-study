@@ -1,0 +1,76 @@
+{
+"id": "20261214-145914",
+"time": "2026-12-14T13:59:14+00:00",
+"how": "feasibility",
+"costs": {},
+"hard": 0,
+"by": "Asclepius",
+"context": "84dd64d3c6ac",
+"conversation": "20261214-142719",
+"depends_on": [
+"data-164",
+"data-165",
+"data-166",
+"data-167",
+"data-168",
+"data-169",
+"data-170",
+"data-171",
+"data-172",
+"data-173",
+"data-174",
+"data-175",
+"data-176",
+"data-177",
+"data-178",
+"data-179",
+"data-180",
+"data-181",
+"data-182",
+"data-183",
+"month.preassign.antigone_night_duty_4",
+"month.preassign.atalanta_day_duty_18",
+"month.preassign.diomedes_night_duty_11",
+"month.preassign.hippolyta_night_duty_18",
+"month.preassign.medea_night_duty_24",
+"month.preassign.orestes_day_duty_25",
+"month.preassign.perseus_day_duty_24",
+"month.preassign.theseus_day_duty_11"
+],
+"alternative": null,
+"proven": false,
+"roster": [
+[
+"antigone",
+"night_duty_4"
+],
+[
+"atalanta",
+"day_duty_18"
+],
+[
+"diomedes",
+"night_duty_11"
+],
+[
+"hippolyta",
+"night_duty_18"
+],
+[
+"medea",
+"night_duty_24"
+],
+[
+"orestes",
+"day_duty_25"
+],
+[
+"perseus",
+"day_duty_24"
+],
+[
+"theseus",
+"day_duty_11"
+]
+]
+}

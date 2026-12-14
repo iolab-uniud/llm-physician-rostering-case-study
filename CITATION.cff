@@ -23,17 +23,10 @@ authors:
     orcid: "https://orcid.org/0000-0003-0573-4938"
     affiliation: "Centro di Riferimento Oncologico di Aviano (CRO) IRCCS; Department of Medicine (DAME), University of Udine"
 doi: 10.5281/zenodo.25149713
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.25149713
-    description: "All versions (concept DOI)"
-  - type: doi
-    value: 10.5281/zenodo.25149714
-    description: "Version cpaior27-submission, as submitted with the CPAIOR 2027 paper"
 repository-code: "https://github.com/iolab-uniud/llm-physician-rostering-case-study"
 license: MIT
-version: cpaior27-submission
-date-released: 2026-12-13
+version: cpaior27-submission-v2
+date-released: 2026-12-14
 keywords:
   - physician rostering
   - answer set programming

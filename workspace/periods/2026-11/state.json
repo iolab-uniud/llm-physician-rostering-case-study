@@ -1,15 +1,15 @@
 {
   "month": "2026-11",
-  "created": "2026-12-12T12:22:29+00:00",
+  "created": "2026-12-14T15:34:39+00:00",
   "status": {
-    "month.pre.theseus_day_duty_11": "disabled",
-    "month.pre.atalanta_day_duty_18": "disabled",
-    "month.pre.perseus_day_duty_24": "disabled",
-    "month.pre.orestes_day_duty_25": "disabled",
-    "month.pre.antigone_night_duty_4": "disabled",
-    "month.pre.diomedes_night_duty_11": "disabled",
-    "month.pre.hippolyta_night_duty_18": "disabled",
-    "month.pre.medea_night_duty_24": "disabled",
+    "month.preassign.theseus_day_duty_11": "disabled",
+    "month.preassign.atalanta_day_duty_18": "disabled",
+    "month.preassign.perseus_day_duty_24": "disabled",
+    "month.preassign.orestes_day_duty_25": "disabled",
+    "month.preassign.antigone_night_duty_4": "disabled",
+    "month.preassign.diomedes_night_duty_11": "disabled",
+    "month.preassign.hippolyta_night_duty_18": "disabled",
+    "month.preassign.medea_night_duty_24": "disabled",
     "month.req.achilles_gamma_followup": "active",
     "month.req.nestor_delta_delphi_wed": "active",
     "month.req.cassandra_satellite": "active",
@@ -32,12 +32,12 @@
     "month.min.jason_alpha_clinic_delphi": "active",
     "month.min.castor_alpha_clinic_delphi": "active",
     "month.min.medea_alpha_clinic_delphi": "active",
-    "month.pref.andromache_only_ward": "active",
-    "month.pref.gamma_followup_only_achilles": "active",
-    "month.pref.theta_clinic_only_diomedes": "active",
+    "month.pref.andromache_ward_only": "active",
+    "month.pref.gamma_followup_achilles": "active",
+    "month.pref.theta_clinic_diomedes": "active",
     "month.pref.antigone_no_pt1_oral": "active",
     "month.pref.antigone_no_alpha_clinic": "active",
-    "month.pref.achilles_only_followup": "active",
+    "month.pref.achilles_followup_only": "active",
     "month.pref.penelope_no_thebes": "active",
     "month.pref.patroclus_no_alpha_clinic_delphi": "active",
     "month.pref.bellerophon_no_alpha_clinic_delphi": "active",
@@ -49,363 +49,189 @@
     "month.pref.cassandra_no_alpha_clinic": "active",
     "month.pref.diomedes_no_delphi_wed_fri": "active",
     "month.pref.diomedes_no_thebes_mon_tue": "active",
-    "month.pref.alpha_followup_only_daphne": "active",
-    "month.pref.beta_followup_only_icarus": "active",
-    "month.req.ward_doctors_on_ward_ex15": "active",
-    "month.pre.ajax_day_duty_7": "active",
-    "month.pre.antigone_day_duty_8": "active",
-    "month.pre.iphigenia_day_duty_22": "active",
-    "month.pre.odysseus_night_duty_1": "active",
-    "month.pre.medea_night_duty_7": "active",
-    "month.pre.heracles_night_duty_8": "active",
-    "month.pre.atalanta_night_duty_14": "active",
-    "month.pre.hippolyta_night_duty_22": "active",
-    "month.pre.diomedes_night_duty_28": "active",
+    "month.pref.alpha_followup_daphne": "active",
+    "month.pref.beta_followup_icarus": "active",
+    "month.req.ward_doctors_ward": "active",
+    "month.preassign.ajax_day_duty_7": "active",
+    "month.preassign.antigone_day_duty_8": "active",
+    "month.preassign.iphigenia_day_duty_22": "active",
+    "month.preassign.odysseus_night_duty_1": "active",
+    "month.preassign.medea_night_duty_7": "active",
+    "month.preassign.heracles_night_duty_8": "active",
+    "month.preassign.atalanta_night_duty_14": "active",
+    "month.preassign.hippolyta_night_duty_22": "active",
+    "month.preassign.diomedes_night_duty_28": "active",
     "month.pref.medea_no_monday": "active",
     "month.ban.nestor_ithaca_thu": "active",
     "month.req.nestor_satellite": "active"
   },
   "approvals": [
     {
-      "time": "2026-12-12T14:55:11+00:00",
+      "time": "2026-12-14T15:48:54+00:00",
       "rules": [
-        "month.pre.ajax_day_duty_7",
-        "month.pre.antigone_day_duty_8",
-        "month.pre.iphigenia_day_duty_22",
-        "month.pre.odysseus_night_duty_1",
-        "month.pre.medea_night_duty_7",
-        "month.pre.heracles_night_duty_8",
-        "month.pre.atalanta_night_duty_14",
-        "month.pre.hippolyta_night_duty_22",
-        "month.pre.diomedes_night_duty_28"
+        "month.preassign.ajax_day_duty_7",
+        "month.preassign.antigone_day_duty_8",
+        "month.preassign.iphigenia_day_duty_22",
+        "month.preassign.odysseus_night_duty_1",
+        "month.preassign.medea_night_duty_7",
+        "month.preassign.heracles_night_duty_8",
+        "month.preassign.atalanta_night_duty_14",
+        "month.preassign.hippolyta_night_duty_22",
+        "month.preassign.diomedes_night_duty_28"
       ],
-      "planner": "yes, I approve them"
+      "planner": "Yes, I approve them."
     },
     {
-      "time": "2026-12-12T14:59:28+00:00",
+      "time": "2026-12-14T15:52:59+00:00",
       "rules": [
         "month.req.achilles_gamma_followup"
       ],
       "planner": "[web interface: Approve clicked by Asclepius]"
     },
     {
-      "time": "2026-12-12T14:59:34+00:00",
+      "time": "2026-12-14T15:53:03+00:00",
+      "rules": [
+        "month.req.nestor_satellite"
+      ],
+      "planner": "[web interface: Approve clicked by Asclepius]"
+    },
+    {
+      "time": "2026-12-14T15:53:08+00:00",
       "rules": [
         "month.req.nestor_delta_delphi_wed"
       ],
       "planner": "[web interface: Approve clicked by Asclepius]"
     },
     {
-      "time": "2026-12-12T14:59:38+00:00",
-      "rules": [
-        "month.req.nestor_satellite"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T14:59:44+00:00",
-      "rules": [
-        "month.ban.antigone_alpha_meeting"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T14:59:50+00:00",
+      "time": "2026-12-14T15:53:11+00:00",
       "rules": [
         "month.req.cassandra_satellite"
       ],
       "planner": "[web interface: Approve clicked by Asclepius]"
     },
     {
-      "time": "2026-12-12T14:59:57+00:00",
+      "time": "2026-12-14T15:53:16+00:00",
+      "rules": [
+        "month.ban.antigone_alpha_meeting"
+      ],
+      "planner": "[web interface: Approve clicked by Asclepius]"
+    },
+    {
+      "time": "2026-12-14T15:53:28+00:00",
       "rules": [
         "month.req.odysseus_gamma_meeting"
       ],
       "planner": "[web interface: Approve clicked by Asclepius]"
     },
     {
-      "time": "2026-12-12T15:00:07+00:00",
+      "time": "2026-12-14T15:53:33+00:00",
       "rules": [
         "month.ban.hector_beta_clinic_thebes"
       ],
       "planner": "[web interface: Approve clicked by Asclepius]"
     },
     {
-      "time": "2026-12-12T15:00:11+00:00",
+      "time": "2026-12-14T15:53:36+00:00",
       "rules": [
         "month.ban.patroclus_beta_clinic_thebes"
       ],
       "planner": "[web interface: Approve clicked by Asclepius]"
     },
     {
-      "time": "2026-12-12T15:00:15+00:00",
+      "time": "2026-12-14T15:53:40+00:00",
       "rules": [
         "month.ban.electra_beta_clinic_thebes"
       ],
       "planner": "[web interface: Approve clicked by Asclepius]"
     },
     {
-      "time": "2026-12-12T15:00:21+00:00",
-      "rules": [
-        "month.ban.jason_omega_clinic"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:00:26+00:00",
+      "time": "2026-12-14T15:53:44+00:00",
       "rules": [
         "month.ban.bellerophon_beta_clinic_thebes"
       ],
       "planner": "[web interface: Approve clicked by Asclepius]"
     },
     {
-      "time": "2026-12-12T15:00:47+00:00",
+      "time": "2026-12-14T15:53:48+00:00",
       "rules": [
-        "month.pref.beta_followup_only_icarus"
+        "month.ban.jason_omega_clinic"
       ],
       "planner": "[web interface: Approve clicked by Asclepius]"
     },
     {
-      "time": "2026-12-12T15:00:54+00:00",
+      "time": "2026-12-14T15:53:52+00:00",
       "rules": [
         "month.ban.andromache_omega_clinic"
       ],
       "planner": "[web interface: Approve clicked by Asclepius]"
     },
     {
-      "time": "2026-12-12T15:00:57+00:00",
+      "time": "2026-12-14T15:53:57+00:00",
       "rules": [
         "month.ban.antigone_omega_clinic"
       ],
       "planner": "[web interface: Approve clicked by Asclepius]"
     },
     {
-      "time": "2026-12-12T15:00:59+00:00",
+      "time": "2026-12-14T15:54:23+00:00",
       "rules": [
-        "month.ban.meleager_omega_clinic"
+        "month.ban.meleager_omega_clinic",
+        "month.ban.castor_omega_clinic",
+        "month.ban.theseus_omega_clinic",
+        "month.ban.medea_omega_clinic",
+        "month.ban.orestes_omega_clinic",
+        "month.ban.diomedes_omega_clinic",
+        "month.min.odysseus_gamma_clinic_delphi",
+        "month.min.jason_alpha_clinic_delphi",
+        "month.min.castor_alpha_clinic_delphi",
+        "month.min.medea_alpha_clinic_delphi",
+        "month.pref.andromache_ward_only",
+        "month.pref.gamma_followup_achilles",
+        "month.pref.theta_clinic_diomedes",
+        "month.pref.antigone_no_pt1_oral",
+        "month.pref.antigone_no_alpha_clinic",
+        "month.pref.achilles_followup_only",
+        "month.pref.penelope_no_thebes",
+        "month.pref.patroclus_no_alpha_clinic_delphi",
+        "month.pref.bellerophon_no_alpha_clinic_delphi",
+        "month.pref.hector_no_alpha_clinic_delphi",
+        "month.pref.penelope_no_pt1_oral",
+        "month.pref.odysseus_no_alpha_clinic",
+        "month.pref.ajax_no_thebes_weekdays",
+        "month.pref.cassandra_no_pt2",
+        "month.pref.cassandra_no_alpha_clinic",
+        "month.pref.diomedes_no_delphi_wed_fri",
+        "month.pref.diomedes_no_thebes_mon_tue",
+        "month.pref.alpha_followup_daphne",
+        "month.pref.beta_followup_icarus",
+        "month.req.ward_doctors_ward"
       ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
+      "planner": "Yes, approve the remainder October rules, with the ward rule without the exception on the 15th."
     },
     {
-      "time": "2026-12-12T15:01:03+00:00",
-      "rules": [
-        "month.ban.castor_omega_clinic"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:01:06+00:00",
-      "rules": [
-        "month.ban.theseus_omega_clinic"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:01:09+00:00",
-      "rules": [
-        "month.ban.medea_omega_clinic"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:01:13+00:00",
-      "rules": [
-        "month.ban.orestes_omega_clinic"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:01:20+00:00",
-      "rules": [
-        "month.ban.diomedes_omega_clinic"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:01:35+00:00",
-      "rules": [
-        "month.min.odysseus_gamma_clinic_delphi"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:01:44+00:00",
-      "rules": [
-        "month.min.jason_alpha_clinic_delphi"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:01:48+00:00",
-      "rules": [
-        "month.min.castor_alpha_clinic_delphi"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:02:06+00:00",
-      "rules": [
-        "month.pref.andromache_only_ward"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:02:10+00:00",
-      "rules": [
-        "month.min.medea_alpha_clinic_delphi"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:02:16+00:00",
-      "rules": [
-        "month.pref.gamma_followup_only_achilles"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:02:23+00:00",
-      "rules": [
-        "month.pref.theta_clinic_only_diomedes"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:02:31+00:00",
-      "rules": [
-        "month.pref.antigone_no_pt1_oral"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:02:35+00:00",
-      "rules": [
-        "month.pref.antigone_no_alpha_clinic"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:03:54+00:00",
-      "rules": [
-        "month.pref.achilles_only_followup"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:04:01+00:00",
-      "rules": [
-        "month.pref.penelope_no_thebes"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:04:06+00:00",
-      "rules": [
-        "month.pref.patroclus_no_alpha_clinic_delphi"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:04:09+00:00",
-      "rules": [
-        "month.pref.bellerophon_no_alpha_clinic_delphi"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:04:13+00:00",
-      "rules": [
-        "month.pref.hector_no_alpha_clinic_delphi"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:04:17+00:00",
-      "rules": [
-        "month.pref.penelope_no_pt1_oral"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:04:20+00:00",
-      "rules": [
-        "month.pref.odysseus_no_alpha_clinic"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:04:28+00:00",
-      "rules": [
-        "month.pref.ajax_no_thebes_weekdays"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:04:36+00:00",
-      "rules": [
-        "month.pref.cassandra_no_pt2"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:04:41+00:00",
-      "rules": [
-        "month.pref.cassandra_no_alpha_clinic"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:04:46+00:00",
-      "rules": [
-        "month.pref.diomedes_no_delphi_wed_fri"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:04:51+00:00",
-      "rules": [
-        "month.pref.diomedes_no_thebes_mon_tue"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:05:00+00:00",
-      "rules": [
-        "month.pref.alpha_followup_only_daphne"
-      ],
-      "planner": "[web interface: Approve clicked by Asclepius]"
-    },
-    {
-      "time": "2026-12-12T15:05:59+00:00",
-      "rules": [
-        "month.req.ward_doctors_on_ward_ex15"
-      ],
-      "planner": "The ward rule for Perseus and Andromache is not active yet. Please approve the November version, without the exception on the 15th."
-    },
-    {
-      "time": "2026-12-12T15:09:33+00:00",
+      "time": "2026-12-14T15:57:00+00:00",
       "rules": [
         "month.pref.medea_no_monday"
       ],
-      "planner": "Yes approve it"
+      "planner": "Count one violation per Monday she works, whatever the number of activities. With that, approve it."
     },
     {
-      "time": "2026-12-12T15:16:50+00:00",
+      "time": "2026-12-14T15:59:04+00:00",
       "rules": [
         "month.ban.nestor_ithaca_thu",
         "month.req.nestor_satellite"
       ],
-      "planner": "Approve it."
+      "planner": "Yes, approve both."
     }
   ],
   "from": "tables and rules of 2026-10",
   "previous": "2026-10",
   "tables_from": "period",
   "approved_roster": {
-    "id": "20261212-170127",
-    "time": "2026-12-12T16:05:59+00:00",
+    "id": "20261214-171623",
+    "time": "2026-12-14T16:20:40+00:00",
     "planner": "[web interface: approve_roster confirmed by Asclepius]"
   },
   "stable": true,
-  "reference": "20261212-170127"
+  "reference": "20261214-171623"
 }

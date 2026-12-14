@@ -1,29 +1,29 @@
-# 2026-11, dalle tabelle di 2026-10 (2026-12-12).
+# 2026-11, dalle tabelle di 2026-10 (2026-12-14).
 period: 2026-11
 non_working_days: [1, 7, 8, 14, 15, 21, 22, 28, 29]
 dimensions:
   contract: [staff, fixed_term, resident]
   center: [delphi, thebes, ithaca]
-  area: [ward, clinic, follow_up, reassessment, satellite, on_call, night_duty, day_duty, meeting, oral_therapy,
-    pre_therapy_2, pre_therapy_1]
+  area: [Ward, Clinic, FollowUp, Reassessment, Satellite, OnCall, NightDuty, DayDuty, Meeting, OralTherapy,
+    PreTherapy2, PreTherapy1]
   pathology: [alpha, beta, gamma, delta, epsilon, zeta, eta, theta, iota, kappa, omega]
   resource: [delphi_rooms, thebes_rooms]
 compatible:
   area:
-  - [ward, meeting]
-  - [ward, day_duty]
-  - [clinic, meeting]
-  - [clinic, day_duty]
-  - [pre_therapy_1, meeting]
-  - [pre_therapy_1, day_duty]
-  - [pre_therapy_2, meeting]
-  - [pre_therapy_2, day_duty]
-  - [oral_therapy, meeting]
-  - [oral_therapy, day_duty]
-  - [follow_up, meeting]
-  - [follow_up, day_duty]
-  - [reassessment, meeting]
-  - [reassessment, day_duty]
+  - [Ward, Meeting]
+  - [Ward, DayDuty]
+  - [Clinic, Meeting]
+  - [Clinic, DayDuty]
+  - [PreTherapy1, Meeting]
+  - [PreTherapy1, DayDuty]
+  - [PreTherapy2, Meeting]
+  - [PreTherapy2, DayDuty]
+  - [OralTherapy, Meeting]
+  - [OralTherapy, DayDuty]
+  - [FollowUp, Meeting]
+  - [FollowUp, DayDuty]
+  - [Reassessment, Meeting]
+  - [Reassessment, DayDuty]
 doctors: doctors.csv
 activities: activities.csv
 activity_attributes: {min: Int, max: Int, desired: Int}

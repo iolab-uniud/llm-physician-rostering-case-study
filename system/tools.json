@@ -3,15 +3,16 @@
   "name": "data_overview",
   "description": "The month's data: days, doctors with their attributes, activities, tables.",
   "input_schema": {
+   "type": "object",
    "properties": {},
-   "title": "data_overviewArguments",
-   "type": "object"
+   "title": "data_overviewArguments"
   }
  },
  {
   "name": "find_doctor",
   "description": "The doctor a name means: the one whose id or name is ``name`` (whatever the case and\naccents), or else the doctors with the most similar names, the closest first, for you to\nask the planner which one they meant. Use it when a name the planner writes is not among\nthe doctors.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "name": {
      "title": "Name",
@@ -21,14 +22,14 @@
    "required": [
     "name"
    ],
-   "title": "find_doctorArguments",
-   "type": "object"
+   "title": "find_doctorArguments"
   }
  },
  {
   "name": "table_rows",
   "description": "Rows of a data table (doctors, activities with their coverage, unavailability, fixed,\ncapacity, and in a generated month activity_model, preassignments, exceptions; and the\nunit's definition: dimensions {dimension, value, parent}, the values of each dimension\nand their hierarchy, and compatible {dimension, a, b}, the pairs of compatible values),\noptionally only those of a doctor, or of a day (a day matches rows whose times or activity\nfall on it). Times are written <day>T<hh:mm>.\n\n``where``: {field: value}, the rows whose field has that value: a column of the table, a\ndimension or attribute of the row's activity (area, pathology, center, min…), ``day`` or\n``weekday`` (Mon…Sun); a value of a dimension matches its descendants too, and one of\nseveral values in a cell (a doctor's areas). ``group_by``: [field, …], the rows counted by\nthose fields instead of listed (with the sum of the activities' numbers, e.g. min), e.g.\ngroup_by=[\"area\", \"pathology\"] or [\"weekday\"].",
   "input_schema": {
+   "type": "object",
    "properties": {
     "table": {
      "title": "Table",
@@ -97,14 +98,14 @@
    "required": [
     "table"
    ],
-   "title": "table_rowsArguments",
-   "type": "object"
+   "title": "table_rowsArguments"
   }
  },
  {
   "name": "add_table_row",
-  "description": "Propose a row for a data table, e.g. an absence: table unavailability, row {doctor,\nfrom, to, reason}; a whole day is 08:00–20:00 (12T08:00 to 12T20:00), half a day\n08:00–12:00 (D-109); several days, one row per day; reason is a code (see the meaning of\nthe codes in data_overview: ferie is F). Only on the planner's request:\nquote their words. It is a proposal (data-<n>), like a rule: trials may include it, the\ntable changes when approve_rules approves it. ``package``: put it in that package (see\ncreate_package, create_alternative). In a month generated from the activity model the\nactivities and the fixed assignments are not tables to change: propose a row of\nexceptions {day, activity (a code of the model), change: remove|add|modify, start, end,\nmin, max, desired: the values of that day} or of preassignments {day, activity (a code),\ndoctor}. The definition of the unit is made of tables too: a value of a dimension\n(table dimensions, row {dimension, value, parent}: parent empty at the top; a new\ndimension is a new name) or a pair of compatible values (table compatible, row\n{dimension, a, b}).",
+  "description": "Propose a row for a data table, e.g. an absence: table unavailability, row {doctor,\nfrom, to, reason}; a whole day is 08:00–20:00 (12T08:00 to 12T20:00), half a day\n08:00–12:00; several days, one row per day; reason is a code (see the meaning of\nthe codes in data_overview). Only on the planner's request:\nquote their words. It is a proposal (data-<n>), like a rule: trials may include it, the\ntable changes when approve_rules approves it. ``package``: put it in that package (see\ncreate_package, create_alternative). In a month generated from the activity model the\nactivities and the fixed assignments are not tables to change: propose a row of\nexceptions {day, activity (a code of the model), change: remove|add|modify, start, end,\nmin, max, desired: the values of that day} or of preassignments {day, activity (a code),\ndoctor}. The definition of the unit is made of tables too: a value of a dimension\n(table dimensions, row {dimension, value, parent}: parent empty at the top; a new\ndimension is a new name) or a pair of compatible values (table compatible, row\n{dimension, a, b}).",
   "input_schema": {
+   "type": "object",
    "properties": {
     "table": {
      "title": "Table",
@@ -139,14 +140,14 @@
     "row",
     "planner_quote"
    ],
-   "title": "add_table_rowArguments",
-   "type": "object"
+   "title": "add_table_rowArguments"
   }
  },
  {
   "name": "add_table_rows",
   "description": "Propose many rows for a data table in one call (e.g. the absences of a list or a\nfile: one row each, as in add_table_row). They always go in a package: ``package``, else\na new one titled ``title`` (in the planner's language, e.g. «Ferie di dicembre dal\nfile»): checked together (check_package) and approved together (approve_package), and a\nwrong row can be taken out (remove_from_package). Only on the planner's request: quote\ntheir words.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "table": {
      "title": "Table",
@@ -189,14 +190,14 @@
     "rows",
     "planner_quote"
    ],
-   "title": "add_table_rowsArguments",
-   "type": "object"
+   "title": "add_table_rowsArguments"
   }
  },
  {
   "name": "set_reference_roster",
   "description": "Propose another roster of this period (``version``, see list_rosters) as the reference\nto plan again changing little: approving the proposal writes its assignments in the table\n``previous`` (doctor, activity), in place of those there. Approving a roster already makes\nit the reference (see set_stable): this is only for another version the planner names.\nThe planner's wish to change little is then preferences on that table, written from\ntheir words and given a priority level like any other, e.g.\n\n    soft month.stability.kept : forall p in previous : assigned(p.doctor, p.activity)\n    soft month.stability.new : forall d: Doctor, a: Activity :\n        assigned(d, a) -> exists p in previous : p.doctor = d and p.activity = a\n\n(keep its assignments; add none), or narrower ones (someone's, the nights, some days).\nPut the reference and those rules in one package (create_package). Only on the\nplanner's request: quote their words. A proposal, as for add_table_row.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "version": {
      "title": "Version",
@@ -223,14 +224,14 @@
     "version",
     "planner_quote"
    ],
-   "title": "set_reference_rosterArguments",
-   "type": "object"
+   "title": "set_reference_rosterArguments"
   }
  },
  {
   "name": "remove_table_rows",
   "description": "Propose to remove the rows of a data table whose columns equal ``match`` (e.g.\n{doctor, from}). Only on the planner's request: quote their words. A proposal, as for\nadd_table_row. To change a row, use modify_table_row: removing a doctor named by rules\nfails.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "table": {
      "title": "Table",
@@ -265,14 +266,14 @@
     "match",
     "planner_quote"
    ],
-   "title": "remove_table_rowsArguments",
-   "type": "object"
+   "title": "remove_table_rowsArguments"
   }
  },
  {
   "name": "modify_table_row",
-  "description": "Propose to change columns of the rows of a data table whose columns equal ``match``:\ne.g. a doctor's contract, areas, centers, pathologies (table doctors, match {id},\nchanges {contract: full}). A column with several values (separated by spaces) gets its\nwhole new value: the current values (table_rows) plus or minus the planner's. Only on\nthe planner's request: quote their words. A proposal, as for add_table_row. Renaming a\nvalue of a dimension (table dimensions) does not rename it where it is used (the doctors,\nthe activity model or the activities, the compatibilities, the children of the value, the\nrules): change those too, in one package.",
+  "description": "Propose to change columns of the rows of a data table whose columns equal ``match``:\ne.g. a doctor's contract, areas, centers, pathologies (table doctors, match {id},\nchanges {contract: staff}). A column with several values (separated by spaces) gets its\nwhole new value: the current values (table_rows) plus or minus the planner's. Only on\nthe planner's request: quote their words. A proposal, as for add_table_row. Renaming a\nvalue of a dimension (table dimensions) does not rename it where it is used (the doctors,\nthe activity model or the activities, the compatibilities, the children of the value, the\nrules): change those too, in one package.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "table": {
      "title": "Table",
@@ -315,23 +316,23 @@
     "changes",
     "planner_quote"
    ],
-   "title": "modify_table_rowArguments",
-   "type": "object"
+   "title": "modify_table_rowArguments"
   }
  },
  {
   "name": "language_reference",
   "description": "The RRL guide for writing rules (spec/rrl-guide.md: data, syntax, costs, macros,\nexamples), the prelude of standard macros, and the macros and sets of this unit. Read it\nbefore writing rules.",
   "input_schema": {
+   "type": "object",
    "properties": {},
-   "title": "language_referenceArguments",
-   "type": "object"
+   "title": "language_referenceArguments"
   }
  },
  {
   "name": "list_rules",
-  "description": "The rules: id, hard/soft, status (active, proposed, disabled), origin (base: the ward's\ncurrent rules; new or modified: written here) and name. ``query`` filters the ids and\nnames by substring.",
+  "description": "The rules: id, strict/hard/soft, status (active, proposed, disabled), origin (base:\nthe unit's starting rules; new or modified: written here) and name. ``query`` filters the\nids and names by substring.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "query": {
      "anyOf": [
@@ -358,14 +359,14 @@
      "title": "Status"
     }
    },
-   "title": "list_rulesArguments",
-   "type": "object"
+   "title": "list_rulesArguments"
   }
  },
  {
   "name": "show_rule",
   "description": "The RRL text of a rule, exception or named set, with its status and priority.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "rule_id": {
      "title": "Rule Id",
@@ -375,14 +376,14 @@
    "required": [
     "rule_id"
    ],
-   "title": "show_ruleArguments",
-   "type": "object"
+   "title": "show_ruleArguments"
   }
  },
  {
   "name": "check_rules",
   "description": "Parse and type-check RRL text (blocks: rules, sets, macros, exceptions) against the\nworkspace, without saving it. Use it to try a formulation.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "text": {
      "title": "Text",
@@ -392,14 +393,14 @@
    "required": [
     "text"
    ],
-   "title": "check_rulesArguments",
-   "type": "object"
+   "title": "check_rulesArguments"
   }
  },
  {
   "name": "propose_rules",
   "description": "Save RRL blocks (rules, sets, macros, exceptions) as proposed. ``scope``: ``period``\n(the default: only for the period being planned) or ``unit`` (for every period: only when\nthe planner says the rule always holds). Exceptions always belong to the period. A rule\nwith the id of an existing one replaces it (and must be approved again). Write blocks like\n``rules { @name(\"…\") hard my.rule : … }``; the status is set by the workspace. Nothing is\nsaved if there is any error. ``package``: put the rules and exceptions in that package\n(see create_package, create_alternative).",
   "input_schema": {
+   "type": "object",
    "properties": {
     "text": {
      "title": "Text",
@@ -426,14 +427,14 @@
    "required": [
     "text"
    ],
-   "title": "propose_rulesArguments",
-   "type": "object"
+   "title": "propose_rulesArguments"
   }
  },
  {
   "name": "approve_rules",
   "description": "Make proposed rules (or exceptions) active, after the planner's explicit approval of\ntheir paraphrase; enable disabled ones again, where they were disabled (``scope``: period\nor unit, to choose). Data proposals (data-<n>) change the data. ``planner_quote``: their\nwords.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "rule_ids": {
      "items": {
@@ -463,14 +464,14 @@
     "rule_ids",
     "planner_quote"
    ],
-   "title": "approve_rulesArguments",
-   "type": "object"
+   "title": "approve_rulesArguments"
   }
  },
  {
   "name": "disable_rules",
   "description": "Disable rules (they stay, ignored by the solver): ``scope`` period (the default: only\nin the period being planned) or unit (in every period). Only on the planner's request:\nquote their words. Enable with approve_rules.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "rule_ids": {
      "items": {
@@ -493,14 +494,14 @@
     "rule_ids",
     "planner_quote"
    ],
-   "title": "disable_rulesArguments",
-   "type": "object"
+   "title": "disable_rulesArguments"
   }
  },
  {
   "name": "move_to_unit",
   "description": "Move rules (or sets) of the period to the unit: they hold in every period from now on,\nwith the status and priority they have here, and the next periods no longer carry them as\nthe month's requests. Only what is named moves: a set a rule uses may be the month's\n(a rotation). Only when the planner says they always hold: quote their words.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "ids": {
      "items": {
@@ -518,14 +519,14 @@
     "ids",
     "planner_quote"
    ],
-   "title": "move_to_unitArguments",
-   "type": "object"
+   "title": "move_to_unitArguments"
   }
  },
  {
   "name": "withdraw_rule",
   "description": "Drop a rule written here (for the period, else for the unit); if it replaced a base\nrule, the base rule comes back with its status. A data proposal (data-<n>) is dropped.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "rule_id": {
      "title": "Rule Id",
@@ -535,23 +536,23 @@
    "required": [
     "rule_id"
    ],
-   "title": "withdraw_ruleArguments",
-   "type": "object"
+   "title": "withdraw_ruleArguments"
   }
  },
  {
   "name": "list_uploads",
   "description": "The files the planner loaded in this period, with their sheets.",
   "input_schema": {
+   "type": "object",
    "properties": {},
-   "title": "list_uploadsArguments",
-   "type": "object"
+   "title": "list_uploadsArguments"
   }
  },
  {
   "name": "read_upload",
   "description": "Read a file the planner loaded: the rows ``start`` … of a sheet (the first by default),\nat most ``rows`` (up to 500), as text, cells separated by « | »; the empty rows are left\nout. Read it all before proposing anything from it.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "name": {
      "title": "Name",
@@ -583,14 +584,14 @@
    "required": [
     "name"
    ],
-   "title": "read_uploadArguments",
-   "type": "object"
+   "title": "read_uploadArguments"
   }
  },
  {
   "name": "create_package",
-  "description": "A package: the proposals (rules, exceptions, data changes) that make one change\ntogether, e.g. «Pittaro and Lunardi become full-time» (their rows and the rules it\ntouches), or the absences of a file. Its proposals are checked together, at the end\n(check_package), in any order, and approved together, all or nothing, with\napprove_package. Put proposals in it with ``package=`` (propose_rules, add_table_row, …)\nor add_to_package. Unrelated requests go apart: a proposal in no package is approved on\nits own. ``name``: short, letters, digits, - and _; ``title``: in the planner's\nlanguage.",
+  "description": "A package: the proposals (rules, exceptions, data changes) that make one change\ntogether, e.g. «Hector and Electra become staff» (their rows and the rules it\ntouches), or the absences of a file. Its proposals are checked together, at the end\n(check_package), in any order, and approved together, all or nothing, with\napprove_package. Put proposals in it with ``package=`` (propose_rules, add_table_row, …)\nor add_to_package. Unrelated requests go apart: a proposal in no package is approved on\nits own. ``name``: short, letters, digits, - and _; ``title``: in the planner's\nlanguage.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "name": {
      "title": "Name",
@@ -610,14 +611,14 @@
     "name",
     "title"
    ],
-   "title": "create_packageArguments",
-   "type": "object"
+   "title": "create_packageArguments"
   }
  },
  {
   "name": "create_alternative",
   "description": "An alternative: a package that is a way out rival to others (e.g. two ways to resolve a\nconflict), when the planner wants to compare them. Fill it as a package (``package=``),\ntry each one (``package=`` in check_feasibility, optimize, diagnose), compare the rosters,\nand approve the one the planner chooses with approve_package: the others are withdrawn.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "name": {
      "title": "Name",
@@ -637,14 +638,14 @@
     "name",
     "title"
    ],
-   "title": "create_alternativeArguments",
-   "type": "object"
+   "title": "create_alternativeArguments"
   }
  },
  {
   "name": "add_to_package",
   "description": "Put pending proposals (rule, exception or data-<n> ids) in a package or an\nalternative.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "name": {
      "title": "Name",
@@ -662,23 +663,23 @@
     "name",
     "proposal_ids"
    ],
-   "title": "add_to_packageArguments",
-   "type": "object"
+   "title": "add_to_packageArguments"
   }
  },
  {
   "name": "list_packages",
   "description": "The packages and alternatives of this period: their proposals, their state (open,\napproved, withdrawn), and the rosters found with each.",
   "input_schema": {
+   "type": "object",
    "properties": {},
-   "title": "list_packagesArguments",
-   "type": "object"
+   "title": "list_packagesArguments"
   }
  },
  {
   "name": "check_package",
   "description": "Check a package as a whole on the data and the rules (rows to remove that are not\nthere, names nobody knows, type errors, …). Whether a roster exists with it:\ncheck_feasibility with ``package=``, and diagnose with ``package=`` to see why not.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "name": {
      "title": "Name",
@@ -688,14 +689,14 @@
    "required": [
     "name"
    ],
-   "title": "check_packageArguments",
-   "type": "object"
+   "title": "check_packageArguments"
   }
  },
  {
   "name": "approve_package",
   "description": "The planner approves a package (or chooses an alternative): first checked as a whole,\nthen a roster is looked for with the active rules and its proposals (and no other\npending one); only if one exists are all its proposals approved, all or nothing (the\nrival alternatives withdrawn). Else nothing changes: say why (diagnose with\n``package=``). Only on their explicit approval: quote their words.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "name": {
      "title": "Name",
@@ -715,14 +716,14 @@
     "name",
     "planner_quote"
    ],
-   "title": "approve_packageArguments",
-   "type": "object"
+   "title": "approve_packageArguments"
   }
  },
  {
   "name": "choose_alternative",
   "description": "The planner chooses an alternative: as approve_package (checked, a roster looked for,\nthen approved; the other alternatives withdrawn).",
   "input_schema": {
+   "type": "object",
    "properties": {
     "name": {
      "title": "Name",
@@ -742,14 +743,14 @@
     "name",
     "planner_quote"
    ],
-   "title": "choose_alternativeArguments",
-   "type": "object"
+   "title": "choose_alternativeArguments"
   }
  },
  {
   "name": "withdraw_package",
   "description": "Withdraw a package with its pending proposals. Only on the planner's request: quote\ntheir words.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "name": {
      "title": "Name",
@@ -764,14 +765,14 @@
     "name",
     "planner_quote"
    ],
-   "title": "withdraw_packageArguments",
-   "type": "object"
+   "title": "withdraw_packageArguments"
   }
  },
  {
   "name": "remove_from_package",
   "description": "Withdraw one proposal of a package (the rest stays; check it again with\ncheck_package). Only on the planner's request: quote their words.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "name": {
      "title": "Name",
@@ -791,23 +792,23 @@
     "proposal_id",
     "planner_quote"
    ],
-   "title": "remove_from_packageArguments",
-   "type": "object"
+   "title": "remove_from_packageArguments"
   }
  },
  {
   "name": "show_objective",
   "description": "The priority levels (the first the most important) and the level of every soft rule.",
   "input_schema": {
+   "type": "object",
    "properties": {},
-   "title": "show_objectiveArguments",
-   "type": "object"
+   "title": "show_objectiveArguments"
   }
  },
  {
   "name": "set_priority_levels",
   "description": "Set the order of the priority levels (the unit's, for every period), the most important\nfirst. The levels must be the current ones, reordered, plus possibly new ones. Only as the\nplanner decides.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "levels": {
      "items": {
@@ -825,14 +826,14 @@
     "levels",
     "planner_quote"
    ],
-   "title": "set_priority_levelsArguments",
-   "type": "object"
+   "title": "set_priority_levelsArguments"
   }
  },
  {
   "name": "set_rule_priority",
   "description": "Put a soft rule at a priority level (as the planner decides; it is kept where the rule\nis defined, in the period or in the unit). ``penalty``: linear (each\nviolation counts), indicator (violated or not), quadratic (large deviations count more).\n``weight`` compares rules within a level only; keep 1 unless the planner says otherwise.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "rule_id": {
      "title": "Rule Id",
@@ -862,14 +863,14 @@
     "level",
     "planner_quote"
    ],
-   "title": "set_rule_priorityArguments",
-   "type": "object"
+   "title": "set_rule_priorityArguments"
   }
  },
  {
   "name": "check_feasibility",
-  "description": "Is there a roster that respects all the active hard rules? Saves the roster found.\n``include_proposed``: try the pending proposals too (not those of the alternatives);\n``package``: try that package's (or alternative's) proposals (with\n``include_proposed``, also the pending ones of no alternative).",
+  "description": "Is there a roster that respects all the active strict and hard rules? Saves the roster found.\n``include_proposed``: try the pending proposals too (not those of the alternatives);\n``package``: try that package's (or alternative's) proposals (with\n``include_proposed``, also the pending ones of no alternative).",
   "input_schema": {
+   "type": "object",
    "properties": {
     "seconds": {
      "default": 30,
@@ -894,14 +895,14 @@
      "title": "Package"
     }
    },
-   "title": "check_feasibilityArguments",
-   "type": "object"
+   "title": "check_feasibilityArguments"
   }
  },
  {
   "name": "diagnose",
-  "description": "Why the rules are infeasible: disjoint minimal conflicts (sets of rule instances that\ncannot hold together, each one minimal) and the minimal corrections (which instances to\nrelax so that everything else holds). Instances name the doctors, activities, days.\n``include_proposed`` and ``package`` as in check_feasibility.",
+  "description": "Why the rules are infeasible: disjoint minimal conflicts (sets of rule instances that\ncannot hold together, each one minimal) and the minimal corrections (which instances to\nrelax so that everything else holds), smallest first. Instances name the doctors,\nactivities, days. ``max_conflicts``: at most this many conflicts (default 5);\n``max_corrections``: at most this many corrections (default 5). ``include_proposed`` and\n``package`` as in check_feasibility.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "seconds": {
      "default": 120,
@@ -929,16 +930,21 @@
      ],
      "default": null,
      "title": "Package"
+    },
+    "max_corrections": {
+     "default": 5,
+     "title": "Max Corrections",
+     "type": "integer"
     }
    },
-   "title": "diagnoseArguments",
-   "type": "object"
+   "title": "diagnoseArguments"
   }
  },
  {
   "name": "optimize",
-  "description": "The best roster under the priority levels, within ``seconds`` (at most 300; for more,\nrun it again with ``resume``: it starts from the roster found). ``staged``: one level at a\ntime, from the most important (the time is split among the levels). Saves the roster; the\nplanner can stop it any time, keeping the best found so far. Nothing changed since the\nlast run: its result again, unless ``resume`` (go on searching from it, when not proven\noptimal). ``include_proposed`` and ``package`` as in check_feasibility.",
+  "description": "The best roster under the priority levels, within ``seconds`` (at most 300; for more,\nrun it again with ``resume``: it starts from the roster found). ``staged``: one level at a\ntime, from the most important (the time is split among the levels). Saves the roster; the\nplanner can stop it any time, keeping the best found so far. Nothing changed since the\nlast run: its result again, unless ``resume`` (go on searching from it, when not proven\noptimal). ``include_proposed`` and ``package`` as in check_feasibility. ``start``: the\nroster the search starts from (by stages: a hint, it may change all of it): \"approved\",\n\"shown\" (the one the planner is looking at), \"scratch\" (none), or a version's id; not\ngiven: the approved one if any, else the one shown (with ``resume``: the one shown, the\nlast found). When the approved and the shown differ and the planner did not say, ask.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "seconds": {
      "default": 120,
@@ -971,16 +977,28 @@
      "default": false,
      "title": "Resume",
      "type": "boolean"
+    },
+    "start": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Start"
     }
    },
-   "title": "optimizeArguments",
-   "type": "object"
+   "title": "optimizeArguments"
   }
  },
  {
   "name": "show_roster",
   "description": "The saved roster: a doctor's month, a day's activities, or (neither) the whole month\nas a grid of area codes. ``version``: another saved roster (see list_rosters), read\nwithout changing the one shown to the planner.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "doctor": {
      "anyOf": [
@@ -1019,14 +1037,14 @@
      "title": "Version"
     }
    },
-   "title": "show_rosterArguments",
-   "type": "object"
+   "title": "show_rosterArguments"
   }
  },
  {
   "name": "roster_costs",
   "description": "What the saved roster costs: per level, and the soft rules it violates, most important\nfirst, with how many violations.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "top": {
      "default": 15,
@@ -1034,14 +1052,14 @@
      "type": "integer"
     }
    },
-   "title": "roster_costsArguments",
-   "type": "object"
+   "title": "roster_costsArguments"
   }
  },
  {
   "name": "violations",
   "description": "Where the saved roster violates rules: the doctors, activities, days. One rule\n(``rule_id``), several (``rule_ids``), or every rule violated at some priority levels\n(``levels``, e.g. [\"fairness\", \"comfort\"]): all in one call, the roster evaluated once.\n``limit``: the places listed per rule.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "rule_id": {
      "anyOf": [
@@ -1091,23 +1109,23 @@
      "type": "integer"
     }
    },
-   "title": "violationsArguments",
-   "type": "object"
+   "title": "violationsArguments"
   }
  },
  {
   "name": "list_rosters",
   "description": "The rosters saved in this period (versions v1, v2, …): how and when each was found, its\ncost per level, which one is shown and which one is approved.",
   "input_schema": {
+   "type": "object",
    "properties": {},
-   "title": "list_rostersArguments",
-   "type": "object"
+   "title": "list_rostersArguments"
   }
  },
  {
   "name": "compare_rosters",
-  "description": "Compare two rosters of this period (versions, e.g. v2 and v5; ``b``: the one shown, if\nnot given): cost per level side by side, which is better and at which level, how many\nassignments differ. Costs are computed again with the current rules when they changed.",
+  "description": "Compare two rosters of this period (versions, e.g. v2 and v5; ``b``: the one shown, if\nnot given): cost per level side by side, which is better and at which level, how many\nassignments differ and which (doctor, day: the areas in ``a`` → in ``b``, the first 30).\nCosts are computed again with the current rules when they changed.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "a": {
      "title": "A",
@@ -1129,14 +1147,14 @@
    "required": [
     "a"
    ],
-   "title": "compare_rostersArguments",
-   "type": "object"
+   "title": "compare_rostersArguments"
   }
  },
  {
   "name": "select_roster",
   "description": "Show another saved roster (a version) as the period's roster.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "version": {
      "title": "Version",
@@ -1146,14 +1164,14 @@
    "required": [
     "version"
    ],
-   "title": "select_rosterArguments",
-   "type": "object"
+   "title": "select_rosterArguments"
   }
  },
  {
   "name": "name_roster",
-  "description": "Give a saved roster (a version) a name, to tell it apart («con Rossi in ferie»; empty:\nnone). It changes nothing in the roster.",
+  "description": "Give a saved roster (a version) a name, to tell it apart («con Medea in ferie»; empty:\nnone). It changes nothing in the roster.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "version": {
      "title": "Version",
@@ -1168,14 +1186,14 @@
     "version",
     "name"
    ],
-   "title": "name_rosterArguments",
-   "type": "object"
+   "title": "name_rosterArguments"
   }
  },
  {
   "name": "delete_roster",
   "description": "Delete a saved roster (a version) of this period: not the approved one. It stays in\nthe unit's history. Only on the planner's explicit request: quote their words.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "version": {
      "title": "Version",
@@ -1190,14 +1208,14 @@
     "version",
     "planner_quote"
    ],
-   "title": "delete_rosterArguments",
-   "type": "object"
+   "title": "delete_rosterArguments"
   }
  },
  {
   "name": "restore_rules",
   "description": "Go back to the rules and priorities (with their statuses, of the unit and of the\nperiod; not the data) a roster was found with (``version``), or to rules saved before an\nearlier restore (``snapshot``, from the roster view). The rules of now are saved first, to\ngo back to them. Only on the planner's explicit request: quote their words.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "planner_quote": {
      "title": "Planner Quote",
@@ -1231,14 +1249,14 @@
    "required": [
     "planner_quote"
    ],
-   "title": "restore_rulesArguments",
-   "type": "object"
+   "title": "restore_rulesArguments"
   }
  },
  {
   "name": "unapprove_roster",
   "description": "Withdraw the approval of this period's roster: no roster approved until another is (the\nroster itself stays). Only on the planner's explicit request: quote their words.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "planner_quote": {
      "title": "Planner Quote",
@@ -1248,14 +1266,14 @@
    "required": [
     "planner_quote"
    ],
-   "title": "unapprove_rosterArguments",
-   "type": "object"
+   "title": "unapprove_rosterArguments"
   }
  },
  {
   "name": "approve_roster",
   "description": "Approve a roster of this period (a version): the approved one is the period's result,\nand the next period starts from its last days. Only on the planner's explicit request:\nquote their words.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "version": {
      "title": "Version",
@@ -1270,14 +1288,14 @@
     "version",
     "planner_quote"
    ],
-   "title": "approve_rosterArguments",
-   "type": "object"
+   "title": "approve_rosterArguments"
   }
  },
  {
   "name": "set_stable",
   "description": "The switch «close to the approved roster»: on (the default once a roster is approved),\nthe rules on the table ``previous`` count, and the next roster changes little from the\napproved one, at their priority level; off, they do not count and the roster is found\nagain from scratch. When a roster is approved, before optimizing again ask the planner\nwhether to stay close to it; quote their words. The planner also turns it on or off in\nthe interface.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "on": {
      "title": "On",
@@ -1292,14 +1310,14 @@
     "on",
     "planner_quote"
    ],
-   "title": "set_stableArguments",
-   "type": "object"
+   "title": "set_stableArguments"
   }
  },
  {
   "name": "check_rule_on_data",
   "description": "What rules (active or proposed) do on this period's data, before approving them, all in\none call: how many instances each has (doctors, activities, days it names; none: it does\nnothing here, a sign of a wrong name or set), and where the roster shown violates it (said\nonce if there is no roster). Use it on the rules you propose or revise, all together, and\nsay what it found in the paraphrase.",
   "input_schema": {
+   "type": "object",
    "properties": {
     "rule_ids": {
      "items": {
@@ -1312,8 +1330,7 @@
    "required": [
     "rule_ids"
    ],
-   "title": "check_rule_on_dataArguments",
-   "type": "object"
+   "title": "check_rule_on_dataArguments"
   }
  },
  {

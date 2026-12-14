@@ -1,6 +1,6 @@
 {
  "righe-1": {
-  "title": "Eccezioni di novembre dal file exceptions.csv",
+  "title": "November exceptions from exceptions.csv",
   "description": "",
   "proposals": [
    "data-1",
@@ -39,12 +39,12 @@
   ],
   "group": null,
   "status": "approved",
-  "time": "2026-12-12T14:36:23+00:00",
+  "time": "2026-12-14T15:43:44+00:00",
   "by": "Asclepius",
-  "decided": "2026-12-12T14:41:09+00:00"
+  "decided": "2026-12-14T15:45:40+00:00"
  },
  "righe-2": {
-  "title": "Guardie e notti di novembre dal file preassignments.csv",
+  "title": "November day and night duties from preassignments.csv",
   "description": "",
   "proposals": [
    "data-34",
@@ -65,24 +65,24 @@
    "data-57",
    "data-58",
    "data-60",
-   "month.pre.ajax_day_duty_7",
-   "month.pre.antigone_day_duty_8",
-   "month.pre.iphigenia_day_duty_22",
-   "month.pre.odysseus_night_duty_1",
-   "month.pre.medea_night_duty_7",
-   "month.pre.heracles_night_duty_8",
-   "month.pre.atalanta_night_duty_14",
-   "month.pre.hippolyta_night_duty_22",
-   "month.pre.diomedes_night_duty_28"
+   "month.preassign.ajax_day_duty_7",
+   "month.preassign.antigone_day_duty_8",
+   "month.preassign.iphigenia_day_duty_22",
+   "month.preassign.odysseus_night_duty_1",
+   "month.preassign.medea_night_duty_7",
+   "month.preassign.heracles_night_duty_8",
+   "month.preassign.atalanta_night_duty_14",
+   "month.preassign.hippolyta_night_duty_22",
+   "month.preassign.diomedes_night_duty_28"
   ],
   "group": null,
   "status": "approved",
-  "time": "2026-12-12T14:42:37+00:00",
+  "time": "2026-12-14T15:46:28+00:00",
   "by": "Asclepius",
-  "decided": "2026-12-12T14:55:11+00:00"
+  "decided": "2026-12-14T15:48:54+00:00"
  },
  "righe-3": {
-  "title": "Assenze di novembre",
+  "title": "November absences",
   "description": "",
   "proposals": [
    "data-61",
@@ -215,12 +215,12 @@
   ],
   "group": null,
   "status": "approved",
-  "time": "2026-12-12T14:56:42+00:00",
+  "time": "2026-12-14T15:49:49+00:00",
   "by": "Asclepius",
-  "decided": "2026-12-12T14:59:07+00:00"
+  "decided": "2026-12-14T15:51:26+00:00"
  },
- "nestor_thursdays": {
-  "title": "Nestor non va a Itaca il giovedì",
+ "nestor_no_ithaca_thu": {
+  "title": "Nestor not at Ithaca on Thursdays in November",
   "description": "",
   "proposals": [
    "month.ban.nestor_ithaca_thu",
@@ -228,12 +228,12 @@
   ],
   "group": null,
   "status": "approved",
-  "time": "2026-12-12T15:15:20+00:00",
+  "time": "2026-12-14T15:57:31+00:00",
   "by": "Asclepius",
-  "decided": "2026-12-12T15:16:50+00:00"
+  "decided": "2026-12-14T15:59:04+00:00"
  },
  "righe-4": {
-  "title": "Congedo studio del 23 novembre (congresso)",
+  "title": "Study leave on Monday 23 (conference)",
   "description": "",
   "proposals": [
    "data-188",
@@ -243,8 +243,8 @@
   ],
   "group": null,
   "status": "approved",
-  "time": "2026-12-12T15:32:52+00:00",
+  "time": "2026-12-14T16:13:11+00:00",
   "by": "Asclepius",
-  "decided": "2026-12-12T15:41:49+00:00"
+  "decided": "2026-12-14T16:16:08+00:00"
  }
 }
