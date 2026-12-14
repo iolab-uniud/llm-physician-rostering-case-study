@@ -1,6 +1,6 @@
 """The late change of November in the web interface, as the planner saw it just before the
 final approval: the comparison card between the roster approved first and the new one, and
-next to it the doctors' grid of 23 and 24 November, only the doctors whose day changed.
+next to it the doctors' grid of 23 November, only the doctors whose day changed.
 
 Starts EunomIA (the checkout given, the code of the sessions: 610bc1c) on a scratch copy of
 the workspace, without any language model, puts that copy back to just before the final
@@ -47,8 +47,7 @@ FIRST = "20261214-171059"  # the roster approved first
 NEW = "20261214-171623"  # the roster after the late absences, approved at the end
 OUT = HERE / "figures" / "fig-late-change.png"
 GRID = HERE / "figures" / "fig-late-change-doctors.png"
-DAYS = ["d23", "d24"]  # the grid's columns shown: 23 and 24 November
-DAY_WIDTH, ROW_HEIGHT = 170, 36  # CSS pixels: the doctors' cells, so the activities fit
+DAYS = ["d23"]  # the grid's column shown: 23 November, the day that changed
 
 # The card made compact: its texts under the table, without the legend, the link to the
 # assistant and the switch.
@@ -68,15 +67,19 @@ COMPACT_CARD = """card => {
 }"""
 
 # The grid made compact: only the rows with a changed cell on the days given and only those
-# days, wider and taller; returns the region to shoot.
+# days, wider and taller: the region shot has the size given (that of the card, so the two
+# figures match at any scale), the days share its width and the rows its height; returns
+# the region to shoot.
 COMPACT_GRID = """a => {
-  const {days, dayWidth, rowHeight} = a;
+  const {days, width, height} = a;
   const changed = c => (c.getAttribute('style') || '').includes('rgb(249, 115, 22)')
                        || c.innerHTML.includes('f97316');
   const keep = new Set();
   for (const d of days) for (const c of document.querySelectorAll(`.ag-cell[col-id="${d}"]`))
     if (changed(c)) keep.add(c.closest('.ag-row').getAttribute('row-index'));
   const order = [...keep].map(Number).sort((x, y) => x - y).map(String);
+  const headerHeight = document.querySelector('.ag-header').getBoundingClientRect().height;
+  const rowHeight = (height - headerHeight - 2) / order.length;
   for (const row of document.querySelectorAll('.ag-row')) {
     const i = order.indexOf(row.getAttribute('row-index'));
     if (i < 0) { row.style.display = 'none'; continue; }
@@ -88,6 +91,7 @@ COMPACT_GRID = """a => {
   const firstCell = document.querySelector('.ag-header-cell');
   const first = firstCell.getAttribute('col-id');
   const fw = firstCell.getBoundingClientRect().width;
+  const dayWidth = (width - fw - 2) / days.length;
   const place = (sel, cells) => {
     for (const c of document.querySelectorAll(sel)) {
       if (c.getAttribute('col-id') === first) {
@@ -104,9 +108,8 @@ COMPACT_GRID = """a => {
   place('.ag-cell', true);
   place('.ag-header-cell', false);
   const root = document.querySelector('.ag-root-wrapper').getBoundingClientRect();
-  const header = document.querySelector('.ag-header').getBoundingClientRect();
-  return {x: root.x, y: root.y, width: fw + days.length * dayWidth + 2,
-          height: header.height + order.length * rowHeight + 10, rows: order.length};
+  return {x: root.x, y: root.y, width, height,
+          rows: order.length};
 }"""
 SCROLL_END = """() => { for (const e of document.querySelectorAll(
   '.ag-body-horizontal-scroll-viewport, .ag-grid-viewport')) e.scrollLeft = e.scrollWidth; }"""
@@ -199,8 +202,8 @@ async def shoot(url: str, password: str, browser: str | None):
         card_box = await card.bounding_box()
         await page.evaluate(SCROLL_END)  # the end of the month into view
         await page.wait_for_timeout(1500)
-        box = await page.evaluate(COMPACT_GRID, {"days": DAYS, "dayWidth": DAY_WIDTH,
-                                                 "rowHeight": ROW_HEIGHT})
+        size = {k: -(-card_box[k] // 1) for k in ("width", "height")}  # whole pixels, as the card
+        box = await page.evaluate(COMPACT_GRID, {"days": DAYS, **size})
         await page.wait_for_timeout(500)
         await page.screenshot(path=str(GRID), clip={k: box[k] for k in ("x", "y", "width", "height")})
         await b.close()
