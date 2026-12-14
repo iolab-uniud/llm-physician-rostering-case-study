@@ -4,13 +4,13 @@
 
 Companion material for the paper *LLM-Assisted Physician Rostering with a Declarative Rule Language and Answer Set Programming* (submitted to CPAIOR 2027).
 
-The repository documents two planning sessions in EunomIA, the system described in the paper, on two consecutive months of a real oncology department. In the first session a planner enters October 2026 from an empty unit, data and rules, in conversation with the LLM. In the second the planner prepares November 2026 starting from what October left, adds new requests, handles a conflict and compares two rosters.
+The repository documents two planning sessions in EunomIA, the system described in the paper, on two consecutive months of a real oncology unit, with pseudonymized and perturbed data. In the first session a planner enters October 2026 from an empty unit, data and rules, in conversation with the LLM. In the second the planner prepares November 2026 starting from what October left, adds new requests, handles a conflict and compares two rosters.
 
 
 
 ## The case
 
-Real data of a multi-site oncology department, pseudonymized: physicians have Greek names, the sites are called Delphi (main site), Thebes and Ithaca, and the pathologies are Greek letters (`omega` stands for mixed pathologies). Structure, numbers and rules are the real ones.
+Pseudonymized and perturbed data of a real multi-site oncology unit: physicians have Greek names, the sites are called Delphi (main site), Thebes and Ithaca, and the pathologies are Greek letters (`omega` stands for mixed pathologies). The structure of the unit and its rules are the real ones; the data are perturbed, so they do not describe the real unit exactly.
 
 | | |
 |---|---|
