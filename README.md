@@ -76,6 +76,7 @@ uv run scripts/counts.py --macros  # the same data as values by key (unit.physic
 uv run scripts/counts.py --batches # the table of the rules entered in October, by batch
 uv run scripts/tools.py            # tool calls per session and tool: errors, repeats, times
 uv run scripts/rules.py            # the life of the rules per month: proposed, revised, approved
+uv run scripts/rules.py --latex    # the table of the translation's accuracy: revisions by cause, texts sent back, quotes
 uv run scripts/quotes.py           # the assistant's decisions checked against the planner's words
 uv run scripts/asp.py              # size and time of the ASP programs (from the session log)
 uv run scripts/asp.py --programs   # the four programs (feasibility, diagnosis, optimization, checking): atoms and time
@@ -96,7 +97,9 @@ Both sessions were run on 14 December 2026, and every value comes from their rec
 conversations, the workspace and its log. The size and time of the ASP programs are the solver
 statistics EunomIA wrote in `workspace/log.jsonl` during the sessions (the feasibility and
 checking programs of the last feasible check, the last optimization and the diagnosis of each
-month; one run each, as it happened in the session).
+month; one run each, as it happened in the session). Why each rule was revised was read by
+hand from the conversation and is written in `scripts/revision-causes.yaml`, with the planner's
+and the LLM's messages; `rules.py` checks that every revised rule of the log has a cause.
 
 One measure only is taken apart, after the sessions: the differential test (`diff`), which
 compares the checking program with EunomIA's reference evaluator on random rosters and on

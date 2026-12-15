@@ -24,6 +24,7 @@ generate counts.py --batches tab-batches.tex
 generate usage.py  --macros  keys-usage.tex
 generate tools.py  --macros  keys-tools.tex
 generate rules.py  --macros  keys-rules.tex
+generate rules.py  --latex   tab-translation.tex
 generate quotes.py --macros  keys-quotes.tex
 generate asp.py    --macros  keys-asp.tex
 generate asp.py    --latex   tab-asp.tex

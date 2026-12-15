@@ -1,0 +1,46 @@
+# Why each rule was proposed again (a revision: the same id saved more than once), read by
+# hand from the conversation of the period: the planner's message that asked for the change
+# and the LLM's message it answers. Used by rules.py, which checks that every revised rule of
+# the log has a cause here and none is here that was not revised.
+#
+# Causes:
+#   question   the planner answers a question the LLM asked (offer_choices)
+#   ambiguous  the request allowed more than one reading; the planner settles it
+#   addition   the planner adds something the request did not say
+#   conflict   the planner picks a correction after a conflict (diagnose)
+#   llm_error  the planner corrects a mistake of the LLM, its reading being clear
+periods:
+  "2026-10":
+    conversation: session-1/conversation.json
+    revisions:
+    - rules: [unit.meeting.not_alone]
+      cause: ambiguous
+      planner: 166   # «For rule 5, a meeting needs the same activities as the day duty in rule 3 ...»
+      llm: 165       # the five working-block rules; rule 5 asked only «a meeting can never be done alone»
+    - rules: [unit.fair.pt_0800_staff, unit.fair.clinic_fixed_term, unit.fair.pt_fixed_term,
+              unit.fair.oral_fixed_term, unit.fair.followup_fixed_term, unit.fair.clinic_epsilon,
+              unit.fair.clinic_zeta, unit.fair.clinic_eta, unit.fair.clinic_gamma,
+              unit.fair.clinic_alpha, unit.fair.reassessment_alpha, unit.fair.clinic_beta,
+              unit.fair.clinic_delta]
+      cause: question
+      planner: 207   # «2. Exclude who cannot take part»
+      llm: 205       # offer_choices: doctors who cannot take part count with 0
+    - rules: [unit.fair.ithaca_share]
+      cause: ambiguous
+      planner: 238   # «Rule 13: divide by the doctors who can go to Ithaca without Nestor and Cassandra»
+      llm: 236       # the LLM's stated reading: divided by 11, Nestor and Cassandra included
+    - rules: [unit.fair.same_activity_consecutive]
+      cause: addition
+      planner: 238   # «Rule 17: Cassandra is excepted too»; the request named the ward doctors and Nestor
+      llm: 236
+    - rules: [month.pref.andromache_ward_only]
+      cause: ambiguous
+      planner: 276   # «Leave the day and night duties out of rule 1»
+      llm: 275       # the LLM pointed out that her fixed night of the 9th would count
+    - rules: [month.req.ward_doctors_ward]
+      cause: conflict
+      planner: 315   # «1. Andromache free from the ward on the 15th»
+      llm: 313       # offer_choices after diagnose: no roster on Thursday 15 October
+  "2026-11":
+    conversation: session-2/conversation.json
+    revisions: []
