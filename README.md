@@ -57,6 +57,8 @@ The folder `system/` holds what the LLM received in the sessions besides the con
 | `prompts/` | The sources of the web prompt: `v3.md`, with the `{phase}` placeholder filled by `regime.md` (or `bootstrap.md`, unused here: the planner entered dimensions and compatibilities in the table editor before the first message) and `{language}` by the language of the session. |
 | `rrl/` | The language: `rrl-guide.md` and `prelude.rrl`, which the `language_reference` tool returned (its full output as the LLM read it, with the unit's macros and sets, is in `conversation.json`), and the reference specification `rrl-0.3.md`, translated into English for this repository, with examples from this case study. |
 
+The guide `rrl-guide.md` that the LLM read in the sessions has five example rules taken from an earlier run of this case study, two of them the same as rules of the sessions (Medea's Mondays, Nestor at Ithaca on Thursdays). To check that the sessions' rules do not come from these examples, the requests were run again with the guide's examples rewritten for an invented unit (an ablation), and the planner's messages of both sessions were replayed on EunomIA: the LLM writes the same rules, in the same form; only the identifiers change, which it had taken from the guide's examples. The data of these runs are not part of this repository.
+
 ## Reproducing the numbers
 
 The scripts in `scripts/` recompute, from `conversation.json` and the exported rosters, the numbers reported in the paper. They need [uv](https://docs.astral.sh/uv/), which installs Python 3.14 and the dependencies on the first run:

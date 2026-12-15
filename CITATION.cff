@@ -25,7 +25,7 @@ authors:
 doi: 10.5281/zenodo.25149713
 repository-code: "https://github.com/iolab-uniud/llm-physician-rostering-case-study"
 license: MIT
-version: cpaior27-submission-v6
+version: cpaior27-submission-v7
 date-released: 2026-12-15
 keywords:
   - physician rostering

@@ -2,18 +2,47 @@
   "upload_type": "software",
   "software_type": "computationalnotebook",
   "title": "EunomIA: Case Study Materials for LLM-Assisted Physician Rostering (CPAIOR 2027)",
-  "version": "cpaior27-submission-v6",
-  "description": "<p>Materials of the case study in the CPAIOR 2027 paper on LLM-assisted physician rostering with EunomIA: the two planning sessions (conversations, input files, approved rosters), the final workspace with the log of every tool call, the system prompt, the tools offered to the LLM, the RRL specification, guide and prelude, the measures, and the scripts that regenerate the paper's tables and values. The data are pseudonymized and perturbed data of a real oncology unit. See README.md.</p><p>This version adds the table of the translation's accuracy (rules proposed, revisions by cause, texts sent back, decisions quoted from the planner).</p>",
+  "version": "cpaior27-submission-v7",
+  "description": "<p>Materials of the case study in the CPAIOR 2027 paper on LLM-assisted physician rostering with EunomIA: the two planning sessions (conversations, input files, approved rosters), the final workspace with the log of every tool call, the system prompt, the tools offered to the LLM, the RRL specification, guide and prelude, the measures, and the scripts that regenerate the paper's tables and values. The data are pseudonymized and perturbed data of a real oncology unit. See README.md.</p><p>This version adds to the README the result of an ablation of the RRL guide's examples and of a replay of the planner's messages: the LLM writes the same rules, in the same form.</p>",
   "creators": [
-    {"name": "Di Gaspero, Luca", "affiliation": "University of Udine", "orcid": "0000-0003-0299-6086"},
-    {"name": "Da Ros, Francesca", "affiliation": "University of Udine", "orcid": "0000-0001-7026-4165"},
-    {"name": "Mazza, Maria Rita", "affiliation": "Centro di Riferimento Oncologico di Aviano (CRO) IRCCS"},
-    {"name": "Bolzonello, Silvia", "affiliation": "Centro di Riferimento Oncologico di Aviano (CRO) IRCCS", "orcid": "0000-0001-8527-6185"},
-    {"name": "Puglisi, Fabio", "affiliation": "Centro di Riferimento Oncologico di Aviano (CRO) IRCCS; Department of Medicine (DMED), University of Udine", "orcid": "0000-0003-0573-4938"}
+    {
+      "name": "Di Gaspero, Luca",
+      "affiliation": "University of Udine",
+      "orcid": "0000-0003-0299-6086"
+    },
+    {
+      "name": "Da Ros, Francesca",
+      "affiliation": "University of Udine",
+      "orcid": "0000-0001-7026-4165"
+    },
+    {
+      "name": "Mazza, Maria Rita",
+      "affiliation": "Centro di Riferimento Oncologico di Aviano (CRO) IRCCS"
+    },
+    {
+      "name": "Bolzonello, Silvia",
+      "affiliation": "Centro di Riferimento Oncologico di Aviano (CRO) IRCCS",
+      "orcid": "0000-0001-8527-6185"
+    },
+    {
+      "name": "Puglisi, Fabio",
+      "affiliation": "Centro di Riferimento Oncologico di Aviano (CRO) IRCCS; Department of Medicine (DMED), University of Udine",
+      "orcid": "0000-0003-0573-4938"
+    }
   ],
   "license": "MIT",
-  "keywords": ["physician rostering", "answer set programming", "large language models", "infeasibility diagnosis"],
+  "keywords": [
+    "physician rostering",
+    "answer set programming",
+    "large language models",
+    "infeasibility diagnosis"
+  ],
   "related_identifiers": [
-    {"identifier": "https://github.com/iolab-uniud/llm-physician-rostering-case-study/tree/cpaior27-submission-v6", "relation": "isSupplementTo", "resource_type": "software", "scheme": "url"}
+    {
+      "identifier": "https://github.com/iolab-uniud/llm-physician-rostering-case-study/tree/cpaior27-submission-v7",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
   ]
 }
